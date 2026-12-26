@@ -1,0 +1,486 @@
+// Formatter.swift — Sources/MessageFormat
+// The M2 formatter: resolves a parsed message and formats it to a string.
+//
+// The resolution follows formatting.md:
+//   - Declarations bind variables (`.input` from the input mapping, `.local`
+//     from their expression's resolved value).
+//   - Expressions resolve by literal / variable / function resolution.
+//   - A function with no handler emits an `unknown-function` error and
+//     resolves to a fallback value.
+//   - `:string` is the one built-in function at M2: its resolved value is the
+//     operand's string (NFC-normalized for selection), with selection support.
+//   - Pattern selection (`.match`) uses Match / BetterThan on the resolved
+//     selector values, with the variant-comparison algorithm from the spec.
+//   - Formatting applies the Default Bidi Strategy (isolation controls around
+//     placeholders) unless the case's bidi strategy is "none".
+//
+// Errors are collected (non-fatal where the spec says so) and reported
+// alongside the formatted string, so the harness can check both.
+
+import Foundation
+
+/// The result of formatting a message: the string plus any errors emitted.
+public struct FormatResult: Sendable, Equatable {
+  /// The formatted string.
+  public var string: String
+
+  /// The errors emitted during resolution and formatting, in order.
+  public var errors: [FormatError]
+
+  public init(string: String, errors: [FormatError] = []) {
+    self.string = string
+    self.errors = errors
+  }
+}
+
+/// An error emitted during formatting. The `type` matches the conformance
+/// suite's error types (`unresolved-variable`, `unknown-function`,
+/// `bad-operand`, `bad-option`, `bad-selector`).
+public struct FormatError: Sendable, Equatable {
+  public var type: String
+  public var reason: String
+
+  public init(type: String, reason: String) {
+    self.type = type
+    self.reason = reason
+  }
+}
+
+/// Formats a parsed message to a string.
+public struct Formatter {
+  /// The input mapping: variable name -> string value.
+  private let inputs: [String: String]
+
+  /// The bidi isolation strategy: "default" (isolation controls) or "none".
+  private let bidiStrategy: String
+
+  /// The errors collected so far.
+  private var errors: [FormatError] = []
+
+  /// Creates a formatter.
+  /// - Parameters:
+  ///   - inputs: the external input values, keyed by variable name.
+  ///   - bidiStrategy: "default" or "none" (default "default").
+  public init(inputs: [String: String] = [:], bidiStrategy: String = "default") {
+    self.inputs = inputs
+    self.bidiStrategy = bidiStrategy
+  }
+
+  /// Formats `message` to a string, collecting errors.
+  public mutating func format(_ message: Message) -> FormatResult {
+    errors = []
+    switch message {
+    case .message(let declarations, let pattern):
+      let bindings = try? resolveDeclarations(declarations)
+      let all = mergeBindings(declarations, into: bindings ?? [:])
+      let selected = pattern
+      let string = formatPattern(selected, bindings: all)
+      return FormatResult(string: string, errors: errors)
+    case .select(let declarations, let selectors, let variants):
+      let bindings = resolveDeclarationsChecked(declarations)
+      let all = mergeBindings(declarations, into: bindings)
+      let selected = selectVariant(selectors: selectors, variants: variants, bindings: all)
+      let string = formatPattern(selected, bindings: all)
+      return FormatResult(string: string, errors: errors)
+    }
+  }
+
+  // MARK: - Declarations
+
+  /// Resolve the declarations, binding variables. Throws on a fatal error
+  /// (a duplicate declaration is a data-model error caught earlier).
+  private mutating func resolveDeclarations(_ declarations: [Declaration]) throws -> [String: ResolvedValue] {
+    var bindings: [String: ResolvedValue] = [:]
+    for decl in declarations {
+      switch decl {
+      case .input(let name, let value):
+        // The input value comes from the input mapping; the declaration's
+        // function (if any) applies to it.
+        let raw = inputs[name]
+        let resolved: ResolvedValue
+        if let raw {
+          resolved = ResolvedValue(string: raw)
+        } else {
+          resolved = .fallback("$\(name)")
+          errors.append(FormatError(type: "unresolved-variable", reason: "input \\(name) has no value"))
+        }
+        bindings[name] = applyFunction(value, to: resolved, bindings: bindings)
+      case .local(let name, let value):
+        let resolved = resolveExpression(value, bindings: bindings)
+        bindings[name] = resolved
+      }
+    }
+    return bindings
+  }
+
+  /// Like resolveDeclarations but never throws (the data-model validator has
+  /// already run for the conformance cases).
+  private mutating func resolveDeclarationsChecked(_ declarations: [Declaration]) -> [String: ResolvedValue] {
+    (try? resolveDeclarations(declarations)) ?? [:]
+  }
+
+  /// Merge the declaration bindings into the input mapping. An `.input`
+  /// declaration's binding shadows the input value of the same name (the
+  /// declaration's resolved value, with its function applied, is what later
+  /// expressions see).
+  private func mergeBindings(
+    _ declarations: [Declaration],
+    into bindings: [String: ResolvedValue]
+  ) -> [String: ResolvedValue] {
+    var all = inputs.mapValues { ResolvedValue(string: $0) }
+    for (name, value) in bindings {
+      all[name] = value
+    }
+    return all
+  }
+
+  // MARK: - Expression resolution
+
+  /// Resolve an expression to a resolved value.
+  private mutating func resolveExpression(_ expression: Expression, bindings: [String: ResolvedValue]) -> ResolvedValue {
+    // 1. Resolve the operand (if any).
+    var operandValue: ResolvedValue?
+    if let operand = optionalOperand(expression) {
+      operandValue = resolveOperand(operand, bindings: bindings)
+      if let ov = operandValue, ov.isFallback {
+        // An expression whose operand resolves to a fallback is a fallback.
+        return fallbackFor(expression, operandValue: ov)
+      }
+    }
+    // 2. If there is a function, resolve it.
+    if let function = expression.function {
+      return resolveFunction(function, operand: operandValue, expression: expression, bindings: bindings)
+    }
+    // 3. No function: the resolved value is the operand's (literal or variable).
+    return operandValue ?? .fallback(replacementCharacter)
+  }
+
+  /// The expression's operand, if it has one. A bare function expression
+  /// (`{:func}`) has no operand.
+  private func optionalOperand(_ expression: Expression) -> Operand? {
+    switch expression.operand {
+    case .literal:
+      return expression.operand
+    case .variable:
+      return expression.operand
+    }
+  }
+
+  /// Resolve an operand (literal or variable) to a resolved value.
+  private mutating func resolveOperand(_ operand: Operand, bindings: [String: ResolvedValue]) -> ResolvedValue {
+    switch operand {
+    case .literal(let s):
+      return .literal(s)
+    case .variable(let name):
+      if let bound = bindings[name] {
+        return bound
+      }
+      // An implicit reference to an input value.
+      if let input = inputs[name] {
+        return ResolvedValue(string: input)
+      }
+      errors.append(FormatError(type: "unresolved-variable", reason: "variable \\(name) has no value"))
+      return .fallback("$\(name)")
+    }
+  }
+
+  /// Resolve a function expression: find the handler, resolve options, call.
+  private mutating func resolveFunction(
+    _ function: Function,
+    operand: ResolvedValue?,
+    expression: Expression,
+    bindings: [String: ResolvedValue]
+  ) -> ResolvedValue {
+    // Resolve the options (non-fatal errors only).
+    var options: [String: ResolvedValue] = [:]
+    for option in function.options {
+      let value: ResolvedValue
+      switch option.value {
+      case .literal(let s):
+        value = ResolvedValue(string: s)
+      case .variable(let name):
+        if let bound = bindings[name] {
+          value = bound
+        } else if let input = inputs[name] {
+          value = ResolvedValue(string: input)
+        } else {
+          errors.append(FormatError(type: "unresolved-variable", reason: "option variable \\(name) has no value"))
+          value = .fallback("$\(name)")
+        }
+      }
+      if value.isFallback {
+        errors.append(FormatError(type: "bad-option", reason: "option \\(option.name) resolved to a fallback"))
+        continue
+      }
+      options[option.name] = value
+    }
+
+    // Process u: options (u:dir, u:id) before the handler.
+    var directionality: Directionality = .unknown
+    var requiresIsolation = false
+    if let dir = options["u:dir"] {
+      switch dir.string {
+      case "ltr":
+        directionality = .ltr
+        requiresIsolation = true
+      case "rtl":
+        directionality = .rtl
+        requiresIsolation = true
+      case "auto":
+        directionality = .unknown
+        requiresIsolation = true
+      case "inherit":
+        directionality = .unknown
+        requiresIsolation = false
+      default:
+        errors.append(FormatError(type: "bad-option", reason: "u:dir value \\(dir.string) is not valid"))
+      }
+      options.removeValue(forKey: "u:dir")
+    }
+
+    // Find the function handler.
+    switch function.name {
+    case "string":
+      // :string — the resolved value is the operand's string, NFC-normalized
+      // for selection.
+      let base = operand?.string ?? ""
+      let nfc = normalizeNFC(base)
+      // The matcher/comparator closures must not capture the mutating self,
+      // so they use a free NFC function.
+      var result = ResolvedValue(
+        string: nfc,
+        directionality: directionality,
+        requiresIsolation: requiresIsolation,
+        supportsSelection: true,
+        matcher: { key in nfcNormalize(key) == nfc },
+        comparator: { _, _ in false }
+      )
+      // :string with a fallback operand is a fallback.
+      if let operand, operand.isFallback {
+        result = fallbackFor(expression, operandValue: operand)
+      }
+      return result
+    case "test:function", "test:select", "test:format":
+      // The test-only registry functions (conformance/README.md). They are
+      // registered by the conformance harness; when present here they resolve
+      // through the test-function registry.
+      if let resolved = TestFunctions.resolve(
+        name: function.name, operand: operand, options: options, errors: &errors
+      ) {
+        return resolved
+      }
+      return fallbackFor(expression, operandValue: operand)
+    default:
+      errors.append(FormatError(type: "unknown-function", reason: "function :\(function.name) has no handler"))
+      return fallbackFor(expression, operandValue: operand)
+    }
+  }
+
+  /// The fallback value for an expression that failed to resolve, per the
+  /// spec's fallback-resolution rules.
+  private func fallbackFor(_ expression: Expression, operandValue: ResolvedValue?) -> ResolvedValue {
+    switch expression.operand {
+    case .literal(let s):
+      // |literal| with escaping applied to \ and |.
+      return .fallback("|" + escapeFallback(s) + "|")
+    case .variable(let name):
+      return .fallback("$\(name)")
+    }
+  }
+
+  /// Escape a fallback literal value: `\` and `|` are escaped.
+  private func escapeFallback(_ s: String) -> String {
+    var out = ""
+    for c in s {
+      if c == "\\" || c == "|" {
+        out.append("\\")
+      }
+      out.append(c)
+    }
+    return out
+  }
+
+  /// Apply a declaration's function to a resolved value (used by `.input`).
+  private mutating func applyFunction(
+    _ expression: Expression,
+    to value: ResolvedValue,
+    bindings: [String: ResolvedValue]
+  ) -> ResolvedValue {
+    if expression.function == nil {
+      return value
+    }
+    return resolveFunction(expression.function!, operand: value, expression: expression, bindings: bindings)
+  }
+
+  // MARK: - Pattern selection
+
+  /// Select the variant whose keys best match the resolved selectors.
+  private mutating func selectVariant(
+    selectors: [String],
+    variants: [Variant],
+    bindings: [String: ResolvedValue]
+  ) -> Pattern {
+    // Resolve the selectors.
+    var resolvedSelectors: [ResolvedValue] = []
+    for name in selectors {
+      if let bound = bindings[name] {
+        if bound.supportsSelection {
+          resolvedSelectors.append(bound)
+        } else {
+          errors.append(FormatError(type: "bad-selector", reason: "selector \\(name) does not support selection"))
+          resolvedSelectors.append(.fallback("$\(name)"))
+        }
+      } else if let input = inputs[name] {
+        // An input variable without a function does not support selection.
+        errors.append(FormatError(type: "bad-selector", reason: "selector \\(name) does not support selection"))
+        resolvedSelectors.append(.fallback("$\(name)"))
+      } else {
+        errors.append(FormatError(type: "unresolved-variable", reason: "selector \\(name) has no value"))
+        resolvedSelectors.append(.fallback("$\(name)"))
+      }
+    }
+
+    // Compare variants, maintaining the best.
+    var best: Variant?
+    for variant in variants {
+      if !selectorsMatch(resolvedSelectors, keys: variant.keys) {
+        continue
+      }
+      if best == nil {
+        best = variant
+      } else if let bestKeys = best?.keys, selectorsCompare(resolvedSelectors, keys: variant.keys, bestKeys: bestKeys) {
+        best = variant
+      }
+    }
+    return best?.value ?? Pattern(items: [.text(replacementCharacter)])
+  }
+
+  /// SelectorsMatch: every non-catch-all key must match its selector.
+  private func selectorsMatch(_ selectors: [ResolvedValue], keys: [VariantKey]) -> Bool {
+    var i = 0
+    for key in keys {
+      if case .fallback = key {
+        i += 1
+        continue
+      }
+      if i >= selectors.count { return false }
+      let k = normalizeKey(key)
+      if !selectors[i].match(k) {
+        return false
+      }
+      i += 1
+    }
+    return true
+  }
+
+  /// SelectorsCompare: is `keys` a better match than `bestKeys`?
+  private func selectorsCompare(
+    _ selectors: [ResolvedValue],
+    keys: [VariantKey],
+    bestKeys: [VariantKey]
+  ) -> Bool {
+    var i = 0
+    for key1 in keys {
+      guard i < bestKeys.count else { return false }
+      let key2 = bestKeys[i]
+      switch (key1, key2) {
+      case (.fallback, _):
+        // key1 is catch-all, key2 is not -> false. (If both catch-all, continue.)
+        if case .fallback = key2 {
+          i += 1
+          continue
+        }
+        return false
+      case (_, .fallback):
+        // key1 is not catch-all, key2 is -> true.
+        return true
+      case (.literal(let k1), .literal(let k2)):
+        let n1 = normalizeNFC(k1)
+        let n2 = normalizeNFC(k2)
+        if n1 == n2 {
+          i += 1
+          continue
+        }
+        if i >= selectors.count { return false }
+        return selectors[i].betterThan(n1, n2)
+      }
+    }
+    return false
+  }
+
+  /// NormalizeKey: the key's literal value, NFC-normalized.
+  private func normalizeKey(_ key: VariantKey) -> String {
+    switch key {
+    case .literal(let s):
+      return normalizeNFC(s)
+    case .fallback:
+      return "*"
+    }
+  }
+
+  // MARK: - Pattern formatting
+
+  /// Format a pattern to a string, applying the bidi strategy.
+  private mutating func formatPattern(_ pattern: Pattern, bindings: [String: ResolvedValue]) -> String {
+    var out = ""
+    for item in pattern.items {
+      switch item {
+      case .text(let s):
+        out += s
+      case .expression(let expression):
+        let resolved = resolveExpression(expression, bindings: bindings)
+        out += formatResolved(resolved, expression: expression)
+      case .markup:
+        // Markup formats to the empty string by default.
+        break
+      }
+    }
+    return out
+  }
+
+  /// Format one resolved value, applying the Default Bidi Strategy.
+  private mutating func formatResolved(_ resolved: ResolvedValue, expression: Expression) -> String {
+    let formatted: String
+    if resolved.isFallback {
+      // A fallback value formats as {source}.
+      formatted = "{\(resolved.fallbackSource ?? replacementCharacter)}"
+    } else {
+      formatted = resolved.string
+    }
+    // The Default Bidi Strategy wraps placeholders in isolation controls.
+    if bidiStrategy == "none" {
+      return formatted
+    }
+    let dir = resolved.directionality
+    let isolate = resolved.requiresIsolation
+    switch dir {
+    case .ltr:
+      if isolate {
+        return "\u{2066}\(formatted)\u{2069}"
+      }
+      return formatted
+    case .rtl:
+      return "\u{2067}\(formatted)\u{2069}"
+    case .unknown:
+      return "\u{2068}\(formatted)\u{2069}"
+    }
+  }
+
+  // MARK: - Helpers
+
+  /// The replacement character used when a value cannot be represented.
+  private let replacementCharacter = "\u{FFFD}"
+
+  /// NFC-normalize a string. `NSString.precomposedStringWithCanonicalMapping`
+  /// exists in swift-corelibs-foundation too, so this works on Linux.
+  private func normalizeNFC(_ s: String) -> String {
+    NSString(string: s).precomposedStringWithCanonicalMapping as String
+  }
+}
+
+/// A free NFC-normalization function (the matcher closures cannot capture the
+/// mutating formatter).
+@usableFromInline
+func nfcNormalize(_ s: String) -> String {
+  NSString(string: s).precomposedStringWithCanonicalMapping as String
+}

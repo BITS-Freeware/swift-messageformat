@@ -5,35 +5,7 @@
   },
   {
     "file": "bidi.json",
-    "index": 1
-  },
-  {
-    "file": "bidi.json",
-    "index": 2
-  },
-  {
-    "file": "bidi.json",
-    "index": 3
-  },
-  {
-    "file": "bidi.json",
     "index": 4
-  },
-  {
-    "file": "bidi.json",
-    "index": 5
-  },
-  {
-    "file": "bidi.json",
-    "index": 6
-  },
-  {
-    "file": "bidi.json",
-    "index": 7
-  },
-  {
-    "file": "bidi.json",
-    "index": 8
   },
   {
     "file": "bidi.json",
@@ -57,23 +29,7 @@
   },
   {
     "file": "bidi.json",
-    "index": 14
-  },
-  {
-    "file": "bidi.json",
-    "index": 15
-  },
-  {
-    "file": "bidi.json",
     "index": 16
-  },
-  {
-    "file": "bidi.json",
-    "index": 17
-  },
-  {
-    "file": "bidi.json",
-    "index": 18
   },
   {
     "file": "bidi.json",
@@ -85,15 +41,7 @@
   },
   {
     "file": "bidi.json",
-    "index": 21
-  },
-  {
-    "file": "bidi.json",
     "index": 22
-  },
-  {
-    "file": "bidi.json",
-    "index": 23
   },
   {
     "file": "bidi.json",
@@ -117,27 +65,11 @@
   },
   {
     "file": "fallback.json",
-    "index": 1
-  },
-  {
-    "file": "fallback.json",
-    "index": 2
-  },
-  {
-    "file": "fallback.json",
     "index": 3
   },
   {
     "file": "fallback.json",
-    "index": 4
-  },
-  {
-    "file": "fallback.json",
     "index": 5
-  },
-  {
-    "file": "fallback.json",
-    "index": 6
   },
   {
     "file": "fallback.json",
@@ -525,23 +457,7 @@
   },
   {
     "file": "functions/string.json",
-    "index": 0
-  },
-  {
-    "file": "functions/string.json",
-    "index": 1
-  },
-  {
-    "file": "functions/string.json",
-    "index": 2
-  },
-  {
-    "file": "functions/string.json",
     "index": 3
-  },
-  {
-    "file": "functions/string.json",
-    "index": 4
   },
   {
     "file": "functions/string.json",
@@ -552,56 +468,12 @@
     "index": 6
   },
   {
-    "file": "functions/string.json",
-    "index": 7
-  },
-  {
-    "file": "functions/string.json",
-    "index": 8
-  },
-  {
-    "file": "pattern-selection.json",
-    "index": 0
-  },
-  {
-    "file": "pattern-selection.json",
-    "index": 1
-  },
-  {
-    "file": "pattern-selection.json",
-    "index": 2
-  },
-  {
-    "file": "pattern-selection.json",
-    "index": 3
-  },
-  {
     "file": "pattern-selection.json",
     "index": 4
   },
   {
     "file": "pattern-selection.json",
     "index": 5
-  },
-  {
-    "file": "pattern-selection.json",
-    "index": 6
-  },
-  {
-    "file": "pattern-selection.json",
-    "index": 7
-  },
-  {
-    "file": "pattern-selection.json",
-    "index": 8
-  },
-  {
-    "file": "pattern-selection.json",
-    "index": 9
-  },
-  {
-    "file": "pattern-selection.json",
-    "index": 10
   },
   {
     "file": "pattern-selection.json",
@@ -613,63 +485,11 @@
   },
   {
     "file": "pattern-selection.json",
-    "index": 13
-  },
-  {
-    "file": "pattern-selection.json",
-    "index": 14
-  },
-  {
-    "file": "pattern-selection.json",
-    "index": 15
-  },
-  {
-    "file": "pattern-selection.json",
-    "index": 16
-  },
-  {
-    "file": "pattern-selection.json",
-    "index": 17
-  },
-  {
-    "file": "pattern-selection.json",
-    "index": 18
-  },
-  {
-    "file": "pattern-selection.json",
-    "index": 19
-  },
-  {
-    "file": "pattern-selection.json",
     "index": 20
-  },
-  {
-    "file": "pattern-selection.json",
-    "index": 21
-  },
-  {
-    "file": "u-options.json",
-    "index": 0
   },
   {
     "file": "u-options.json",
     "index": 1
-  },
-  {
-    "file": "u-options.json",
-    "index": 2
-  },
-  {
-    "file": "u-options.json",
-    "index": 3
-  },
-  {
-    "file": "u-options.json",
-    "index": 4
-  },
-  {
-    "file": "u-options.json",
-    "index": 5
   },
   {
     "file": "u-options.json",

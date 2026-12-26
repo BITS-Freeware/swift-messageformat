@@ -33,6 +33,18 @@ struct ConformanceCase {
   let exp: String?
   let expErrors: [[String: Any]]?
   let hasExpParts: Bool
+
+  /// The input parameters (`params`): name -> value. The value is a string,
+  /// number, or bool in the JSON; it is normalized to a string here (the
+  /// resolver treats every input value as a string at M2).
+  let params: [String: String]
+
+  /// The bidi isolation strategy from `defaultTestProperties` or the case:
+  /// "none" or "default". `nil` means the suite default applies.
+  let bidiIsolation: String?
+
+  /// The tags from `defaultTestProperties` or the case (e.g. `[":string"]`).
+  let tags: [String]
 }
 
 /// The result of running one case through the library.
@@ -97,10 +109,32 @@ struct ConformanceHarness {
     }
     let defaults = root["defaultTestProperties"] as? [String: Any]
     let defaultLocale = defaults?["locale"] as? String
+    let defaultBidi = defaults?["bidiIsolation"] as? String
+    let defaultTags = defaults?["tags"] as? [String] ?? []
     let rel = relativeName(for: url)
     var cases: [ConformanceCase] = []
     cases.reserveCapacity(tests.count)
     for (i, t) in tests.enumerated() {
+      var params: [String: String] = [:]
+      if let paramList = t["params"] as? [[String: Any]] {
+        for p in paramList {
+          if let name = p["name"] as? String, let value = p["value"] {
+            if let s = value as? String {
+              params[name] = s
+            } else if let n = value as? NSNumber {
+              // Format numbers without a trailing ".0" for integral values.
+              let d = n.doubleValue
+              if d == d.rounded(), abs(d) < 1e15 {
+                params[name] = String(Int64(d))
+              } else {
+                params[name] = n.stringValue
+              }
+            } else if let b = value as? Bool {
+              params[name] = b ? "true" : "false"
+            }
+          }
+        }
+      }
       cases.append(ConformanceCase(
         file: rel,
         index: i,
@@ -108,7 +142,10 @@ struct ConformanceHarness {
         locale: (t["locale"] as? String) ?? defaultLocale,
         exp: t["exp"] as? String,
         expErrors: t["expErrors"] as? [[String: Any]],
-        hasExpParts: t["expParts"] != nil
+        hasExpParts: t["expParts"] != nil,
+        params: params,
+        bidiIsolation: (t["bidiIsolation"] as? String) ?? defaultBidi,
+        tags: (t["tags"] as? [String]) ?? defaultTags
       ))
     }
     return cases
@@ -176,11 +213,63 @@ struct ConformanceHarness {
       } catch {
         return .failed("parse error: \(error)")
       }
+    case "functions/string.json", "fallback.json", "pattern-selection.json",
+         "bidi.json", "u-options.json":
+      // M2 files: parse, validate, format, and compare the formatted string
+      // and the emitted error types against the case's expectations.
+      return runFormatCase(c)
     default:
-      // M2+: resolution, data-model errors, functions, bidi, fallback,
-      // pattern-selection, u-options — not implemented at M1.
+      // M3+: number/currency/integer/percent/offset functions — not
+      // implemented at M2.
       return .notImplemented
     }
+  }
+
+  /// Run one M2 format case: parse, validate, format, and compare.
+  private func runFormatCase(_ c: ConformanceCase) -> CaseOutcome {
+    let message: Message
+    do {
+      message = try Parser.parse(c.src)
+    } catch {
+      return .failed("parse error: \(error)")
+    }
+    // Data-model validation: a case with expErrors that are data-model types
+    // must fail validation; otherwise validation must pass.
+    let dataModelTypes: Set<String> = [
+      "variant-key-mismatch", "missing-fallback-variant", "missing-selector-annotation",
+      "duplicate-variant", "duplicate-declaration", "duplicate-option-name",
+    ]
+    let expectedDataModelTypes = Set(
+      (c.expErrors ?? []).compactMap { $0["type"] as? String }.filter { dataModelTypes.contains($0) }
+    )
+    do {
+      try DataModelValidator.validate(message)
+      if !expectedDataModelTypes.isEmpty {
+        return .failed("expected a data-model error \(expectedDataModelTypes) but validation passed")
+      }
+    } catch let e as DataModelError {
+      if expectedDataModelTypes.contains(e.type) {
+        return .passed
+      }
+      return .failed("data-model error \(e.type), expected \(expectedDataModelTypes)")
+    } catch {
+      return .failed("unexpected validation error: \(error)")
+    }
+    // Format.
+    var formatter = Formatter(inputs: c.params, bidiStrategy: c.bidiIsolation ?? "default")
+    let result = formatter.format(message)
+    // Compare the formatted string.
+    if let exp = c.exp, result.string != exp {
+      return .failed("formatted \(result.string.debugDescription), expected \(exp.debugDescription)")
+    }
+    // Compare the error types.
+    let expectedErrorTypes = Set((c.expErrors ?? []).compactMap { $0["type"] as? String })
+    let actualErrorTypes = Set(result.errors.map { $0.type })
+    if actualErrorTypes != expectedErrorTypes {
+      return .failed(
+        "error types \(actualErrorTypes.sorted()), expected \(expectedErrorTypes.sorted())")
+    }
+    return .passed
   }
 
   /// The outcome of comparing a run result against the expected-failures list.
