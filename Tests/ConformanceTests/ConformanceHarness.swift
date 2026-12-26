@@ -1,0 +1,178 @@
+// ConformanceHarness.swift — Tests/ConformanceTests
+// The M0 conformance harness. It loads every vendored MessageFormat 2.0
+// conformance case, runs each through the library's format entry point, and
+// reports the pass count per file. At M0 the library has no implementation,
+// so every case fails; the harness compares each result against
+// `expected-failures.txt` (mirrored as `harness/expected-failures.json`):
+//
+//   - a case that fails AND is listed  -> expected failure, not a harness error
+//   - a case that fails AND is NOT listed -> harness error (an unexpected failure)
+//   - a case that passes AND IS listed -> harness error (the list only shrinks)
+//   - a case that passes AND is NOT listed -> a real pass
+//
+// The harness prints "PASS <file> <passed>/<total>" per file and a TOTAL line,
+// which is what STATUS.md records as the starting pass counts. It exits
+// non-zero only on a harness error (an unlisted failure or a listed pass),
+// never on a plain expected failure, so M0's check.sh is green while every
+// case is still expected to fail.
+//
+// The harness is deliberately dependency-free: it reads the JSON case files
+// with Foundation's JSONSerialization (available on Linux) and never touches
+// the library's (nonexistent) formatting yet. M1 wires `formatMessage(src:)`
+// in and the expected-failures list shrinks as milestones land.
+
+import Foundation
+
+/// One conformance case, decoded from the vendored JSON.
+struct ConformanceCase {
+  let file: String
+  let index: Int
+  let src: String
+  let locale: String?
+  let exp: String?
+  let expErrors: [[String: Any]]?
+  let hasExpParts: Bool
+}
+
+/// The result of running one case through the library.
+enum CaseOutcome {
+  case passed
+  case failed(String)
+  case notImplemented
+}
+
+/// The harness: loads cases, runs them, compares against the expected list.
+struct ConformanceHarness {
+  let conformanceRoot: URL
+  let expectedFailures: Set<String>
+
+  /// The key for the expected-failures set: "<file> <index>".
+  static func key(file: String, index: Int) -> String { "\(file) \(index)" }
+
+  /// Loads the expected-failures JSON into a set of "<file> <index>" keys.
+  static func loadExpectedFailures(from url: URL) throws -> Set<String> {
+    let data = try Data(contentsOf: url)
+    let arr = try JSONSerialization.jsonObject(with: data) as? [[String: Any]] ?? []
+    var set = Set<String>()
+    for entry in arr {
+      if let file = entry["file"] as? String, let index = entry["index"] as? Int {
+        set.insert(key(file: file, index: index))
+      }
+    }
+    return set
+  }
+
+  /// Discovers every conformance case file under `conformanceRoot`, in a
+  /// stable order.
+  func caseFiles() -> [URL] {
+    let testsDir = conformanceRoot.appendingPathComponent("conformance/tests")
+    var urls: [URL] = []
+    let fm = FileManager.default
+    if let en = fm.enumerator(at: testsDir, includingPropertiesForKeys: nil) {
+      for case let url as URL in en where url.pathExtension == "json" {
+        urls.append(url)
+      }
+    }
+    return urls.sorted { $0.path < $1.path }
+  }
+
+  /// The file's name relative to `conformance/tests/`, e.g. "syntax.json" or
+  /// "functions/number.json".
+  func relativeName(for url: URL) -> String {
+    let testsDir = conformanceRoot.appendingPathComponent("conformance/tests")
+    let full = url.path
+    let prefix = testsDir.path + "/"
+    return full.hasPrefix(prefix) ? String(full.dropFirst(prefix.count)) : url.lastPathComponent
+  }
+
+  /// Loads and decodes one case file.
+  func loadCases(file url: URL) throws -> [ConformanceCase] {
+    let data = try Data(contentsOf: url)
+    guard let root = try JSONSerialization.jsonObject(with: data) as? [String: Any],
+      let tests = root["tests"] as? [[String: Any]]
+    else {
+      throw NSError(domain: "ConformanceHarness", code: 1,
+                    userInfo: [NSLocalizedDescriptionKey: "no tests array in \(url.lastPathComponent)"])
+    }
+    let defaults = root["defaultTestProperties"] as? [String: Any]
+    let defaultLocale = defaults?["locale"] as? String
+    let rel = relativeName(for: url)
+    var cases: [ConformanceCase] = []
+    cases.reserveCapacity(tests.count)
+    for (i, t) in tests.enumerated() {
+      cases.append(ConformanceCase(
+        file: rel,
+        index: i,
+        src: t["src"] as? String ?? "",
+        locale: (t["locale"] as? String) ?? defaultLocale,
+        exp: t["exp"] as? String,
+        expErrors: t["expErrors"] as? [[String: Any]],
+        hasExpParts: t["expParts"] != nil
+      ))
+    }
+    return cases
+  }
+
+  /// Runs one case through the library. At M0 this always returns
+  /// `.notImplemented`; M1 replaces the body with a real call.
+  func run(_ c: ConformanceCase) -> CaseOutcome {
+    // M0: no implementation. Every case is "not implemented", which the
+    // comparison step treats as a failure matched against the expected list.
+    return .notImplemented
+  }
+
+  /// The outcome of comparing a run result against the expected-failures list.
+  enum Comparison {
+    case realPass
+    case expectedFailure
+    case harnessError(String)
+  }
+
+  func compare(_ c: ConformanceCase, outcome: CaseOutcome) -> Comparison {
+    let key = Self.key(file: c.file, index: c.index)
+    let listed = expectedFailures.contains(key)
+    switch outcome {
+    case .passed:
+      return listed ? .harnessError("listed case \(key) passed (the list only shrinks)") : .realPass
+    case .failed(let reason):
+      return listed ? .expectedFailure : .harnessError("unlisted failure \(key): \(reason)")
+    case .notImplemented:
+      // Treat "not implemented" as a failure for comparison purposes.
+      return listed ? .expectedFailure : .harnessError("unlisted failure \(key): not implemented")
+    }
+  }
+
+  /// Runs the whole suite and prints the per-file pass counts. Returns the
+  /// total passes, total cases, and any harness errors.
+  func runAll() -> (passes: Int, total: Int, errors: [String]) {
+    var passes = 0
+    var total = 0
+    var errors: [String] = []
+    for url in caseFiles() {
+      let rel = relativeName(for: url)
+      var filePasses = 0
+      var fileTotal = 0
+      do {
+        let cases = try loadCases(file: url)
+        for c in cases {
+          fileTotal += 1
+          total += 1
+          switch compare(c, outcome: run(c)) {
+          case .realPass:
+            filePasses += 1
+            passes += 1
+          case .expectedFailure:
+            break
+          case .harnessError(let e):
+            errors.append(e)
+          }
+        }
+      } catch {
+        errors.append("could not load \(rel): \(error.localizedDescription)")
+      }
+      print("PASS \(rel) \(filePasses)/\(fileTotal)")
+    }
+    print("TOTAL \(passes)/\(total)")
+    return (passes, total, errors)
+  }
+}
