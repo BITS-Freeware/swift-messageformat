@@ -1,8 +1,8 @@
 # Status
 
-- **Current milestone:** M4 (Numbers) — all six number functions landed and the numeric-selection fixes are in; 433/441 conformance cases pass; `scripts/check.sh` green. Working directly on `main` (per the maintainer's instruction: no branches, no PRs).
-- **Last done:** M4 on `main` (`0ef1fd7`, `91f0253`, `84d49bf`): the `:number`, `:integer`, `:currency`, `:percent`, `:offset` functions with their options and errors; numeric selection fixes (number functions are LTR and not bidi-isolated; `pluralRuleCategory` only tries locale-defined categories; the harness loads the CLDR plural data). M3's CLDR plural-rule evaluator (all 3681 cardinal samples) underpins plural/ordinal selection. Harness: **433/441**; expected-failures list: 8.
-- **Next step:** the last 8 conformance cases need the resolved value to carry a numeric payload (the signDisplay-inheritance `:offset` cases, the currency numeric-payload case), the select=literal-as-selector-operand rule, and the pattern-selection `:test:select` edges; then M5 (limits, fuzzing, performance) and M6 (docs + 0.1.0).
+- **Current milestone:** M4 (Numbers) — all six number functions landed with numeric-payload inheritance; 437/441 conformance cases pass; `scripts/check.sh` green. Working directly on `main` (per the maintainer's instruction: no branches, no PRs).
+- **Last done:** M4 on `main` (`0ef1fd7`, `91f0253`, `84d49bf`, `deb4ec0`): the `:number`, `:integer`, `:currency`, `:percent`, `:offset` functions with their options and errors; `ResolvedValue` carries a `NumberPayload` (literal, options, sign display, currency) so `:offset`/`:currency` over a number-function value inherit it; `:number` on a fallback operand emits bad-operand; test functions are LTR (not bidi-isolated). M3's CLDR plural-rule evaluator (all 3681 cardinal samples) underpins plural/ordinal selection. Harness: **437/441**; expected-failures list: 4.
+- **Next step:** the last 4 conformance cases are the select=literal-as-selector-operand rule (integer 11, number 38 — using a `select=exact` value as another number function's operand emits bad-option + bad-selector) and the pattern-selection `:test:select` edges; then M5 (limits, fuzzing, performance) and M6 (docs + 0.1.0).
 - **Blocked on:** nothing.
 
 ## Needs the Maintainer
