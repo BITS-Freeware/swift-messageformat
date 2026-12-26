@@ -1,8 +1,8 @@
 # Status
 
-- **Current milestone:** M1 (Syntax and the data model) — parser, data model, serializer, and data-model validation complete; all syntax (133+114) and 22/23 data-model cases pass; 28 unit tests green; `scripts/check.sh` green. Working directly on `main` (per the maintainer's instruction: no branches, no PRs).
-- **Last done:** M1 on `main` (`2aab96d`, `ca2b7a9`): the parser, data model (WG schema types), serializer (round-trip verified), `DataModelValidator` (duplicate declarations, variant-key mismatch, missing fallback, duplicate variant, missing selector annotation, duplicate option names), and the harness wired to both. Harness: **269/441** (all syntax + syntax-errors + 22/23 data-model cases; the last data-model case and everything else wait on M2+). Expected-failures list: 172.
-- **Next step:** M2 (resolution and `:string`): variables, declarations, literals, the function registry with `:string`, markup, attributes, `u:` options, fallback values, bidi isolation of placeholders.
+- **Current milestone:** M2 (Resolution and `:string`) — formatter, resolved values, and the test-function registry landed; 314/441 conformance cases pass; `scripts/check.sh` green. Working directly on `main` (per the maintainer's instruction: no branches, no PRs).
+- **Last done:** M2 on `main` (`5d1d99f`): `Formatter` (declaration binding, literal/variable/function resolution, pattern selection with Match/BetterThan and the spec's variant comparison, Default Bidi Strategy), `ResolvedValue` (string, fallback state, directionality, isolation, selection), `:string` (NFC-normalized operand with selection), and the test-only registry functions `:test:function`/`:test:select`/`:test:format` per conformance/README.md. The harness runs the M2 files (functions/string 6/9, fallback 4/8, pattern-selection 17/22, bidi 13/27, u-options 5/10). Harness: **314/441**; expected-failures list: 127.
+- **Next step:** finish M2 — the remaining cases need `:test:function` formatting (FailsFormat/FailsSelect error emission), `:test:select` not-formattable handling, `:test:format` selector handling, bidi isolation details, and `u:id`/`u:dir` on markup; then M3 (plural rules).
 - **Blocked on:** nothing.
 
 ## Needs the Maintainer
