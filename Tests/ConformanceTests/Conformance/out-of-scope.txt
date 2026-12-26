@@ -1,0 +1,7 @@
+# Conformance cases out of scope for 0.1.0, one per line: <file> <case count> <reason>.
+# The date and time functions come after 0.1.0 (ROADMAP). Their cases exist upstream
+# (CLDR release-49-1 common/testData/messageFormat/tests/functions/) but are not
+# vendored; this file names them so they are never skipped silently.
+tests/functions/date.json 7 the :date function comes after 0.1.0
+tests/functions/datetime.json 7 the :datetime function comes after 0.1.0
+tests/functions/time.json 6 the :time function comes after 0.1.0
