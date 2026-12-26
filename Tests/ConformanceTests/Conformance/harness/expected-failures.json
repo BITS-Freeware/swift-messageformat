@@ -416,35 +416,11 @@
     "index": 12
   },
   {
-    "file": "functions/string.json",
-    "index": 5
-  },
-  {
-    "file": "functions/string.json",
-    "index": 6
-  },
-  {
     "file": "pattern-selection.json",
     "index": 4
   },
   {
     "file": "pattern-selection.json",
     "index": 5
-  },
-  {
-    "file": "u-options.json",
-    "index": 6
-  },
-  {
-    "file": "u-options.json",
-    "index": 7
-  },
-  {
-    "file": "u-options.json",
-    "index": 8
-  },
-  {
-    "file": "u-options.json",
-    "index": 9
   }
 ]

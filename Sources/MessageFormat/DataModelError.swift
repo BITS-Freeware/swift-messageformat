@@ -232,12 +232,14 @@ public enum DataModelValidator {
     // catch-all `*` key are different kinds of key, so they never collide even
     // when the literal's value is "*"; only literal keys compare by their
     // string value (the spec: "Literal keys are compared by their string
-    // values, not their syntactical appearance").
+    // values, not their syntactical appearance"). Literal keys are compared
+    // NFC-normalized: the conformance's functions/string cases 5 and 6 expect
+    // NFC-equivalent keys (e.g. Ḍ̇ and Ḍ̇) to be duplicates.
     var seen = Set<String>()
     for variant in variants {
       let keyString = variant.keys.map { key -> String in
         switch key {
-        case .literal(let s): return "l\u{1F}" + s
+        case .literal(let s): return "l\u{1F}" + nfcNormalize(s)
         case .fallback: return "f"
         }
       }.joined(separator: "\u{1E}")

@@ -155,7 +155,10 @@ enum CharClass {
   /// text-char: any character except NULL, "\\", "{", "}", and surrogates.
   @usableFromInline
   static func isTextChar(_ c: Character) -> Bool {
-    guard let s = scalar(c), c.unicodeScalars.count == 1 else { return false }
+    // Judged by the Character's FIRST scalar, like isNameStart: pattern text
+    // can contain a multi-scalar grapheme cluster (a base character plus
+    // combining marks), so the single-scalar guard would reject them.
+    guard let s = scalar(c) else { return false }
     return isInTextCharRange(s)
   }
 
@@ -175,7 +178,10 @@ enum CharClass {
   /// quoted-char: any character except NULL, "\\", "|", "}", and surrogates.
   @usableFromInline
   static func isQuotedChar(_ c: Character) -> Bool {
-    guard let s = scalar(c), c.unicodeScalars.count == 1 else { return false }
+    // Judged by the Character's FIRST scalar, like isNameStart: a quoted
+    // literal can contain a multi-scalar grapheme cluster (a base character
+    // plus combining marks), so the single-scalar guard would reject them.
+    guard let s = scalar(c) else { return false }
     return isInQuotedCharRange(s)
   }
 
