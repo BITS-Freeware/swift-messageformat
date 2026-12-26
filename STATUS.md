@@ -1,8 +1,8 @@
 # Status
 
-- **Current milestone:** M4 (Numbers) — COMPLETE: the full MessageFormat 2.0 conformance suite passes, 441/441; `scripts/check.sh` green. Working directly on `main` (per the maintainer's instruction: no branches, no PRs).
-- **Last done:** M4 finished on `main` (`f1a9604`): the select=literal-as-selector-operand rule (bad-option, formatting unaffected, selection disabled), the missing-selector-annotation check follows the variable reference chain, and the expected-failures list is now EMPTY. The whole conformance suite (syntax, syntax-errors, data-model-errors, bidi, fallback, u-options, pattern-selection, and all six function files) passes: **441/441**. M1–M4 are complete.
-- **Next step:** M5 (Limits, fuzzing, and performance): the loop-step budgets and input limits, a fuzz harness, and release-mode performance measurements; then M6 (documentation and 0.1.0).
+- **Current milestone:** M5 (Limits, fuzzing, and performance) — COMPLETE: the input limits, the 100,000-message fuzz run, and the release-mode benchmark are landed; `scripts/check.sh` green. Working directly on `main` (per the maintainer's instruction: no branches, no PRs).
+- **Last done:** M5 on `main` (`00e02ac`): `Limits` (message length, nesting depth, option/declaration/variant counts) enforced by the parser with a test each; `FuzzTests` (100,000 mutated messages, zero crashes — `docs/FUZZ.md`); `BenchmarkTests` (release-mode, ~4–6 µs/message, doubling ratios under 1.6x — `docs/PERF.md`); the plural/fallback caches keyed by the CLDR data directory. M1–M5 are complete; the conformance suite is 441/441.
+- **Next step:** M6 (Documentation and 0.1.0): the README API guide with examples verified against the real API by a test, `CHANGELOG.md`, and the `v0.1.0` tag; then list "Move to BITS-Freeware" under Needs the Maintainer.
 - **Blocked on:** nothing.
 
 ## Needs the Maintainer
