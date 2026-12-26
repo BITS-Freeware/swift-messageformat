@@ -275,10 +275,105 @@ public struct Formatter {
         return resolved
       }
       return fallbackFor(expression, operandValue: operand)
+    case "number":
+      // :number — M4. The operand must be a numeric operand (a number-literal
+      // string); otherwise a bad-operand error and a fallback. The `select`
+      // option must be a literal (plural/ordinal/exact); a variable select
+      // emits bad-option and the value does not support selection.
+      return resolveNumber(
+        operand: operand, options: options, function: function,
+        directionality: directionality, requiresIsolation: requiresIsolation,
+        expression: expression
+      )
     default:
       errors.append(FormatError(type: "unknown-function", reason: "function :\(function.name) has no handler"))
       return fallbackFor(expression, operandValue: operand)
     }
+  }
+
+  /// Resolve a :number expression.
+  private mutating func resolveNumber(
+    operand: ResolvedValue?,
+    options: [String: ResolvedValue],
+    function: Function,
+    directionality: Directionality,
+    requiresIsolation: Bool,
+    expression: Expression
+  ) -> ResolvedValue {
+    // The operand must resolve to a number-literal.
+    guard let operand else {
+      errors.append(FormatError(type: "bad-operand", reason: ":number has no operand"))
+      return fallbackFor(expression, operandValue: nil)
+    }
+    if operand.isFallback {
+      // The operand is a fallback (e.g. an unresolved variable); the
+      // unresolved-variable error was already emitted.
+      return fallbackFor(expression, operandValue: operand)
+    }
+    guard let literal = NumberFormatting.parseNumberLiteral(operand.string) else {
+      errors.append(FormatError(type: "bad-operand", reason: ":number operand is not a number-literal"))
+      return fallbackFor(expression, operandValue: operand)
+    }
+    // The `select` option must be a literal.
+    var selectMode = "plural"
+    var selectIsLiteral = true
+    if let select = options["select"] {
+      // Determine whether the select option was set by a literal or a variable.
+      // The options mapping lost that distinction, so check the function's
+      // options directly.
+      selectIsLiteral = function.options.contains { opt in
+        opt.name == "select" && {
+          if case .literal = opt.value { return true }
+          return false
+        }()
+      }
+      if !selectIsLiteral {
+        errors.append(FormatError(type: "bad-option", reason: ":number select must be a literal"))
+        selectMode = select.string
+      } else {
+        selectMode = select.string
+      }
+    }
+    // Validate the digit-size options: their values must match the
+    // digit-size-option production ("0" / ("1"-"9") [DIGIT]); an invalid value
+    // emits a bad-option error and is ignored (the conformance's
+    // functions/number cases 28 and 32 use minimumFractionDigits=foo).
+    let digitSizeOptions = [
+      "minimumFractionDigits", "maximumFractionDigits", "minimumIntegerDigits",
+      "minimumSignificantDigits", "maximumSignificantDigits", "roundingIncrement",
+    ]
+    var stringOptions = options.mapValues { $0.string }
+    for name in digitSizeOptions {
+      guard let value = stringOptions[name] else { continue }
+      if !NumberFormatting.isValidDigitSizeOption(value) {
+        errors.append(FormatError(type: "bad-option", reason: ":number \(name) value \(value) is not a digit size"))
+        stringOptions.removeValue(forKey: name)
+      }
+    }
+    // Format the number.
+    let formatted = NumberFormatting.format(literal, options: stringOptions)
+    // Build the resolved value with selection support unless select is a
+    // variable (bad-option) — then it does not support selection.
+    let exact = NumberFormatting.exactSerialization(literal, options: stringOptions)
+    let locale = "en"  // M4: the conformance default locale
+    let supportsSelection = selectIsLiteral
+    var result = ResolvedValue(
+      string: formatted,
+      directionality: directionality,
+      requiresIsolation: requiresIsolation,
+      supportsSelection: supportsSelection
+    )
+    if supportsSelection {
+      let exactStr = exact
+      let mode = selectMode
+      result.matcher = { key in
+        numberMatch(key: key, exact: exactStr, mode: mode, literal: literal, locale: locale)
+      }
+      result.comparator = { key1, key2 in
+        numberBetterThan(key1: key1, key2: key2)
+      }
+    }
+    return result
   }
 
   /// The fallback value for an expression that failed to resolve, per the
