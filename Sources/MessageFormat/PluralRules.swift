@@ -221,10 +221,21 @@ public enum PluralRules {
 
   // MARK: - Table loading
 
+  // The caches are keyed by the CLDR data directory they were loaded from, so
+  // changing `cldrDataURL` (as the test suites do, in different orders) does
+  // not serve a stale table loaded from a different or empty directory.
+  private static var cachedTableURL: URL?
   private static var cardinalTable: [String: [String: String]]?
   private static var ordinalTable: [String: [String: String]]?
 
   static func loadTable(_ type: PluralType) -> [String: [String: String]] {
+    let currentURL = cldrDataURL
+    if currentURL != cachedTableURL {
+      // The data directory changed; drop the stale caches.
+      cachedTableURL = currentURL
+      cardinalTable = nil
+      ordinalTable = nil
+    }
     switch type {
     case .cardinal:
       if let t = cardinalTable { return t }
@@ -271,10 +282,23 @@ public enum PluralRules {
 
   // MARK: - Locale fallback tables
 
+  // Keyed by the data directory, like the plural tables, so a changed
+  // `cldrDataURL` drops the stale fallback tables.
+  private static var cachedFallbackURL: URL?
   private static var parentLocales: [String: String]?
   private static var likelySubtags: [String: String]?
 
+  private static func refreshFallbackCacheIfNeeded() {
+    let currentURL = cldrDataURL
+    if currentURL != cachedFallbackURL {
+      cachedFallbackURL = currentURL
+      parentLocales = nil
+      likelySubtags = nil
+    }
+  }
+
   static func parentLocale(_ locale: String) -> String? {
+    refreshFallbackCacheIfNeeded()
     if let p = parentLocales { return p[locale] }
     let table = loadStringTable("parentLocales.json")
     parentLocales = table
@@ -282,6 +306,7 @@ public enum PluralRules {
   }
 
   static func likelySubtag(_ locale: String) -> String? {
+    refreshFallbackCacheIfNeeded()
     if let l = likelySubtags { return l[locale] }
     let table = loadLikelySubtags()
     likelySubtags = table

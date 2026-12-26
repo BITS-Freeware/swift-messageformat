@@ -28,14 +28,36 @@ public struct Parser {
   /// The current index into `chars`.
   private var index = 0
 
+  /// The current nesting depth (quoted patterns, matchers, and expressions),
+  /// checked against `Limits.maxNestingDepth` on each entry so a deeply nested
+  /// message cannot exhaust the stack.
+  private var depth = 0
+
+  /// Enters a nesting level, throwing when the depth limit is exceeded.
+  private mutating func enterNesting() throws {
+    depth += 1
+    guard depth <= Limits.maxNestingDepth else {
+      depth -= 1
+      throw Limits.limitError("nesting deeper than \(Limits.maxNestingDepth)")
+    }
+  }
+
+  /// Leaves a nesting level.
+  private mutating func leaveNesting() {
+    depth -= 1
+  }
+
   /// Creates a parser over `source`.
   public init(_ source: String) {
     chars = Array(source)
   }
 
   /// Parses the whole source into a `Message`, or throws the first syntax
-  /// error.
+  /// error. The message-length limit is enforced first.
   public static func parse(_ source: String) throws -> Message {
+    guard source.count <= Limits.maxMessageLength else {
+      throw Limits.limitError("message longer than \(Limits.maxMessageLength) characters")
+    }
     var parser = Parser(source)
     return try parser.parseMessage()
   }
@@ -137,6 +159,9 @@ public struct Parser {
       } else {
         break
       }
+      guard declarations.count <= Limits.maxDeclarationCount else {
+        throw Limits.limitError("more than \(Limits.maxDeclarationCount) declarations")
+      }
       skipOptionalWhitespace()
     }
     // The body is a quoted pattern (a `message`) or a matcher (a `select`).
@@ -218,13 +243,16 @@ public struct Parser {
 
   /// quoted-pattern = "{{" pattern "}}"
   private mutating func parseQuotedPattern() throws -> Pattern {
+    try enterNesting()
     index += 2 // consume "{{"
     let pattern = try parsePattern(insideQuoted: true)
     skipOptionalWhitespace()
     guard peek() == "}" && index + 1 < chars.count && chars[index + 1] == "}" else {
+      leaveNesting()
       throw syntaxError("expected \"}}\" to close the quoted pattern")
     }
     index += 2
+    leaveNesting()
     return pattern
   }
 
@@ -234,7 +262,9 @@ public struct Parser {
   ///
   /// Returns the selectors and variants (the caller builds the `select`).
   private mutating func parseMatcher() throws -> ([String], [Variant]) {
+    try enterNesting()
     guard matchKeyword(".match", at: &index) else {
+      leaveNesting()
       throw syntaxError("expected .match")
     }
     var selectors: [String] = []
@@ -242,6 +272,7 @@ public struct Parser {
     while true {
       try skipRequiredWhitespace()
       guard peek() == "$" else {
+        leaveNesting()
         throw syntaxError("expected a selector variable after .match")
       }
       index += 1
@@ -257,9 +288,14 @@ public struct Parser {
     // variant *(o variant): at least one variant.
     while true {
       variants.append(try parseVariant())
+      guard variants.count <= Limits.maxVariantCount else {
+        leaveNesting()
+        throw Limits.limitError("more than \(Limits.maxVariantCount) variants")
+      }
       skipOptionalWhitespace()
       if atEnd || !peekIsVariantStart() { break }
     }
+    leaveNesting()
     return (selectors, variants)
   }
 
@@ -371,6 +407,7 @@ public struct Parser {
   /// consumed and needs NO required whitespace. Attributes always follow
   /// required whitespace (`*(s attribute)`).
   private mutating func parseExpression() throws -> Expression {
+    try enterNesting()
     index += 1 // consume "{"
     skipOptionalWhitespace()
     var operand: Operand?
@@ -400,12 +437,15 @@ public struct Parser {
     }
     skipOptionalWhitespace()
     guard !atEnd && peek() == "}" else {
+      leaveNesting()
       throw syntaxError("expected \"}\" to close the expression")
     }
     index += 1
     if operand == nil && function == nil {
+      leaveNesting()
       throw syntaxError("an expression needs a literal, a variable, or a function")
     }
+    leaveNesting()
     return Expression(operand: operand ?? .literal(""), function: function, attributes: attributes)
   }
 
@@ -431,6 +471,9 @@ public struct Parser {
     while isNextAfterWhitespaceStart() {
       try skipRequiredWhitespace()
       options.append(try parseOption())
+      guard options.count <= Limits.maxOptionCount else {
+        throw Limits.limitError("more than \(Limits.maxOptionCount) options")
+      }
     }
     return Function(name: name, options: options)
   }
