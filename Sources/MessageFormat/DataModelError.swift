@@ -262,55 +262,45 @@ public enum DataModelValidator {
   }
 
   /// Whether `name` (directly or through a chain of declarations) reaches a
-  /// declaration whose value has a function. `visited` breaks the cycle when a
-  /// declaration references itself (e.g. `.local $foo = {$foo}`), which would
-  /// otherwise recurse forever.
+  /// declaration whose value has a function. A variable references a function
+  /// when its own declaration has a function, or when its declaration's value
+  /// references another variable that (recursively) reaches a function.
+  /// `visited` breaks the cycle when declarations reference each other (e.g.
+  /// `.local $foo = {$bar} .local $bar = {$foo}`), which would otherwise recurse
+  /// forever.
   private static func referencesFunctionDeclaration(
     named name: String,
     declarations: [Declaration],
     visited: Set<String> = []
   ) -> Bool {
-    // A direct declaration with a function.
-    for decl in declarations {
-      switch decl {
-      case .input(let declName, let value):
-        if declName == name, value.function != nil {
-          return true
-        }
-      case .local(let declName, let value):
-        if declName == name, value.function != nil {
-          return true
-        }
-      }
-    }
-    // Indirect: a declaration whose value references `name` as a variable and
-    // whose own binding reaches a function. Guard against re-entering a
-    // declaration already on the chain (self-reference cycles).
     if visited.contains(name) {
       return false
     }
     var nextVisited = visited
     nextVisited.insert(name)
+    // Find the declaration that binds `name`.
     for decl in declarations {
-      let declName = declName(of: decl) ?? ""
-      if nextVisited.contains(declName) {
-        continue
-      }
+      let declName = declName(of: decl)
+      guard declName == name else { continue }
+      let value: Expression
       switch decl {
-      case .input(_, let value):
-        if referencesVariableChain(named: name, in: value),
-          referencesFunctionDeclaration(named: declName, declarations: declarations, visited: nextVisited)
-        {
-          return true
-        }
-      case .local(_, let value):
-        if referencesVariableChain(named: name, in: value),
-          referencesFunctionDeclaration(named: declName, declarations: declarations, visited: nextVisited)
-        {
+      case .input(_, let v): value = v
+      case .local(_, let v): value = v
+      }
+      // A direct function on this declaration's value.
+      if value.function != nil {
+        return true
+      }
+      // Indirect: the value references another variable that reaches a function.
+      for referenced in variablesReferenced(by: value) {
+        if referencesFunctionDeclaration(named: referenced, declarations: declarations, visited: nextVisited) {
           return true
         }
       }
+      return false
     }
+    // `name` is not bound by any declaration: it is an external input variable.
+    // An external input without a function declaration does not reach a function.
     return false
   }
 

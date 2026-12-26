@@ -47,6 +47,13 @@ public struct ResolvedValue: Sendable {
   /// values produced by a function (like `:string`) support selection.
   public var supportsSelection: Bool
 
+  /// Whether this value's `select` option was set by a literal (the number
+  /// functions require `select` to be a literal; a value whose select was a
+  /// variable, or a number-function value used as another number function's
+  /// operand, emits bad-option and does not support selection). `nil` for
+  /// non-number values.
+  public var selectIsLiteral: Bool?
+
   /// The selection matcher for values that support selection: given a key,
   /// does it match? At M2 this is the `:string` NFC code-point comparison.
   /// `nil` when the value does not support selection.
@@ -78,6 +85,7 @@ public struct ResolvedValue: Sendable {
     directionality: Directionality = .unknown,
     requiresIsolation: Bool = false,
     supportsSelection: Bool = false,
+    selectIsLiteral: Bool? = nil,
     matcher: (@Sendable (String) -> Bool)? = nil,
     comparator: (@Sendable (String, String) -> Bool)? = nil,
     storage: [ObjectIdentifier: Any] = [:],
@@ -89,6 +97,7 @@ public struct ResolvedValue: Sendable {
     self.directionality = directionality
     self.requiresIsolation = requiresIsolation
     self.supportsSelection = supportsSelection
+    self.selectIsLiteral = selectIsLiteral
     self.matcher = matcher
     self.comparator = comparator
     self.storage = storage

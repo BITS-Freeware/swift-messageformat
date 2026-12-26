@@ -355,9 +355,28 @@ public struct Formatter {
       errors.append(FormatError(type: "bad-operand", reason: ":number operand is not a number-literal"))
       return fallbackFor(expression, operandValue: operand)
     }
-    guard let literal = NumberFormatting.parseNumberLiteral(operand.string) else {
-      errors.append(FormatError(type: "bad-operand", reason: ":number operand is not a number-literal"))
-      return fallbackFor(expression, operandValue: operand)
+    // A number-function value used as another number function's operand is not
+    // allowed when its `select` option was a literal (the conformance's integer
+    // case 11 / number case 38): the operand's select=literal makes it an
+    // invalid selector operand, so emit bad-option. The formatting of the
+    // resolved value is NOT affected by the select option (the spec), so the
+    // value still formats; it just does not support selection.
+    var operandHasLiteralSelect = false
+    if let payload = operand.numberPayload, operand.selectIsLiteral == true {
+      errors.append(FormatError(type: "bad-option", reason: ":number operand has a literal select"))
+      operandHasLiteralSelect = true
+    }
+    // The operand may be a number-function resolved value whose formatted string
+    // is not a number-literal; read its numeric payload.
+    let literal: NumberLiteral
+    if let payload = operand.numberPayload {
+      literal = payload.literal
+    } else {
+      guard let parsed = NumberFormatting.parseNumberLiteral(operand.string) else {
+        errors.append(FormatError(type: "bad-operand", reason: ":number operand is not a number-literal"))
+        return fallbackFor(expression, operandValue: operand)
+      }
+      literal = parsed
     }
     // The `select` option must be a literal.
     var selectMode = "plural"
@@ -398,7 +417,10 @@ public struct Formatter {
     // function (e.g. :offset over this :number) inherits them.
     let exact = NumberFormatting.exactSerialization(literal, options: stringOptions)
     let locale = "en"  // M4: the conformance default locale
-    let supportsSelection = selectIsLiteral
+    // Selection is supported when the select option is a literal AND the operand
+    // is not itself a number-function value with a literal select (which emits
+    // bad-option and disables selection without affecting the formatting).
+    let supportsSelection = selectIsLiteral && !operandHasLiteralSelect
     let payload = NumberPayload(
       literal: literal, options: stringOptions,
       signDisplay: stringOptions["signDisplay"] ?? "auto"
@@ -408,6 +430,7 @@ public struct Formatter {
       directionality: directionality,
       requiresIsolation: requiresIsolation,
       supportsSelection: supportsSelection,
+      selectIsLiteral: options["select"] != nil ? selectIsLiteral : nil,
       numberPayload: payload
     )
     if supportsSelection {
@@ -442,9 +465,26 @@ public struct Formatter {
     if operand.isFallback {
       return fallbackFor(expression, operandValue: operand)
     }
-    guard let literal = NumberFormatting.parseNumberLiteral(operand.string) else {
-      errors.append(FormatError(type: "bad-operand", reason: ":integer operand is not a number-literal"))
-      return fallbackFor(expression, operandValue: operand)
+    // A number-function value used as another number function's operand is not
+    // allowed when its `select` option was a literal (the conformance's integer
+    // case 11): emit bad-option. The formatting is not affected (the spec), so
+    // the value still formats; it just does not support selection.
+    var operandHasLiteralSelect = false
+    if let payload = operand.numberPayload, operand.selectIsLiteral == true {
+      errors.append(FormatError(type: "bad-option", reason: ":integer operand has a literal select"))
+      operandHasLiteralSelect = true
+    }
+    // The operand may be a number-function resolved value whose formatted string
+    // is not a number-literal; read its numeric payload.
+    let literal: NumberLiteral
+    if let payload = operand.numberPayload {
+      literal = payload.literal
+    } else {
+      guard let parsed = NumberFormatting.parseNumberLiteral(operand.string) else {
+        errors.append(FormatError(type: "bad-operand", reason: ":integer operand is not a number-literal"))
+        return fallbackFor(expression, operandValue: operand)
+      }
+      literal = parsed
     }
     // Truncate to an integer: drop the fraction digits and apply any exponent.
     var allDigits = literal.intDigits + literal.fracDigits
@@ -485,7 +525,7 @@ public struct Formatter {
     let formatted = NumberFormatting.format(intLiteral, options: stringOptions)
     let exact = NumberFormatting.exactSerialization(intLiteral, options: stringOptions)
     let locale = "en"
-    let supportsSelection = selectIsLiteral
+    let supportsSelection = selectIsLiteral && !operandHasLiteralSelect
     let payload = NumberPayload(
       literal: intLiteral, options: stringOptions,
       signDisplay: stringOptions["signDisplay"] ?? "auto"
@@ -493,6 +533,7 @@ public struct Formatter {
     var result = ResolvedValue(
       string: formatted, directionality: directionality,
       requiresIsolation: requiresIsolation, supportsSelection: supportsSelection,
+      selectIsLiteral: options["select"] != nil ? selectIsLiteral : nil,
       numberPayload: payload
     )
     if supportsSelection {
