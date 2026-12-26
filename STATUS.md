@@ -7,16 +7,24 @@
 
 ## Needs the Maintainer
 
-- **PR creation is blocked by the token.** The `m0-skeleton-data-ci` branch is
-  pushed (commit `6480b25`, CI workflow included), but the GitHub token in
-  `~/.hermes/profiles/geist5/gh-token` is a fine-grained PAT without
-  pull-request write access: `gh pr create` and the REST pulls endpoint both
+- **PR creation and CI visibility are blocked by the token.** The
+  `m0-skeleton-data-ci` branch is pushed (head `207167e`, CI workflow included
+  at `.github/workflows/ci.yml`), but the GitHub token in
+  `~/.hermes/profiles/geist5/gh-token` is a fine-grained PAT that lacks
+  pull-request write access (`gh pr create` and the REST pulls endpoint both
   return 403 "Resource not accessible by personal access token", even though
-  the token has admin/maintain/push on the repo and `main` is protected. The
-  M0 PR must be opened by Mahler (or the token needs `Pull requests: read and
-  write`): https://github.com/Zyniker13/Geist5/pull/new/m0-skeleton-data-ci
-  Base `main`, head `m0-skeleton-data-ci`. The branch's CI workflow runs on
-  push, so a run should already be queued for it.
+  the token has admin/maintain/push on the repo and `main` is protected) and
+  lacks Actions read access (the runs list returns 0 and the workflow file is
+  invisible to the token on `main`). Two things need Mahler:
+  1. Open the M0 PR (or grant the token `Pull requests: read and write`):
+     https://github.com/Zyniker13/Geist5/pull/new/m0-skeleton-data-ci
+     Base `main`, head `m0-skeleton-data-ci`.
+  2. Confirm GitHub Actions is enabled for the repository and grant the token
+     `Actions: read` (and `Pull requests: read and write` so the PR's CI run
+     can be watched). The workflow runs `scripts/check.sh` on ubuntu-latest
+     and macos-latest; a run should appear once the PR is open or Actions is
+     enabled. `scripts/check.sh` is green locally (0/441 conformance cases
+     pass, all expected failures; package and conformance-harness tests pass).
 
 ## Log
 
