@@ -1,10 +1,6 @@
 [
   {
     "file": "bidi.json",
-    "index": 0
-  },
-  {
-    "file": "bidi.json",
     "index": 4
   },
   {
@@ -14,10 +10,6 @@
   {
     "file": "bidi.json",
     "index": 10
-  },
-  {
-    "file": "bidi.json",
-    "index": 11
   },
   {
     "file": "bidi.json",
@@ -38,22 +30,6 @@
   {
     "file": "bidi.json",
     "index": 20
-  },
-  {
-    "file": "bidi.json",
-    "index": 22
-  },
-  {
-    "file": "bidi.json",
-    "index": 24
-  },
-  {
-    "file": "bidi.json",
-    "index": 25
-  },
-  {
-    "file": "bidi.json",
-    "index": 26
   },
   {
     "file": "data-model-errors.json",

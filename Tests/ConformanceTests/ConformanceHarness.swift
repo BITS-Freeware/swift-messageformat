@@ -227,10 +227,15 @@ struct ConformanceHarness {
 
   /// Run one M2 format case: parse, validate, format, and compare.
   private func runFormatCase(_ c: ConformanceCase) -> CaseOutcome {
+    let expectedErrorTypes = Set((c.expErrors ?? []).compactMap { $0["type"] as? String })
     let message: Message
     do {
       message = try Parser.parse(c.src)
     } catch {
+      // A case that expects a syntax error passes when the parser rejects it.
+      if expectedErrorTypes.contains("syntax-error") {
+        return .passed
+      }
       return .failed("parse error: \(error)")
     }
     // Data-model validation: a case with expErrors that are data-model types
@@ -263,7 +268,6 @@ struct ConformanceHarness {
       return .failed("formatted \(result.string.debugDescription), expected \(exp.debugDescription)")
     }
     // Compare the error types.
-    let expectedErrorTypes = Set((c.expErrors ?? []).compactMap { $0["type"] as? String })
     let actualErrorTypes = Set(result.errors.map { $0.type })
     if actualErrorTypes != expectedErrorTypes {
       return .failed(

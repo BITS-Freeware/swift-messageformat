@@ -45,8 +45,13 @@ public struct Parser {
   /// message = simple-message / complex-message
   ///
   /// A message is complex when it begins (after optional whitespace/bidi)
-  /// with `.input`, `.local`, or `.match`; otherwise it is simple.
+  /// with `.input`, `.local`, `.match`, or `{{`; otherwise it is simple. The
+  /// leading whitespace/bidi is consumed here only to decide which production
+  /// applies; for a simple message it is restored so it becomes part of the
+  /// pattern text (the conformance suite expects a simple message's leading
+  /// whitespace and bidi controls to be formatted, case bidi.json 0).
   private mutating func parseMessage() throws -> Message {
+    let start = index
     skipOptionalWhitespace()
     if atEnd {
       return .message(declarations: [], pattern: Pattern())
@@ -54,6 +59,7 @@ public struct Parser {
     if looksLikeComplexStart() {
       return try parseComplexMessage()
     }
+    index = start
     return try parseSimpleMessage()
   }
 
@@ -83,8 +89,12 @@ public struct Parser {
   /// first text run's first character; an escaped-char start becomes the
   /// first text run's first (unescaped) character; a placeholder start is
   /// just the first pattern item.
+  ///
+  /// The leading `o` (optional whitespace/bidi) is NOT discarded: the
+  /// conformance suite expects a simple message's leading whitespace and bidi
+  /// controls to be part of the formatted text (case bidi.json 0), so they
+  /// are left for `parsePattern` to read as text characters.
   private mutating func parseSimpleMessage() throws -> Message {
-    skipOptionalWhitespace()
     var startText = ""
     if !atEnd && peek() != "{" {
       if peek() == "\\" {
@@ -92,6 +102,8 @@ public struct Parser {
       } else if CharClass.isSimpleStartChar(peek()) {
         startText.append(peek())
         index += 1
+      } else if Whitespace.isWhitespace(peek()) || Bidi.isBidi(peek()) {
+        // The leading `o`: leave it for parsePattern (it is text).
       } else {
         throw syntaxError("expected a simple-start character or a placeholder")
       }
@@ -591,10 +603,16 @@ public struct Parser {
   }
 
   /// name = [bidi] name-start *name-char [bidi]
+  ///
+  /// The leading and trailing bidi marks are consumed (they are part of the
+  /// grammar) but are NOT part of the name's value: the spec says they "are
+  /// not part of the value of the name and MUST be treated as if they were not
+  /// present when matching name or identifier strings". So the returned name
+  /// excludes them.
   private mutating func parseName() throws -> String {
     var result = ""
+    // Leading bidi: consumed, not part of the value.
     while !atEnd && Bidi.isBidi(peek()) {
-      result.append(peek())
       index += 1
     }
     guard !atEnd && CharClass.isNameStart(peek()) else {
@@ -606,8 +624,8 @@ public struct Parser {
       result.append(peek())
       index += 1
     }
+    // Trailing bidi: consumed, not part of the value.
     while !atEnd && Bidi.isBidi(peek()) {
-      result.append(peek())
       index += 1
     }
     return result
