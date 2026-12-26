@@ -17,103 +17,11 @@
   },
   {
     "file": "functions/currency.json",
-    "index": 0
-  },
-  {
-    "file": "functions/currency.json",
-    "index": 1
-  },
-  {
-    "file": "functions/currency.json",
-    "index": 2
-  },
-  {
-    "file": "functions/currency.json",
-    "index": 3
-  },
-  {
-    "file": "functions/currency.json",
-    "index": 4
-  },
-  {
-    "file": "functions/currency.json",
-    "index": 5
-  },
-  {
-    "file": "functions/currency.json",
-    "index": 6
-  },
-  {
-    "file": "functions/currency.json",
-    "index": 7
-  },
-  {
-    "file": "functions/currency.json",
-    "index": 8
-  },
-  {
-    "file": "functions/currency.json",
-    "index": 9
-  },
-  {
-    "file": "functions/currency.json",
-    "index": 10
-  },
-  {
-    "file": "functions/currency.json",
-    "index": 11
-  },
-  {
-    "file": "functions/integer.json",
-    "index": 0
-  },
-  {
-    "file": "functions/integer.json",
-    "index": 1
-  },
-  {
-    "file": "functions/integer.json",
-    "index": 2
-  },
-  {
-    "file": "functions/integer.json",
-    "index": 3
-  },
-  {
-    "file": "functions/integer.json",
-    "index": 4
-  },
-  {
-    "file": "functions/integer.json",
-    "index": 5
-  },
-  {
-    "file": "functions/integer.json",
-    "index": 6
-  },
-  {
-    "file": "functions/integer.json",
     "index": 7
   },
   {
     "file": "functions/integer.json",
-    "index": 8
-  },
-  {
-    "file": "functions/integer.json",
-    "index": 9
-  },
-  {
-    "file": "functions/integer.json",
-    "index": 10
-  },
-  {
-    "file": "functions/integer.json",
     "index": 11
-  },
-  {
-    "file": "functions/integer.json",
-    "index": 12
   },
   {
     "file": "functions/number.json",
@@ -121,46 +29,6 @@
   },
   {
     "file": "functions/offset.json",
-    "index": 0
-  },
-  {
-    "file": "functions/offset.json",
-    "index": 1
-  },
-  {
-    "file": "functions/offset.json",
-    "index": 2
-  },
-  {
-    "file": "functions/offset.json",
-    "index": 3
-  },
-  {
-    "file": "functions/offset.json",
-    "index": 4
-  },
-  {
-    "file": "functions/offset.json",
-    "index": 5
-  },
-  {
-    "file": "functions/offset.json",
-    "index": 6
-  },
-  {
-    "file": "functions/offset.json",
-    "index": 7
-  },
-  {
-    "file": "functions/offset.json",
-    "index": 8
-  },
-  {
-    "file": "functions/offset.json",
-    "index": 9
-  },
-  {
-    "file": "functions/offset.json",
     "index": 10
   },
   {
@@ -168,72 +36,8 @@
     "index": 11
   },
   {
-    "file": "functions/offset.json",
-    "index": 12
-  },
-  {
-    "file": "functions/offset.json",
-    "index": 13
-  },
-  {
-    "file": "functions/offset.json",
-    "index": 14
-  },
-  {
-    "file": "functions/offset.json",
-    "index": 15
-  },
-  {
-    "file": "functions/percent.json",
-    "index": 0
-  },
-  {
-    "file": "functions/percent.json",
-    "index": 1
-  },
-  {
-    "file": "functions/percent.json",
-    "index": 2
-  },
-  {
-    "file": "functions/percent.json",
-    "index": 3
-  },
-  {
-    "file": "functions/percent.json",
-    "index": 4
-  },
-  {
-    "file": "functions/percent.json",
-    "index": 5
-  },
-  {
-    "file": "functions/percent.json",
-    "index": 6
-  },
-  {
-    "file": "functions/percent.json",
-    "index": 7
-  },
-  {
-    "file": "functions/percent.json",
-    "index": 8
-  },
-  {
-    "file": "functions/percent.json",
-    "index": 9
-  },
-  {
-    "file": "functions/percent.json",
-    "index": 10
-  },
-  {
     "file": "functions/percent.json",
     "index": 11
-  },
-  {
-    "file": "functions/percent.json",
-    "index": 12
   },
   {
     "file": "pattern-selection.json",

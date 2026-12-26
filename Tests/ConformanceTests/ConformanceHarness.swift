@@ -214,12 +214,13 @@ struct ConformanceHarness {
         return .failed("parse error: \(error)")
       }
     case "functions/string.json", "fallback.json", "pattern-selection.json",
-         "bidi.json", "u-options.json", "functions/number.json":
+         "bidi.json", "u-options.json", "functions/number.json",
+         "functions/integer.json", "functions/currency.json",
+         "functions/percent.json", "functions/offset.json":
       // M2/M4 files: parse, validate, format, and compare the formatted string
       // and the emitted error types against the case's expectations.
       return runFormatCase(c)
     default:
-      // M4+: currency/integer/percent/offset functions — not implemented yet.
       return .notImplemented
     }
   }

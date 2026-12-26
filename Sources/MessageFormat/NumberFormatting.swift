@@ -49,6 +49,62 @@ enum NumberFormatting {
   /// The number-literal keywords used by numeric selection.
   static let selectionKeywords: Set<String> = ["zero", "one", "two", "few", "many", "other"]
 
+  /// The CLDR fraction digits for a currency code (the common ones the
+  /// conformance suite exercises). At M4 the currency data is a small table;
+  /// the full CLDR currencyData table lands with the locale work.
+  static func currencyFractionDigits(_ code: String) -> Int {
+    switch code.uppercased() {
+    case "JPY", "KRW", "VND": return 0
+    case "BHD", "IQD", "JOD", "KWD", "LYD", "ODR", "TND": return 3
+    case "ISK", "CLP": return 0
+    default: return 2
+    }
+  }
+
+  /// Multiply a number literal by 10 (for :percent) and return the new literal.
+  static func multiplyBy100(_ literal: NumberLiteral) -> NumberLiteral {
+    // Shifting the decimal point right by 2: move the exponent by +2 and
+    // re-derive the digit layout. The simplest exact approach: rebuild the
+    // digit string and re-parse.
+    var allDigits = literal.intDigits + literal.fracDigits
+    // The value is allDigits (with the point after intDigits.count) * 100.
+    // Multiplying by 100 shifts the point right by 2.
+    var pointFromRight = literal.fracDigits.count - 2
+    if pointFromRight < 0 {
+      allDigits += String(repeating: "0", count: -pointFromRight)
+      pointFromRight = 0
+    }
+    if pointFromRight > allDigits.count {
+      allDigits = String(repeating: "0", count: pointFromRight - allDigits.count) + allDigits
+    }
+    let intPart = String(allDigits.prefix(allDigits.count - pointFromRight))
+    let fracPart = String(allDigits.suffix(pointFromRight))
+    return NumberLiteral(
+      negative: literal.negative, intDigits: intPart, fracDigits: fracPart, exponent: 0
+    )
+  }
+
+  /// Add or subtract an integer offset from a number literal, returning the
+  /// new literal. The offset is a small integer; the arithmetic is done on the
+  /// literal's value (exact for the integer offsets the conformance uses).
+  static func applyOffset(_ literal: NumberLiteral, add: Int, subtract: Int) -> NumberLiteral {
+    let delta = Double(add) - Double(subtract)
+    let newValue = literal.value + delta
+    // Re-serialize the new value as a number-literal string and re-parse it so
+    // the digit layout is consistent.
+    let s = formatPlain(newValue)
+    return parseNumberLiteral(s) ?? literal
+  }
+
+  /// Format a Double as a plain decimal string (no grouping, no exponent) for
+  /// re-parsing. Used by :offset.
+  static func formatPlain(_ value: Double) -> String {
+    if value == value.rounded() && abs(value) < 1e15 {
+      return String(Int64(value))
+    }
+    return String(value)
+  }
+
   /// Parse a number-literal string, or nil when it does not match the
   /// production. The production:
   ///   number-literal = ["-"] (%x30 / (%x31-39 *DIGIT)) ["." 1*DIGIT] [%i"e" ["-" / "+"] 1*DIGIT]

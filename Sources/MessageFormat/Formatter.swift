@@ -107,6 +107,9 @@ public struct Formatter {
         bindings[name] = applyFunction(value, to: resolved, bindings: bindings)
       case .local(let name, let value):
         let resolved = resolveExpression(value, bindings: bindings)
+        // A local declaration whose expression resolved to a fallback binds
+        // the fallback, so a later use of the variable reports the variable
+        // (the conformance's currency case 7 re-uses $n after a bad :currency).
         bindings[name] = resolved
       }
     }
@@ -195,25 +198,29 @@ public struct Formatter {
     expression: Expression,
     bindings: [String: ResolvedValue]
   ) -> ResolvedValue {
-    // Resolve the options (non-fatal errors only).
+    // Resolve the options (non-fatal errors only). Track which options were
+    // set by a literal (the `select` option of the number functions must be a
+    // literal; a variable select emits bad-option).
     var options: [String: ResolvedValue] = [:]
+    var literalOptionNames = Set<String>()
     for option in function.options {
       let value: ResolvedValue
       switch option.value {
       case .literal(let s):
         value = ResolvedValue(string: s)
+        literalOptionNames.insert(option.name)
       case .variable(let name):
         if let bound = bindings[name] {
           value = bound
         } else if let input = inputs[name] {
           value = ResolvedValue(string: input)
         } else {
-          errors.append(FormatError(type: "unresolved-variable", reason: "option variable \\(name) has no value"))
+          errors.append(FormatError(type: "unresolved-variable", reason: "option variable \(name) has no value"))
           value = .fallback("$\(name)")
         }
       }
       if value.isFallback {
-        errors.append(FormatError(type: "bad-option", reason: "option \\(option.name) resolved to a fallback"))
+        errors.append(FormatError(type: "bad-option", reason: "option \(option.name) resolved to a fallback"))
         continue
       }
       options[option.name] = value
@@ -282,6 +289,35 @@ public struct Formatter {
       // emits bad-option and the value does not support selection.
       return resolveNumber(
         operand: operand, options: options, function: function,
+        literalOptionNames: literalOptionNames,
+        directionality: directionality, requiresIsolation: requiresIsolation,
+        expression: expression
+      )
+    case "integer":
+      return resolveInteger(
+        operand: operand, options: options, function: function,
+        literalOptionNames: literalOptionNames,
+        directionality: directionality, requiresIsolation: requiresIsolation,
+        expression: expression
+      )
+    case "percent":
+      return resolvePercent(
+        operand: operand, options: options, function: function,
+        literalOptionNames: literalOptionNames,
+        directionality: directionality, requiresIsolation: requiresIsolation,
+        expression: expression
+      )
+    case "offset":
+      return resolveOffset(
+        operand: operand, options: options, function: function,
+        literalOptionNames: literalOptionNames,
+        directionality: directionality, requiresIsolation: requiresIsolation,
+        expression: expression
+      )
+    case "currency":
+      return resolveCurrency(
+        operand: operand, options: options, function: function,
+        literalOptionNames: literalOptionNames,
         directionality: directionality, requiresIsolation: requiresIsolation,
         expression: expression
       )
@@ -296,6 +332,7 @@ public struct Formatter {
     operand: ResolvedValue?,
     options: [String: ResolvedValue],
     function: Function,
+    literalOptionNames: Set<String>,
     directionality: Directionality,
     requiresIsolation: Bool,
     expression: Expression
@@ -321,12 +358,7 @@ public struct Formatter {
       // Determine whether the select option was set by a literal or a variable.
       // The options mapping lost that distinction, so check the function's
       // options directly.
-      selectIsLiteral = function.options.contains { opt in
-        opt.name == "select" && {
-          if case .literal = opt.value { return true }
-          return false
-        }()
-      }
+      selectIsLiteral = literalOptionNames.contains("select")
       if !selectIsLiteral {
         errors.append(FormatError(type: "bad-option", reason: ":number select must be a literal"))
         selectMode = select.string
@@ -374,6 +406,296 @@ public struct Formatter {
       }
     }
     return result
+  }
+
+  /// Resolve an :integer expression: like :number but the value is truncated
+  /// to an integer (the fraction is dropped), and the fraction digit options
+  /// are discarded.
+  private mutating func resolveInteger(
+    operand: ResolvedValue?,
+    options: [String: ResolvedValue],
+    function: Function,
+    literalOptionNames: Set<String>,
+    directionality: Directionality,
+    requiresIsolation: Bool,
+    expression: Expression
+  ) -> ResolvedValue {
+    guard let operand else {
+      errors.append(FormatError(type: "bad-operand", reason: ":integer has no operand"))
+      return fallbackFor(expression, operandValue: nil)
+    }
+    if operand.isFallback {
+      return fallbackFor(expression, operandValue: operand)
+    }
+    guard let literal = NumberFormatting.parseNumberLiteral(operand.string) else {
+      errors.append(FormatError(type: "bad-operand", reason: ":integer operand is not a number-literal"))
+      return fallbackFor(expression, operandValue: operand)
+    }
+    // Truncate to an integer: drop the fraction digits and apply any exponent.
+    var allDigits = literal.intDigits + literal.fracDigits
+    var pointFromRight = literal.fracDigits.count - literal.exponent
+    if pointFromRight < 0 {
+      allDigits += String(repeating: "0", count: -pointFromRight)
+      pointFromRight = 0
+    }
+    if pointFromRight > allDigits.count {
+      allDigits = String(repeating: "0", count: pointFromRight - allDigits.count) + allDigits
+    }
+    let intPartDigits = String(allDigits.prefix(allDigits.count - pointFromRight))
+    var intLiteral = NumberLiteral(
+      negative: literal.negative, intDigits: intPartDigits, fracDigits: "", exponent: 0
+    )
+    // The `select` option must be a literal.
+    var selectMode = "plural"
+    var selectIsLiteral = true
+    if let select = options["select"] {
+      selectIsLiteral = literalOptionNames.contains("select")
+      if !selectIsLiteral {
+        errors.append(FormatError(type: "bad-option", reason: ":integer select must be a literal"))
+      }
+      selectMode = select.string
+    }
+    var stringOptions = options.mapValues { $0.string }
+    // Discard the fraction digit options for :integer.
+    stringOptions.removeValue(forKey: "minimumFractionDigits")
+    stringOptions.removeValue(forKey: "maximumFractionDigits")
+    stringOptions.removeValue(forKey: "minimumSignificantDigits")
+    for name in ["minimumIntegerDigits", "maximumSignificantDigits"] {
+      guard let value = stringOptions[name] else { continue }
+      if !NumberFormatting.isValidDigitSizeOption(value) {
+        errors.append(FormatError(type: "bad-option", reason: ":integer \(name) value \(value) is not a digit size"))
+        stringOptions.removeValue(forKey: name)
+      }
+    }
+    let formatted = NumberFormatting.format(intLiteral, options: stringOptions)
+    let exact = NumberFormatting.exactSerialization(intLiteral, options: stringOptions)
+    let locale = "en"
+    let supportsSelection = selectIsLiteral
+    var result = ResolvedValue(
+      string: formatted, directionality: directionality,
+      requiresIsolation: requiresIsolation, supportsSelection: supportsSelection
+    )
+    if supportsSelection {
+      let exactStr = exact
+      let mode = selectMode
+      result.matcher = { key in
+        numberMatch(key: key, exact: exactStr, mode: mode, literal: intLiteral, locale: locale)
+      }
+      result.comparator = { key1, key2 in numberBetterThan(key1: key1, key2: key2) }
+    }
+    return result
+  }
+
+  /// Resolve a :percent expression: the operand's value is multiplied by 100.
+  private mutating func resolvePercent(
+    operand: ResolvedValue?,
+    options: [String: ResolvedValue],
+    function: Function,
+    literalOptionNames: Set<String>,
+    directionality: Directionality,
+    requiresIsolation: Bool,
+    expression: Expression
+  ) -> ResolvedValue {
+    guard let operand else {
+      errors.append(FormatError(type: "bad-operand", reason: ":percent has no operand"))
+      return fallbackFor(expression, operandValue: nil)
+    }
+    if operand.isFallback {
+      return fallbackFor(expression, operandValue: operand)
+    }
+    guard let literal = NumberFormatting.parseNumberLiteral(operand.string) else {
+      errors.append(FormatError(type: "bad-operand", reason: ":percent operand is not a number-literal"))
+      return fallbackFor(expression, operandValue: operand)
+    }
+    let percentLiteral = NumberFormatting.multiplyBy100(literal)
+    var selectMode = "plural"
+    var selectIsLiteral = true
+    if let select = options["select"] {
+      selectIsLiteral = literalOptionNames.contains("select")
+      if !selectIsLiteral {
+        errors.append(FormatError(type: "bad-option", reason: ":percent select must be a literal"))
+      }
+      selectMode = select.string
+    }
+    var stringOptions = options.mapValues { $0.string }
+    for name in ["minimumFractionDigits", "maximumFractionDigits", "minimumIntegerDigits", "minimumSignificantDigits", "maximumSignificantDigits"] {
+      guard let value = stringOptions[name] else { continue }
+      if !NumberFormatting.isValidDigitSizeOption(value) {
+        errors.append(FormatError(type: "bad-option", reason: ":percent \(name) value \(value) is not a digit size"))
+        stringOptions.removeValue(forKey: name)
+      }
+    }
+    let formatted = NumberFormatting.format(percentLiteral, options: stringOptions)
+    let exact = NumberFormatting.exactSerialization(percentLiteral, options: stringOptions)
+    let locale = "en"
+    let supportsSelection = selectIsLiteral
+    var result = ResolvedValue(
+      string: formatted, directionality: directionality,
+      requiresIsolation: requiresIsolation, supportsSelection: supportsSelection
+    )
+    if supportsSelection {
+      let exactStr = exact
+      let mode = selectMode
+      result.matcher = { key in
+        numberMatch(key: key, exact: exactStr, mode: mode, literal: percentLiteral, locale: locale)
+      }
+      result.comparator = { key1, key2 in numberBetterThan(key1: key1, key2: key2) }
+    }
+    return result
+  }
+
+  /// Resolve an :offset expression: exactly one of add/subtract (digit size
+  /// options) is required; the operand's value is adjusted by it.
+  private mutating func resolveOffset(
+    operand: ResolvedValue?,
+    options: [String: ResolvedValue],
+    function: Function,
+    literalOptionNames: Set<String>,
+    directionality: Directionality,
+    requiresIsolation: Bool,
+    expression: Expression
+  ) -> ResolvedValue {
+    guard let operand else {
+      errors.append(FormatError(type: "bad-operand", reason: ":offset has no operand"))
+      return fallbackFor(expression, operandValue: nil)
+    }
+    if operand.isFallback {
+      return fallbackFor(expression, operandValue: operand)
+    }
+    guard let literal = NumberFormatting.parseNumberLiteral(operand.string) else {
+      errors.append(FormatError(type: "bad-operand", reason: ":offset operand is not a number-literal"))
+      return fallbackFor(expression, operandValue: operand)
+    }
+    // Exactly one of add/subtract, each a digit size option. Unknown options
+    // are ignored (the conformance's offset case 9 has add=1 foo=13 and expects
+    // the offset applied with no error); only the add/subtract requirement and
+    // the digit-size validity emit bad-option.
+    let hasAdd = options["add"] != nil
+    let hasSubtract = options["subtract"] != nil
+    var addValue = 0
+    var subtractValue = 0
+    var badOption = false
+    if hasAdd == hasSubtract {
+      // Neither or both: bad-option.
+      errors.append(FormatError(type: "bad-option", reason: ":offset requires exactly one of add/subtract"))
+      badOption = true
+    } else if hasAdd, let v = options["add"] {
+      if NumberFormatting.isValidDigitSizeOption(v.string), let n = Int(v.string) {
+        addValue = n
+      } else {
+        errors.append(FormatError(type: "bad-option", reason: ":offset add value is not a digit size"))
+        badOption = true
+      }
+    } else if hasSubtract, let v = options["subtract"] {
+      if NumberFormatting.isValidDigitSizeOption(v.string), let n = Int(v.string) {
+        subtractValue = n
+      } else {
+        errors.append(FormatError(type: "bad-option", reason: ":offset subtract value is not a digit size"))
+        badOption = true
+      }
+    }
+    if badOption {
+      return fallbackFor(expression, operandValue: operand)
+    }
+    let offsetLiteral = NumberFormatting.applyOffset(literal, add: addValue, subtract: subtractValue)
+    var stringOptions = options.mapValues { $0.string }
+    stringOptions.removeValue(forKey: "add")
+    stringOptions.removeValue(forKey: "subtract")
+    let formatted = NumberFormatting.format(offsetLiteral, options: stringOptions)
+    let exact = NumberFormatting.exactSerialization(offsetLiteral, options: stringOptions)
+    let locale = "en"
+    var result = ResolvedValue(
+      string: formatted, directionality: directionality,
+      requiresIsolation: requiresIsolation, supportsSelection: true
+    )
+    let exactStr = exact
+    result.matcher = { key in
+      numberMatch(key: key, exact: exactStr, mode: "plural", literal: offsetLiteral, locale: locale)
+    }
+    result.comparator = { key1, key2 in numberBetterThan(key1: key1, key2: key2) }
+    return result
+  }
+
+  /// Resolve a :currency expression: a numeric operand with a `currency`
+  /// option (a 3-letter code), formatted with the currency's fraction digits.
+  private mutating func resolveCurrency(
+    operand: ResolvedValue?,
+    options: [String: ResolvedValue],
+    function: Function,
+    literalOptionNames: Set<String>,
+    directionality: Directionality,
+    requiresIsolation: Bool,
+    expression: Expression
+  ) -> ResolvedValue {
+    guard let operand else {
+      errors.append(FormatError(type: "bad-operand", reason: ":currency has no operand"))
+      return fallbackFor(expression, operandValue: nil)
+    }
+    if operand.isFallback {
+      return fallbackFor(expression, operandValue: operand)
+    }
+    guard let literal = NumberFormatting.parseNumberLiteral(operand.string) else {
+      errors.append(FormatError(type: "bad-operand", reason: ":currency operand is not a number-literal"))
+      return fallbackFor(expression, operandValue: operand)
+    }
+    // The currency option is required for a numeric operand.
+    guard let currencyOption = options["currency"] else {
+      errors.append(FormatError(type: "bad-operand", reason: ":currency numeric operand has no currency option"))
+      return fallbackFor(expression, operandValue: operand)
+    }
+    let code = currencyOption.string
+    // The currency code must be 3 letters.
+    guard code.count == 3, code.allSatisfy({ $0.isLetter }) else {
+      errors.append(FormatError(type: "bad-option", reason: ":currency code \(code) is not a 3-letter code"))
+      return fallbackFor(expression, operandValue: operand)
+    }
+    var stringOptions = options.mapValues { $0.string }
+    stringOptions.removeValue(forKey: "currency")
+    // The fraction digits come from the currency unless fractionDigits is set.
+    let currencyDigits = NumberFormatting.currencyFractionDigits(code)
+    if let fd = stringOptions["fractionDigits"] {
+      if fd == "auto" {
+        stringOptions["minimumFractionDigits"] = String(currencyDigits)
+        stringOptions["maximumFractionDigits"] = String(currencyDigits)
+      } else if NumberFormatting.isValidDigitSizeOption(fd), let n = Int(fd) {
+        stringOptions["minimumFractionDigits"] = String(n)
+        stringOptions["maximumFractionDigits"] = String(n)
+      } else {
+        errors.append(FormatError(type: "bad-option", reason: ":currency fractionDigits \(fd) is not valid"))
+      }
+      stringOptions.removeValue(forKey: "fractionDigits")
+    } else {
+      stringOptions["minimumFractionDigits"] = String(currencyDigits)
+      stringOptions["maximumFractionDigits"] = String(currencyDigits)
+    }
+    for name in ["minimumIntegerDigits"] {
+      guard let value = stringOptions[name] else { continue }
+      if !NumberFormatting.isValidDigitSizeOption(value) {
+        errors.append(FormatError(type: "bad-option", reason: ":currency \(name) value \(value) is not a digit size"))
+        stringOptions.removeValue(forKey: name)
+      }
+    }
+    // Format with the currency symbol prefix (en-US: $ for USD, EUR for EUR).
+    let symbol = currencySymbol(code)
+    let numberPart = NumberFormatting.format(literal, options: stringOptions)
+    let formatted = symbol + numberPart
+    var result = ResolvedValue(
+      string: formatted, directionality: directionality,
+      requiresIsolation: requiresIsolation, supportsSelection: false
+    )
+    return result
+  }
+
+  /// The currency symbol for a code (en-US style; the full CLDR symbol tables
+  /// land with the locale work).
+  private func currencySymbol(_ code: String) -> String {
+    switch code.uppercased() {
+    case "USD": return "$"
+    case "EUR": return "€"
+    case "GBP": return "£"
+    case "JPY": return "¥"
+    default: return code.uppercased()
+    }
   }
 
   /// The fallback value for an expression that failed to resolve, per the
