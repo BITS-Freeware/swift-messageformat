@@ -348,8 +348,11 @@ public struct Formatter {
       return fallbackFor(expression, operandValue: nil)
     }
     if operand.isFallback {
-      // The operand is a fallback (e.g. an unresolved variable); the
-      // unresolved-variable error was already emitted.
+      // The operand is a fallback (e.g. an unresolved variable). The
+      // unresolved-variable error was already emitted; :number on a fallback
+      // operand also emits bad-operand because the fallback is not a
+      // number-literal (the conformance's fallback case 3).
+      errors.append(FormatError(type: "bad-operand", reason: ":number operand is not a number-literal"))
       return fallbackFor(expression, operandValue: operand)
     }
     guard let literal = NumberFormatting.parseNumberLiteral(operand.string) else {
@@ -390,15 +393,22 @@ public struct Formatter {
     // Format the number.
     let formatted = NumberFormatting.format(literal, options: stringOptions)
     // Build the resolved value with selection support unless select is a
-    // variable (bad-option) — then it does not support selection.
+    // variable (bad-option) — then it does not support selection. The numeric
+    // payload carries the literal, options, and sign display so a later number
+    // function (e.g. :offset over this :number) inherits them.
     let exact = NumberFormatting.exactSerialization(literal, options: stringOptions)
     let locale = "en"  // M4: the conformance default locale
     let supportsSelection = selectIsLiteral
+    let payload = NumberPayload(
+      literal: literal, options: stringOptions,
+      signDisplay: stringOptions["signDisplay"] ?? "auto"
+    )
     var result = ResolvedValue(
       string: formatted,
       directionality: directionality,
       requiresIsolation: requiresIsolation,
-      supportsSelection: supportsSelection
+      supportsSelection: supportsSelection,
+      numberPayload: payload
     )
     if supportsSelection {
       let exactStr = exact
@@ -476,9 +486,14 @@ public struct Formatter {
     let exact = NumberFormatting.exactSerialization(intLiteral, options: stringOptions)
     let locale = "en"
     let supportsSelection = selectIsLiteral
+    let payload = NumberPayload(
+      literal: intLiteral, options: stringOptions,
+      signDisplay: stringOptions["signDisplay"] ?? "auto"
+    )
     var result = ResolvedValue(
       string: formatted, directionality: directionality,
-      requiresIsolation: requiresIsolation, supportsSelection: supportsSelection
+      requiresIsolation: requiresIsolation, supportsSelection: supportsSelection,
+      numberPayload: payload
     )
     if supportsSelection {
       let exactStr = exact
@@ -567,9 +582,23 @@ public struct Formatter {
     if operand.isFallback {
       return fallbackFor(expression, operandValue: operand)
     }
-    guard let literal = NumberFormatting.parseNumberLiteral(operand.string) else {
-      errors.append(FormatError(type: "bad-operand", reason: ":offset operand is not a number-literal"))
-      return fallbackFor(expression, operandValue: operand)
+    // The operand may be a number-function resolved value (e.g. a :integer or
+    // :number with signDisplay), whose formatted string is not a number-literal
+    // ("+41"). Read its numeric payload instead, inheriting the sign display
+    // and options (the conformance's offset cases 10, 11).
+    let literal: NumberLiteral
+    var inheritedSignDisplay = "auto"
+    var inheritedOptions: [String: String] = [:]
+    if let payload = operand.numberPayload {
+      literal = payload.literal
+      inheritedSignDisplay = payload.signDisplay
+      inheritedOptions = payload.options
+    } else {
+      guard let parsed = NumberFormatting.parseNumberLiteral(operand.string) else {
+        errors.append(FormatError(type: "bad-operand", reason: ":offset operand is not a number-literal"))
+        return fallbackFor(expression, operandValue: operand)
+      }
+      literal = parsed
     }
     // Exactly one of add/subtract, each a digit size option. Unknown options
     // are ignored (the conformance's offset case 9 has add=1 foo=13 and expects
@@ -606,12 +635,25 @@ public struct Formatter {
     var stringOptions = options.mapValues { $0.string }
     stringOptions.removeValue(forKey: "add")
     stringOptions.removeValue(forKey: "subtract")
+    // Inherit the operand's sign display and options (the conformance's offset
+    // cases 10, 11: a :integer/:number with signDisplay=always keeps the "+").
+    if stringOptions["signDisplay"] == nil {
+      stringOptions["signDisplay"] = inheritedSignDisplay
+    }
+    for (k, v) in inheritedOptions where stringOptions[k] == nil {
+      stringOptions[k] = v
+    }
     let formatted = NumberFormatting.format(offsetLiteral, options: stringOptions)
     let exact = NumberFormatting.exactSerialization(offsetLiteral, options: stringOptions)
     let locale = "en"
+    let payload = NumberPayload(
+      literal: offsetLiteral, options: stringOptions,
+      signDisplay: stringOptions["signDisplay"] ?? "auto"
+    )
     var result = ResolvedValue(
       string: formatted, directionality: directionality,
-      requiresIsolation: requiresIsolation, supportsSelection: true
+      requiresIsolation: requiresIsolation, supportsSelection: true,
+      numberPayload: payload
     )
     let exactStr = exact
     result.matcher = { key in
@@ -639,16 +681,33 @@ public struct Formatter {
     if operand.isFallback {
       return fallbackFor(expression, operandValue: operand)
     }
-    guard let literal = NumberFormatting.parseNumberLiteral(operand.string) else {
-      errors.append(FormatError(type: "bad-operand", reason: ":currency operand is not a number-literal"))
-      return fallbackFor(expression, operandValue: operand)
+    // The operand may be a :currency resolved value (e.g. {$n :currency} over
+    // a $n bound to {42 :currency currency=EUR}), whose formatted string is
+    // not a number-literal ("€42.00"). Read its numeric payload and inherit
+    // its currency (the conformance's currency case 7).
+    let literal: NumberLiteral
+    var inheritedCurrency: String?
+    if let payload = operand.numberPayload {
+      literal = payload.literal
+      inheritedCurrency = payload.currency
+    } else {
+      guard let parsed = NumberFormatting.parseNumberLiteral(operand.string) else {
+        errors.append(FormatError(type: "bad-operand", reason: ":currency operand is not a number-literal"))
+        return fallbackFor(expression, operandValue: operand)
+      }
+      literal = parsed
     }
-    // The currency option is required for a numeric operand.
-    guard let currencyOption = options["currency"] else {
+    // The currency option is required for a numeric operand; a :currency
+    // operand supplies it through its payload.
+    let code: String
+    if let currencyOption = options["currency"] {
+      code = currencyOption.string
+    } else if let inherited = inheritedCurrency {
+      code = inherited
+    } else {
       errors.append(FormatError(type: "bad-operand", reason: ":currency numeric operand has no currency option"))
       return fallbackFor(expression, operandValue: operand)
     }
-    let code = currencyOption.string
     // The currency code must be 3 letters.
     guard code.count == 3, code.allSatisfy({ $0.isLetter }) else {
       errors.append(FormatError(type: "bad-option", reason: ":currency code \(code) is not a 3-letter code"))
@@ -684,9 +743,14 @@ public struct Formatter {
     let symbol = currencySymbol(code)
     let numberPart = NumberFormatting.format(literal, options: stringOptions)
     let formatted = symbol + numberPart
+    let payload = NumberPayload(
+      literal: literal, options: stringOptions,
+      signDisplay: stringOptions["signDisplay"] ?? "auto", currency: code
+    )
     var result = ResolvedValue(
       string: formatted, directionality: directionality,
-      requiresIsolation: requiresIsolation, supportsSelection: false
+      requiresIsolation: requiresIsolation, supportsSelection: false,
+      numberPayload: payload
     )
     return result
   }

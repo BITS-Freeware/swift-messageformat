@@ -62,6 +62,15 @@ public struct ResolvedValue: Sendable {
   /// Input/DecimalPlaces/Fails state here). Empty for library values.
   public var storage: [ObjectIdentifier: Any]
 
+  /// The numeric payload of a number-function resolved value: the parsed
+  /// number literal, the resolved options (as strings), the sign display, and
+  /// the currency code (for `:currency`). A later number function applied to
+  /// this value (e.g. `:offset` over a `:integer`) reads it instead of
+  /// re-parsing the formatted string, so the sign display and options are
+  /// inherited (the conformance's offset cases 10, 11 and currency case 7).
+  /// `nil` for non-number values.
+  public var numberPayload: NumberPayload?
+
   public init(
     string: String,
     isFallback: Bool = false,
@@ -71,7 +80,8 @@ public struct ResolvedValue: Sendable {
     supportsSelection: Bool = false,
     matcher: (@Sendable (String) -> Bool)? = nil,
     comparator: (@Sendable (String, String) -> Bool)? = nil,
-    storage: [ObjectIdentifier: Any] = [:]
+    storage: [ObjectIdentifier: Any] = [:],
+    numberPayload: NumberPayload? = nil
   ) {
     self.string = string
     self.isFallback = isFallback
@@ -82,8 +92,40 @@ public struct ResolvedValue: Sendable {
     self.matcher = matcher
     self.comparator = comparator
     self.storage = storage
+    self.numberPayload = numberPayload
   }
+}
 
+/// The numeric payload a number-function resolved value carries so a later
+/// number function can inherit its value, options, and sign display.
+public struct NumberPayload: Sendable {
+  /// The parsed number literal (the operand's value before this function's
+  /// formatting).
+  public var literal: NumberLiteral
+  /// The resolved options as strings (the function's options, minus the
+  /// number-function-specific ones the next function discards).
+  public var options: [String: String]
+  /// The sign display in effect ("auto", "always", "exceptZero", "negative",
+  /// "never"), inherited by a later number function.
+  public var signDisplay: String
+  /// The currency code, for a `:currency` value (so a later `:currency` over
+  /// it inherits the currency).
+  public var currency: String?
+
+  public init(
+    literal: NumberLiteral,
+    options: [String: String] = [:],
+    signDisplay: String = "auto",
+    currency: String? = nil
+  ) {
+    self.literal = literal
+    self.options = options
+    self.signDisplay = signDisplay
+    self.currency = currency
+  }
+}
+
+extension ResolvedValue {
   /// A fallback value with the given source string. Fallback values format as
   /// `{source}` (the formatter wraps them) and do not support selection.
   public static func fallback(_ source: String) -> ResolvedValue {

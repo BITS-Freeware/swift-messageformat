@@ -97,9 +97,12 @@ enum TestFunctions {
       }
     }
 
-    // Build the resolved value.
+    // Build the resolved value. The test functions produce a known LTR
+    // directionality (like the number functions) so the Default Bidi Strategy
+    // leaves them unwrapped (the conformance's pattern-selection cases expect a
+    // bare "1", not an isolated one).
     let stringValue = formatTestNumber(state.input, decimalPlaces: state.decimalPlaces)
-    var result = ResolvedValue(string: stringValue)
+    var result = ResolvedValue(string: stringValue, directionality: .ltr)
     result.testState = state
     // Selection support: :test:format cannot be used for selection, and a
     // value whose `fails=select` is set does not support selection either (the

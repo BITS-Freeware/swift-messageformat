@@ -1,27 +1,11 @@
 [
   {
-    "file": "fallback.json",
-    "index": 3
-  },
-  {
-    "file": "functions/currency.json",
-    "index": 7
-  },
-  {
     "file": "functions/integer.json",
     "index": 11
   },
   {
     "file": "functions/number.json",
     "index": 38
-  },
-  {
-    "file": "functions/offset.json",
-    "index": 10
-  },
-  {
-    "file": "functions/offset.json",
-    "index": 11
   },
   {
     "file": "pattern-selection.json",

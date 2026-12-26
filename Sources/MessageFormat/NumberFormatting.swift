@@ -17,18 +17,18 @@
 import Foundation
 
 /// A parsed number-literal: sign, integer digits, fraction digits, exponent.
-struct NumberLiteral {
-  var negative: Bool
+public struct NumberLiteral {
+  public var negative: Bool
   /// The integer digits without a leading zero (or "0").
-  var intDigits: String
+  public var intDigits: String
   /// The fraction digits (possibly empty).
-  var fracDigits: String
+  public var fracDigits: String
   /// The exponent (0 when absent).
-  var exponent: Int
+  public var exponent: Int
 
   /// The numerical value (for selection and arithmetic). At M4 this is a Double
   /// for selection comparisons; exact formatting uses the digit strings.
-  var value: Double {
+  public var value: Double {
     var v = Double(intDigits) ?? 0
     if !fracDigits.isEmpty {
       var scale = 1.0
