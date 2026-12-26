@@ -43,8 +43,10 @@ public enum Serializer {
 
   private static func serializeDeclaration(_ decl: Declaration) -> String {
     switch decl {
-    case .input(let name, _):
-      return ".input {$\(name)}"
+    case .input(let name, let value):
+      // The .input declaration's value is a variable-expression; serialize it
+      // fully (it may carry a function and attributes).
+      return ".input \(serializeExpression(value))"
     case .local(let name, let value):
       return ".local $\(name) = \(serializeExpression(value))"
     }
