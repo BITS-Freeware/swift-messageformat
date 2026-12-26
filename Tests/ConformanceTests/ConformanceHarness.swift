@@ -22,6 +22,7 @@
 // in and the expected-failures list shrinks as milestones land.
 
 import Foundation
+@testable import MessageFormat
 
 /// One conformance case, decoded from the vendored JSON.
 struct ConformanceCase {
@@ -113,12 +114,39 @@ struct ConformanceHarness {
     return cases
   }
 
-  /// Runs one case through the library. At M0 this always returns
-  /// `.notImplemented`; M1 replaces the body with a real call.
+  /// Runs one case through the library. At M1 the parser is wired in: the
+  /// syntax cases are checked at the parse level (a syntax-errors case passes
+  /// when the parser rejects it, a syntax case passes when the parser accepts
+  /// it). The formatted-output check (`exp`) lands at M2 with the formatter;
+  /// the data-model-error, resolution, and function cases stay expected
+  /// failures until their milestones.
   func run(_ c: ConformanceCase) -> CaseOutcome {
-    // M0: no implementation. Every case is "not implemented", which the
-    // comparison step treats as a failure matched against the expected list.
-    return .notImplemented
+    switch c.file {
+    case "syntax-errors.json":
+      // These sources must be REJECTED by the parser.
+      do {
+        _ = try Parser.parse(c.src)
+        if ProcessInfo.processInfo.environment["M1_DEBUG"] != nil {
+          print("M1-DEBUG accepted (should reject): \(c.src.debugDescription)")
+        }
+        return .failed("expected a parse error but the parser accepted it")
+      } catch {
+        return .passed
+      }
+    case "syntax.json":
+      // These sources must PARSE. The `exp` (formatted output) is verified at
+      // M2; at M1 the parse-level check is what this milestone delivers.
+      do {
+        _ = try Parser.parse(c.src)
+        return .passed
+      } catch {
+        return .failed("parse error: \(error)")
+      }
+    default:
+      // M2+: resolution, data-model errors, functions, bidi, fallback,
+      // pattern-selection, u-options — not implemented at M1.
+      return .notImplemented
+    }
   }
 
   /// The outcome of comparing a run result against the expected-failures list.

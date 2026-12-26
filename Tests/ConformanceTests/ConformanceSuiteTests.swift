@@ -26,9 +26,12 @@ final class ConformanceSuiteTests: XCTestCase {
     let result = harness.runAll()
     // At M0 the suite is all expected failures; the harness must report no
     // errors. If a case unexpectedly passes or fails unlisted, fail here.
-    XCTAssertEmpty(result.errors, "conformance harness errors: \(result.errors.prefix(10))")
+    if !result.errors.isEmpty {
+      for e in result.errors { print("HARNESS-ERROR: \(e)") }
+    }
+    XCTAssertEqual(result.errors.count, 0, "conformance harness errors (\(result.errors.count) total)")
     // Record the counts so a human reading the test output sees them.
-    print("M0 conformance: \(result.passes)/\(result.total) cases pass (the rest are expected failures)")
+    print("M1 conformance: \(result.passes)/\(result.total) cases pass (the rest are expected failures)")
   }
 }
 
