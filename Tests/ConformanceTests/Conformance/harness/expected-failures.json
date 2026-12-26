@@ -32,10 +32,6 @@
     "index": 20
   },
   {
-    "file": "data-model-errors.json",
-    "index": 22
-  },
-  {
     "file": "fallback.json",
     "index": 0
   },
@@ -430,10 +426,6 @@
   {
     "file": "functions/percent.json",
     "index": 12
-  },
-  {
-    "file": "functions/string.json",
-    "index": 3
   },
   {
     "file": "functions/string.json",

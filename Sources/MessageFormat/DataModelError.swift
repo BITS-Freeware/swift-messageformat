@@ -228,15 +228,19 @@ public enum DataModelValidator {
         type: "missing-fallback-variant",
         reason: "no variant has all keys equal to the catch-all `*`")
     }
-    // Duplicate Variant: keys unique by string value.
+    // Duplicate Variant: keys unique by string value. A literal key and the
+    // catch-all `*` key are different kinds of key, so they never collide even
+    // when the literal's value is "*"; only literal keys compare by their
+    // string value (the spec: "Literal keys are compared by their string
+    // values, not their syntactical appearance").
     var seen = Set<String>()
     for variant in variants {
       let keyString = variant.keys.map { key -> String in
         switch key {
-        case .literal(let s): return s
-        case .fallback: return "*"
+        case .literal(let s): return "l\u{1F}" + s
+        case .fallback: return "f"
         }
-      }.joined(separator: "\u{1F}")
+      }.joined(separator: "\u{1E}")
       if seen.contains(keyString) {
         throw DataModelError(
           type: "duplicate-variant",

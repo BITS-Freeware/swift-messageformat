@@ -242,12 +242,17 @@ public struct Formatter {
     switch function.name {
     case "string":
       // :string — the resolved value is the operand's string, NFC-normalized
-      // for selection.
+      // for selection. Per the conformance (functions/string case 3), :string
+      // on a fallback operand still produces a selectable :string value (whose
+      // string is the operand's representation), NOT a fallback: the
+      // unresolved-variable error was already emitted, and the selector then
+      // supports selection (its Match just compares strings), so no
+      // bad-selector is emitted.
       let base = operand?.string ?? ""
       let nfc = normalizeNFC(base)
       // The matcher/comparator closures must not capture the mutating self,
       // so they use a free NFC function.
-      var result = ResolvedValue(
+      let result = ResolvedValue(
         string: nfc,
         directionality: directionality,
         requiresIsolation: requiresIsolation,
@@ -255,10 +260,6 @@ public struct Formatter {
         matcher: { key in nfcNormalize(key) == nfc },
         comparator: { _, _ in false }
       )
-      // :string with a fallback operand is a fallback.
-      if let operand, operand.isFallback {
-        result = fallbackFor(expression, operandValue: operand)
-      }
       return result
     case "test:function", "test:select", "test:format":
       // The test-only registry functions (conformance/README.md). They are
@@ -327,15 +328,18 @@ public struct Formatter {
         if bound.supportsSelection {
           resolvedSelectors.append(bound)
         } else {
-          errors.append(FormatError(type: "bad-selector", reason: "selector \\(name) does not support selection"))
+          // The selector's resolved value does not support selection (a
+          // fallback or a value without a selection-capable function), so a
+          // Bad Selector error is emitted per the spec.
+          errors.append(FormatError(type: "bad-selector", reason: "selector \(name) does not support selection"))
           resolvedSelectors.append(.fallback("$\(name)"))
         }
       } else if let input = inputs[name] {
         // An input variable without a function does not support selection.
-        errors.append(FormatError(type: "bad-selector", reason: "selector \\(name) does not support selection"))
+        errors.append(FormatError(type: "bad-selector", reason: "selector \(name) does not support selection"))
         resolvedSelectors.append(.fallback("$\(name)"))
       } else {
-        errors.append(FormatError(type: "unresolved-variable", reason: "selector \\(name) has no value"))
+        errors.append(FormatError(type: "unresolved-variable", reason: "selector \(name) has no value"))
         resolvedSelectors.append(.fallback("$\(name)"))
       }
     }
