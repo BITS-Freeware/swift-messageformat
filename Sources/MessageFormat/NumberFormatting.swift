@@ -373,9 +373,14 @@ func pluralRuleCategory(for literal: NumberLiteral, locale: String, type: Plural
     source += "e\(literal.exponent)"
   }
   let input = PluralInput(source: source, value: literal.value)
-  // The categories to try, in the CLDR order.
+  // The categories to try, in the CLDR order. Only categories the locale
+  // DEFINES are tried (an undefined category would otherwise fall through to
+  // the always-true `other` rule and match everything).
   let categories = ["zero", "one", "two", "few", "many", "other"]
   for category in categories {
+    guard PluralRules.isCategoryDefined(locale: locale, category: category, type: type) else {
+      continue
+    }
     if let rule = PluralRules.rule(for: locale, category: category, type: type) {
       if PluralRules.evaluate(rule, input: input) {
         return category

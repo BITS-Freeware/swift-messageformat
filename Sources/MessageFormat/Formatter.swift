@@ -226,8 +226,13 @@ public struct Formatter {
       options[option.name] = value
     }
 
-    // Process u: options (u:dir, u:id) before the handler.
-    var directionality: Directionality = .unknown
+    // Process u: options (u:dir, u:id) before the handler. A number function's
+    // resolved value has a known LTR directionality (numbers are neutral LTR)
+    // and does not require isolation, so the Default Bidi Strategy leaves it
+    // unwrapped (the conformance's bidi cases 16, 19, 20 expect a bare "1").
+    var directionality: Directionality = function.name == "number" || function.name == "integer"
+      || function.name == "percent" || function.name == "offset" || function.name == "currency"
+      ? .ltr : .unknown
     var requiresIsolation = false
     if let dir = options["u:dir"] {
       switch dir.string {

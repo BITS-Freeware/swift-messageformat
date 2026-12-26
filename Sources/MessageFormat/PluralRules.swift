@@ -131,6 +131,16 @@ public enum PluralRules {
     return parseRule(expr)
   }
 
+  /// Whether the locale defines a rule for the given category (the
+  /// "pluralRule-count-<category>" key exists). The `other` category is always
+  /// defined (it is the fallback). Numeric selection uses this to avoid
+  /// treating an undefined category as the always-true `other` rule.
+  public static func isCategoryDefined(locale: String, category: String, type: PluralType) -> Bool {
+    guard let rules = rulesFor(locale: locale, type: type) else { return false }
+    if category == "other" { return true }
+    return rules["pluralRule-count-\(category)"] != nil
+  }
+
   /// The plural type.
   public enum PluralType: String {
     case cardinal

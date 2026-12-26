@@ -1,17 +1,5 @@
 [
   {
-    "file": "bidi.json",
-    "index": 16
-  },
-  {
-    "file": "bidi.json",
-    "index": 19
-  },
-  {
-    "file": "bidi.json",
-    "index": 20
-  },
-  {
     "file": "fallback.json",
     "index": 3
   },
@@ -33,10 +21,6 @@
   },
   {
     "file": "functions/offset.json",
-    "index": 11
-  },
-  {
-    "file": "functions/percent.json",
     "index": 11
   },
   {
