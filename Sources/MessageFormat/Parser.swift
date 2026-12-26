@@ -152,6 +152,8 @@ public struct Parser {
   /// The `.input` declaration's value is a variable-expression:
   /// `{ $name … }`. The ABNF's
   /// `variable-expression = "{" o variable [s function] *(s attribute) o "}"`.
+  /// The conformance suite exercises `.input {$foo :x}` (a function on the
+  /// input variable), so the full variable-expression form is parsed here.
   private mutating func parseInputDeclaration() throws -> Declaration {
     skipOptionalWhitespace()
     guard peek() == "{" else {
@@ -164,12 +166,23 @@ public struct Parser {
     }
     index += 1
     let name = try parseName()
+    // The variable-expression may carry a function and attributes.
+    var function: Function?
+    if isNextAfterWhitespace(":") {
+      try skipRequiredWhitespace()
+      function = try parseFunction()
+    }
+    var attributes: [Attribute] = []
+    while isNextAfterWhitespace("@") {
+      try skipRequiredWhitespace()
+      attributes.append(try parseAttribute())
+    }
     skipOptionalWhitespace()
     guard peek() == "}" else {
       throw syntaxError("expected \"}\" to close the .input variable")
     }
     index += 1
-    let expr = Expression(operand: .variable(name: name))
+    let expr = Expression(operand: .variable(name: name), function: function, attributes: attributes)
     return .input(name: name, value: expr)
   }
 
@@ -223,7 +236,11 @@ public struct Parser {
       selectors.append(try parseName())
       if !peekIsSelectorStart() { break }
     }
-    skipOptionalWhitespace()
+    // The ABNF's matcher = match-statement s variant *(o variant): the "s"
+    // between the match-statement and the first variant is REQUIRED
+    // whitespace, so a selector run directly into a variant key (e.g.
+    // ".match $x* {{…}}") is a syntax error.
+    try skipRequiredWhitespace()
     var variants: [Variant] = []
     // variant *(o variant): at least one variant.
     while true {
@@ -239,7 +256,12 @@ public struct Parser {
   private mutating func parseVariant() throws -> Variant {
     var keys: [VariantKey] = []
     while true {
-      skipOptionalWhitespace()
+      // The ABNF's key *(s key): keys are separated by REQUIRED whitespace.
+      if !keys.isEmpty {
+        try skipRequiredWhitespace()
+      } else {
+        skipOptionalWhitespace()
+      }
       keys.append(try parseVariantKey())
       if !peekIsVariantKeyStart() { break }
     }

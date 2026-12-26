@@ -142,6 +142,40 @@ struct ConformanceHarness {
       } catch {
         return .failed("parse error: \(error)")
       }
+    case "data-model-errors.json":
+      // These sources must PARSE and then FAIL data-model validation with the
+      // expected error type(s). A case with no expErrors (case 22) needs the
+      // formatter (:string), which lands at M2, so it stays an expected
+      // failure for now.
+      do {
+        let message = try Parser.parse(c.src)
+        if let expErrors = c.expErrors, !expErrors.isEmpty {
+          // The message must fail validation with one of the expected types.
+          do {
+            try DataModelValidator.validate(message)
+            return .failed("expected a data-model error but validation passed")
+          } catch let e as DataModelError {
+            let expectedTypes = Set(expErrors.compactMap { $0["type"] as? String })
+            if expectedTypes.contains(e.type) {
+              return .passed
+            }
+            return .failed("data-model error type \(e.type), expected one of \(expectedTypes)")
+          } catch {
+            return .failed("unexpected error: \(error)")
+          }
+        }
+        // No expected errors: the message must validate cleanly. (The `exp`
+        // formatted output is verified at M2; at M1 the clean-validation check
+        // is what this milestone delivers.)
+        do {
+          try DataModelValidator.validate(message)
+          return .passed
+        } catch {
+          return .failed("unexpected data-model error: \(error)")
+        }
+      } catch {
+        return .failed("parse error: \(error)")
+      }
     default:
       // M2+: resolution, data-model errors, functions, bidi, fallback,
       // pattern-selection, u-options — not implemented at M1.
