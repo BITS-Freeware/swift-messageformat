@@ -101,14 +101,15 @@ enum TestFunctions {
     let stringValue = formatTestNumber(state.input, decimalPlaces: state.decimalPlaces)
     var result = ResolvedValue(string: stringValue)
     result.testState = state
-    // Selection support: :test:format cannot be used for selection.
-    if name != "test:format" {
+    // Selection support: :test:format cannot be used for selection, and a
+    // value whose `fails=select` is set does not support selection either (the
+    // conformance's pattern-selection cases 12 and 20 expect a bad-selector
+    // error for a `fails=select` selector).
+    if name != "test:format" && !state.failsSelect {
       result.supportsSelection = true
       let input = state.input
       let dp = state.decimalPlaces
-      let failsSelect = state.failsSelect
       result.matcher = { key in
-        if failsSelect { return false }
         if input == 1 && dp == 1 {
           return key == "1.0" || key == "1"
         }
@@ -118,7 +119,6 @@ enum TestFunctions {
         return false
       }
       result.comparator = { key1, _ in
-        if failsSelect { return false }
         return key1 == "1.0"
       }
     }

@@ -33,19 +33,7 @@
   },
   {
     "file": "fallback.json",
-    "index": 0
-  },
-  {
-    "file": "fallback.json",
     "index": 3
-  },
-  {
-    "file": "fallback.json",
-    "index": 5
-  },
-  {
-    "file": "fallback.json",
-    "index": 7
   },
   {
     "file": "functions/currency.json",
@@ -442,22 +430,6 @@
   {
     "file": "pattern-selection.json",
     "index": 5
-  },
-  {
-    "file": "pattern-selection.json",
-    "index": 11
-  },
-  {
-    "file": "pattern-selection.json",
-    "index": 12
-  },
-  {
-    "file": "pattern-selection.json",
-    "index": 20
-  },
-  {
-    "file": "u-options.json",
-    "index": 1
   },
   {
     "file": "u-options.json",

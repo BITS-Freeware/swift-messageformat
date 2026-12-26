@@ -142,16 +142,20 @@ public struct Formatter {
     var operandValue: ResolvedValue?
     if let operand = optionalOperand(expression) {
       operandValue = resolveOperand(operand, bindings: bindings)
-      if let ov = operandValue, ov.isFallback {
-        // An expression whose operand resolves to a fallback is a fallback.
-        return fallbackFor(expression, operandValue: ov)
-      }
     }
-    // 2. If there is a function, resolve it.
+    // 2. If there is a function, resolve it. The function is resolved even
+    //    when the operand is a fallback: the conformance's test functions
+    //    emit their own errors (bad-operand) for a non-number operand rather
+    //    than short-circuiting (pattern-selection case 11). Only a
+    //    function-less expression with a fallback operand is a fallback.
     if let function = expression.function {
       return resolveFunction(function, operand: operandValue, expression: expression, bindings: bindings)
     }
-    // 3. No function: the resolved value is the operand's (literal or variable).
+    // 3. No function: an expression whose operand resolves to a fallback is a
+    //    fallback; otherwise the resolved value is the operand's.
+    if let operandValue, operandValue.isFallback {
+      return fallbackFor(expression, operandValue: operandValue)
+    }
     return operandValue ?? .fallback(replacementCharacter)
   }
 
@@ -278,8 +282,20 @@ public struct Formatter {
   }
 
   /// The fallback value for an expression that failed to resolve, per the
-  /// spec's fallback-resolution rules.
+  /// spec's fallback-resolution rules:
+  /// - a literal operand: `|literal|` with `\` and `|` escaped,
+  /// - a variable operand: `$name`,
+  /// - a function expression with no operand: `:functionName`.
   private func fallbackFor(_ expression: Expression, operandValue: ResolvedValue?) -> ResolvedValue {
+    // A bare function expression (no operand) falls back to ":functionName".
+    // The parser stores a bare function expression's operand as .literal(""),
+    // so distinguish it by checking whether the function is present and the
+    // operand is the empty default.
+    if let function = expression.function {
+      if case .literal(let s) = expression.operand, s.isEmpty {
+        return .fallback(":\(function.name)")
+      }
+    }
     switch expression.operand {
     case .literal(let s):
       // |literal| with escaping applied to \ and |.
@@ -434,8 +450,14 @@ public struct Formatter {
       case .expression(let expression):
         let resolved = resolveExpression(expression, bindings: bindings)
         out += formatResolved(resolved, expression: expression)
-      case .markup:
-        // Markup formats to the empty string by default.
+      case .markup(let markup):
+        // Markup formats to the empty string by default. A u:dir option on
+        // markup is a bad option (the spec: "If this option is set on markup,
+        // a Bad Option error is emitted and the u:dir option and its option
+        // value are ignored").
+        if markup.options.contains(where: { $0.name == "u:dir" }) {
+          errors.append(FormatError(type: "bad-option", reason: "u:dir is not valid on markup"))
+        }
         break
       }
     }
@@ -444,6 +466,14 @@ public struct Formatter {
 
   /// Format one resolved value, applying the Default Bidi Strategy.
   private mutating func formatResolved(_ resolved: ResolvedValue, expression: Expression) -> String {
+    // A test-function value with failsFormat set emits a bad-option error when
+    // formatted and formats with a fallback (conformance/README.md). The
+    // fallback source is the expression's own fallback representation.
+    var resolved = resolved
+    if let state = resolved.testState, state.failsFormat {
+      errors.append(FormatError(type: "bad-option", reason: "test function fails=format"))
+      resolved = fallbackFor(expression, operandValue: resolved)
+    }
     let formatted: String
     if resolved.isFallback {
       // A fallback value formats as {source}.
