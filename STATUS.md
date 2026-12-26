@@ -7,7 +7,16 @@
 
 ## Needs the Maintainer
 
-- Nothing yet.
+- **PR creation is blocked by the token.** The `m0-skeleton-data-ci` branch is
+  pushed (commit `6480b25`, CI workflow included), but the GitHub token in
+  `~/.hermes/profiles/geist5/gh-token` is a fine-grained PAT without
+  pull-request write access: `gh pr create` and the REST pulls endpoint both
+  return 403 "Resource not accessible by personal access token", even though
+  the token has admin/maintain/push on the repo and `main` is protected. The
+  M0 PR must be opened by Mahler (or the token needs `Pull requests: read and
+  write`): https://github.com/Zyniker13/Geist5/pull/new/m0-skeleton-data-ci
+  Base `main`, head `m0-skeleton-data-ci`. The branch's CI workflow runs on
+  push, so a run should already be queued for it.
 
 ## Log
 
