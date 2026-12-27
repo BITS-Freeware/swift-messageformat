@@ -1,8 +1,8 @@
 # Status
 
-- **Current milestone:** M9 (Follow the CLDR data, 0.2.2) — all four steps done. Awaiting the green CI run to tag `v0.2.2`.
-- **Last done:** M9 steps 1–4 (`8a9e848`, `30a966b`, `b8d1858`, `1aa4b12`): the fixture oracle passes every option to ICU (780 cases changed); currency patterns are applied per LDML Part 3 (negative subpattern, minus sign in front otherwise, every literal kept); half-even rounding by default; the percent pattern's fraction digits apply; locale resolution checks the tag's own data first (en-IN keeps lakh/crore grouping). differences.txt is 90 lines (under 100); docs/DIFFERENCES.md quotes its sources. CHANGELOG 0.2.2 entry added. Conformance 441/441, expected-failures empty, check.sh green.
-- **Next step:** confirm CI green on `1aa4b12`, then tag `v0.2.2` on that green commit.
+- **Current milestone:** M9 (Follow the CLDR data, 0.2.2) — **complete**. `v0.2.2` is tagged on `35b30b2`, a commit whose CI is green on both platforms.
+- **Last done:** all four M9 steps. Step 1 (`8a9e848`): the fixture oracle passes every option to ICU (780 cases changed); locale resolution checks the tag's own data first (en-IN keeps lakh/crore grouping). Step 2 (`30a966b`): currency patterns applied per LDML Part 3 (negative subpattern, minus sign in front otherwise, every literal kept). Step 3 (`b8d1858`): half-even rounding by default; the percent pattern's fraction digits apply. Step 4 (`1aa4b12`): docs/DIFFERENCES.md rewritten with sourced sections; differences.txt is 90 lines (under 100). CHANGELOG 0.2.2 entry added. Conformance 441/441, expected-failures empty, check.sh green.
+- **Next step:** none in the roadmap. The only open item is the maintainer action below.
 - **Blocked on:** nothing.
 
 ## Needs the Maintainer
