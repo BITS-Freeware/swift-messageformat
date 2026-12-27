@@ -4,6 +4,49 @@ All notable changes to swift-messageformat are documented here. The format
 follows [Keep a Changelog](https://keepachangelog.com/), and the project adheres
 to [Semantic Versioning](https://semver.org/).
 
+## [0.2.3] - 2026-12-27
+
+Reads the pattern characters the way LDML Part 3 defines them. The library now
+matches ICU on every fixture case (15456 across twenty locales); the differences
+list is empty.
+
+### Added
+
+- **One LDML Part 3 pattern reader** (`NumberPattern.swift`): decimal, percent,
+  and currency patterns are read once — the positive and negative subpatterns
+  (split on `;`), the prefix and suffix around the digits, and the special
+  characters `-`, `+`, `%`, `‰`, and `¤` replaced by the locale's symbols.
+  Quoted text (`'…'`, with `''` for an apostrophe) is kept literal; every other
+  literal is kept. The currency and percent formatters use it. 9 unit tests
+  cover each special character, a quote, a prefix sign, and a negative
+  subpattern.
+- **Eight more fixture locales** (`scripts/make-number-fixtures.py`): tr, eu,
+  blo, nb, nl, fa, he, and de-CH — the pattern shapes the oracle must cover.
+  5888 cases added (15456 total).
+
+### Fixed
+
+- **The ar currency negative-sign bidi control** (the one remaining 0.2.2
+  difference) was a library bug, not a data difference: the library copied the
+  `-` in ar's negative subpattern as it is instead of replacing it with the
+  locale's minus sign. LDML Part 3 "Special Pattern Characters" replaces `-`
+  with the locale's minus sign (ar's `minusSign` is `\u200e-`). The pattern
+  reader fixes it; the library matches ICU exactly.
+- **Percent grouping**: the percent formatter groups with the percent pattern's
+  own sizes (blo's `%\xa0#,#0` groups every 2 digits), and the grouping
+  threshold is the primary group size, not a fixed 3.
+- **groupingSizes** reads only the positive subpattern and the integer digit
+  run, ignoring prefix/suffix literals and the negative subpattern's commas.
+
+### Notes
+
+- `differences.txt` is empty: the library matches ICU on all 15456 fixture
+  cases. `docs/DIFFERENCES.md` records the resolution of every former category
+  with its source.
+- No dependencies outside the Swift standard library and Foundation. Never
+  Foundation's NumberFormatter, Locale data, or ICU.
+- The conformance suite passes 441/441; the expected-failures list is empty.
+
 ## [0.2.2] - 2026-12-27
 
 Follows the CLDR data where 0.2.1 followed ICU's output instead. The ICU

@@ -1,8 +1,8 @@
 # Status
 
-- **Current milestone:** M10 (Read the pattern characters, 0.2.3). M9 (Follow the CLDR data, 0.2.2) is complete: `v0.2.2` is tagged on `35b30b2`, a commit whose CI is green on both platforms.
-- **Last done:** all four M9 steps. Step 1 (`8a9e848`): the fixture oracle passes every option to ICU (780 cases changed); locale resolution checks the tag's own data first (en-IN keeps lakh/crore grouping). Step 2 (`30a966b`): currency patterns applied per LDML Part 3 (negative subpattern, minus sign in front otherwise, every literal kept). Step 3 (`b8d1858`): half-even rounding by default; the percent pattern's fraction digits apply. Step 4 (`1aa4b12`): docs/DIFFERENCES.md rewritten with sourced sections; differences.txt is 90 lines (under 100). CHANGELOG 0.2.2 entry added. Conformance 441/441, expected-failures empty, check.sh green.
-- **Next step:** M10 step 1, one pattern reader for decimal, percent, and currency patterns (ROADMAP M10).
+- **Current milestone:** M10 (Read the pattern characters, 0.2.3) — all three steps done. Awaiting the green CI run to tag `v0.2.3`.
+- **Last done:** M10 steps 1–3 (`70b992a`, `dfd18ce`, `5c93096`): one LDML Part 3 pattern reader (`NumberPattern.swift`) for decimal, percent, and currency patterns (9 unit tests); eight more fixture locales (tr, eu, blo, nb, nl, fa, he, de-CH — 5888 cases added, 15456 total); the ar currency negative-sign bidi control fixed (it was a library bug — the `-` in a pattern is the locale's minus sign); percent grouping uses the percent pattern's sizes. The library matches ICU on all 15456 fixture cases; differences.txt is empty. CHANGELOG 0.2.3 entry added. Conformance 441/441, expected-failures empty, check.sh green.
+- **Next step:** confirm CI green, then tag `v0.2.3` on that green commit.
 - **Blocked on:** nothing.
 
 ## Needs the Maintainer
