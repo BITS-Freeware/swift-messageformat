@@ -22,7 +22,9 @@ echo "== regenerate data tables; fail on any difference =="
 # Regenerating and checking for a dirty tree proves the committed tables
 # always match the data (ROADMAP M0). M0 has no generator yet, so this is a
 # no-op placeholder that M1 fills in; it must still pass.
-if [ -x scripts/generate-tables.sh ]; then
+if [ -x scripts/gen-tables.py ]; then
+  python3 scripts/gen-tables.py --check
+elif [ -x scripts/generate-tables.sh ]; then
   scripts/generate-tables.sh
   if ! git diff --quiet -- Sources/MessageFormat/Generated; then
     echo "error: generated tables are out of date; run scripts/generate-tables.sh and commit" >&2

@@ -221,9 +221,10 @@ public enum PluralRules {
 
   // MARK: - Table loading
 
-  // The caches are keyed by the CLDR data directory they were loaded from, so
-  // changing `cldrDataURL` (as the test suites do, in different orders) does
-  // not serve a stale table loaded from a different or empty directory.
+  // The library reads its tables from the generated string literals (no file
+  // I/O at run time). `cldrDataURL` is an override used only by the test
+  // suites to point at a different copy of the CLDR data; when it is nil the
+  // generated tables are the source of truth.
   private static var cachedTableURL: URL?
   private static var cardinalTable: [String: [String: String]]?
   private static var ordinalTable: [String: [String: String]]?
@@ -250,11 +251,22 @@ public enum PluralRules {
     return table
   }
 
-  /// Load the plural table from the vendored CLDR data. The data is a bundle
-  /// resource in the test target; the library reads it from a path set by the
-  /// host (the conformance harness sets it). At runtime in the library, the
-  /// table is loaded from the bundle.
+  /// Load the plural table. With no `cldrDataURL` override the generated
+  /// string-literal tables are used (no file I/O). With an override the files
+  /// are read from the given directory (test suites only).
   static func loadPluralTable(_ type: PluralType) -> [String: [String: String]] {
+    if cldrDataURL == nil {
+      // Use the generated tables baked into the library.
+      let generated: [String: Any]
+      switch type {
+      case .cardinal: generated = GeneratedPluralRules.cardinal
+      case .ordinal: generated = GeneratedPluralRules.ordinal
+      }
+      if let table = generated as? [String: [String: String]] {
+        return table
+      }
+      return [:]
+    }
     let fileName = type == .cardinal ? "plurals.json" : "ordinals.json"
     let key = type == .cardinal ? "plurals-type-cardinal" : "plurals-type-ordinal"
     guard let url = pluralDataURL(fileName),
@@ -282,8 +294,9 @@ public enum PluralRules {
 
   // MARK: - Locale fallback tables
 
-  // Keyed by the data directory, like the plural tables, so a changed
-  // `cldrDataURL` drops the stale fallback tables.
+  // When `cldrDataURL` is nil (the normal library path) the generated
+  // string-literal tables are used; with an override the files are read from
+  // the directory (test suites only).
   private static var cachedFallbackURL: URL?
   private static var parentLocales: [String: String]?
   private static var likelySubtags: [String: String]?
@@ -300,7 +313,9 @@ public enum PluralRules {
   static func parentLocale(_ locale: String) -> String? {
     refreshFallbackCacheIfNeeded()
     if let p = parentLocales { return p[locale] }
-    let table = loadStringTable("parentLocales.json")
+    let table = cldrDataURL == nil
+      ? (GeneratedLocaleTables.parentLocales as? [String: String] ?? [:])
+      : loadStringTable("parentLocales.json")
     parentLocales = table
     return table[locale]
   }
@@ -308,7 +323,9 @@ public enum PluralRules {
   static func likelySubtag(_ locale: String) -> String? {
     refreshFallbackCacheIfNeeded()
     if let l = likelySubtags { return l[locale] }
-    let table = loadLikelySubtags()
+    let table = cldrDataURL == nil
+      ? (GeneratedLocaleTables.likelySubtags as? [String: String] ?? [:])
+      : loadLikelySubtags()
     likelySubtags = table
     return table[locale]
   }
