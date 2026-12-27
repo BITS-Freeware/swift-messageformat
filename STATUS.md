@@ -1,13 +1,13 @@
 # Status
 
-- **Current milestone:** M8 (Close the 0.2.0 gaps, 0.2.1) — **complete**. `v0.2.1` is tagged on `0a3efdb`, a commit whose CI is green on both platforms.
+- **Current milestone:** M9 (Follow the CLDR data, 0.2.2), added after a review of 0.2.1. Working directly on `main`.
 - **Last done:** all four M8 gates. Gate 1 (`a121d9b`): one data path — `PluralRules.cldrDataURL` and the file-reading path are gone; the caches are static lets set once; verified with ten green Linux CI runs in a row (run 52058618277). Gates 2 and 3 (`797f1c9`, `0a3efdb`): every ICU difference is listed in `Tests/Conformance/number-fixtures/differences.txt` (2485 cases) and `NumberFixtureTests` fails on any unlisted mismatch or stale entry; CLDR `currencySpacing` is generated and applied; two real bugs fixed (half-up rounding, double spacing). CHANGELOG 0.2.1 entry added. Conformance 441/441, expected-failures empty, check.sh green.
-- **Next step:** none in the roadmap. The only open item is the maintainer action below.
+- **Next step:** M9 step 1: pass every option, `signDisplay` included, to ICU in `scripts/make-number-fixtures.py` and regenerate.
 - **Blocked on:** nothing.
 
 ## Needs the Maintainer
 
-- **Move to BITS-Freeware** (after M8 and `v0.2.1`).
+- **Move to BITS-Freeware** (after M9 and `v0.2.2`).
 
 ## Log
 
