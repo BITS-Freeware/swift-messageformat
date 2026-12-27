@@ -1,8 +1,8 @@
 # Status
 
 - **Current milestone:** M7 (Close the gaps, 0.2.0), added after a review of 0.1.0. Working directly on `main`.
-- **Last done:** M7 gate 1 (`76b1490`, `5da2860`): vendored cldr-core 49.1.0 supplemental tables (plurals, ordinals, likelySubtags, parentLocales, numberingSystems, currencyData) and cldr-numbers-full 49.1.0 numbers for all 657 locales under `data/cldr/` with licenses; `scripts/gen-tables.py` regenerates `Sources/MessageFormat/Generated/*.swift` as string literals decoded at first use (`--check` fails on drift; `check.sh` runs it); `PluralRules` uses the generated tables with no `cldrDataURL` override — the library reads no file at run time. Conformance 441/441, check.sh green.
-- **Next step:** M7 gate 2 (Locales): BCP 47 parsing, likely-subtag/parent-locale resolution, `-u-nu-` numbering systems, and per-locale symbols/patterns/grouping for the number functions.
+- **Last done:** M7 gate 2 (`bf7ece6`): locale resolution and per-locale number formatting. `Locale.swift` resolves a BCP 47 tag through likely subtags and parent locales (root fallback), honours `-u-nu-` numbering systems, and reads each locale's symbols, patterns, grouping sizes, currency fractions, and digits from the generated tables. `Formatter` takes a `locale` parameter (default "en") and formats `:number`, `:integer`, `:percent`, `:currency`, and `:offset` with that locale's data; `:percent` appends the locale's percent sign and carries a numeric payload. `NumberFormatting.format` maps ASCII digits to the numbering system's digits. `gen-tables.py` keeps symbols whole and adds numberingDigits/currencyFractions. 18 LocaleTests prove resolution, grouping, digits, and currency fractions. Conformance 441/441, check.sh green.
+- **Next step:** M7 gate 3 (Plural samples for every locale): `testCLDRSamplesPass` must walk every locale in the pinned plurals.json and ordinals.json through the public API and the generated tables, asserting the locale count equals each file's.
 - **Blocked on:** nothing.
 
 ## Needs the Maintainer
