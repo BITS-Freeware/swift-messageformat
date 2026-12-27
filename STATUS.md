@@ -1,21 +1,13 @@
 # Status
 
-- **Current milestone:** M6 (Documentation and 0.1.0) — COMPLETE: the README API guide, verified examples, `CHANGELOG.md`, and the `v0.1.0` tag are landed; CI is green on both platforms; `scripts/check.sh` green. Working directly on `main` (per the maintainer's instruction: no branches, no PRs).
+- **Current milestone:** M7 (Close the gaps, 0.2.0), added after a review of 0.1.0. Working directly on `main`.
 - **Last done:** M6 on `main` (`c7a2b5b`, tag `v0.1.0`): the README is an API guide (install, usage, data model, functions, input limits, fuzzing/benchmarking, development); `ReadmeExamplesTests` reproduces and asserts every README example against the real API; the `.input` serializer emits the full variable-expression (fixing the round-trip for `.input` with a function); `CHANGELOG.md` records 0.1.0. The `v0.1.0` tag is pushed on a commit whose CI is green on both platforms (run 52027097118, both jobs success), and `expected-failures.txt` is empty. **All six milestones (M0–M6) are complete.**
-- **Next step:** the project is at 0.1.0. The remaining maintainer action is to move the repository to BITS-Freeware (listed below). No further roadmap work.
+- **Next step:** M7 step 1: vendor the pinned `cldr-json` packages under `data/cldr/` and write `scripts/gen-tables.py`.
 - **Blocked on:** nothing.
 
 ## Needs the Maintainer
 
-- **Move to BITS-Freeware.** swift-messageformat is complete and tagged
-  `v0.1.0`. Per the ROADMAP's M6 done-when, the repository should move to the
-  BITS-Freeware organization. This needs a person with the organization's
-  settings (the bot's token reaches only this repository).
-- **CI visibility was blocked by the token but is now resolved.** The GitHub
-  token in `~/.hermes/profiles/geist5/gh-token` now has Actions read access
-  (the runs list and `gh run view` work), so CI runs can be watched. The token
-  still lacks pull-request write access, but per the maintainer's instruction
-  (2026-12-26) the bot commits directly to `main` and never opens PRs.
+- **Move to BITS-Freeware** (after M7 and `v0.2.0`).
 
 ## Log
 
