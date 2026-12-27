@@ -1,8 +1,8 @@
 # Status
 
-- **Current milestone:** M10 (Read the pattern characters, 0.2.3) — all three steps done. Awaiting the green CI run to tag `v0.2.3`.
-- **Last done:** M10 steps 1–3 (`70b992a`, `dfd18ce`, `5c93096`): one LDML Part 3 pattern reader (`NumberPattern.swift`) for decimal, percent, and currency patterns (9 unit tests); eight more fixture locales (tr, eu, blo, nb, nl, fa, he, de-CH — 5888 cases added, 15456 total); the ar currency negative-sign bidi control fixed (it was a library bug — the `-` in a pattern is the locale's minus sign); percent grouping uses the percent pattern's sizes. The library matches ICU on all 15456 fixture cases; differences.txt is empty. CHANGELOG 0.2.3 entry added. Conformance 441/441, expected-failures empty, check.sh green.
-- **Next step:** confirm CI green, then tag `v0.2.3` on that green commit.
+- **Current milestone:** M10 (Read the pattern characters, 0.2.3) — **complete**. `v0.2.3` is tagged on `e53e7b9`, a commit whose CI is green on both platforms.
+- **Last done:** all three M10 steps. Step 1 (`70b992a`): one LDML Part 3 pattern reader (`NumberPattern.swift`) for decimal, percent, and currency patterns (9 unit tests). Step 2 (`dfd18ce`): eight more fixture locales (tr, eu, blo, nb, nl, fa, he, de-CH — 5888 cases added, 15456 total); percent grouping uses the percent pattern's sizes. Step 3 (`5c93096`): the ar currency negative-sign bidi control fixed (a library bug — the `-` in a pattern is the locale's minus sign); docs/DIFFERENCES.md has no difference section. The library matches ICU on all 15456 fixture cases; differences.txt is empty. CHANGELOG 0.2.3 entry added. Conformance 441/441, expected-failures empty, check.sh green.
+- **Next step:** none in the roadmap. The only open item is the maintainer action below.
 - **Blocked on:** nothing.
 
 ## Needs the Maintainer
