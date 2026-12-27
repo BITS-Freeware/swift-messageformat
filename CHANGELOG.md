@@ -4,6 +4,45 @@ All notable changes to swift-messageformat are documented here. The format
 follows [Keep a Changelog](https://keepachangelog.com/), and the project adheres
 to [Semantic Versioning](https://semver.org/).
 
+## [0.2.2] - 2026-12-27
+
+Follows the CLDR data where 0.2.1 followed ICU's output instead. The ICU
+fixture differences drop from 2,485 cases to 90, and every remaining difference
+is one the vendored data really supports.
+
+### Changed
+
+- **Currency patterns per LDML Part 3** (M9 step 2): the currency formatter
+  formats the absolute value and lets the pattern place the sign. A negative
+  subpattern (a `;`-separated second section) is used for negative values with
+  every literal kept — including bidi controls (ar's U+200F) and the minus
+  sign; with no negative subpattern the locale's minus sign goes in front of
+  the positive pattern. The suffix keeps only the pattern's true literals.
+- **Half-even rounding by default** (M9 step 3): the default rounding mode is
+  half-even (banker's rounding), as LDML Part 3 defines and ICU uses: 0.5 is 0,
+  1.5 is 2, 0.999 with 2 digits is 1.00.
+- **Percent pattern digits** (M9 step 3): the percent formatter applies the
+  percent pattern's fraction-digit counts when the case sets no explicit
+  fraction-digit option (en's `#,##0%` means zero fraction digits, so 0.999 is
+  100%).
+- **Fixture oracle** (M9 step 1): `scripts/make-number-fixtures.py` passes
+  every option to ICU, `signDisplay` included (always via the locale's
+  plus-sign prefix; exceptZero via a zero-value special case). 780 fixture
+  cases changed.
+- **Locale resolution** (M9 step 1): `resolveBaseTag` checks the tag's own
+  number data before walking the parent chain, so en-IN keeps its lakh/crore
+  grouping instead of falling back to en-001.
+- `docs/DIFFERENCES.md` is rewritten: one remaining difference section (the ar
+  currency negative-sign bidi control), each quoting the vendored data or the
+  specification it follows; the resolved categories are listed with their
+  sources. `differences.txt` is 90 lines (under the 100-line target).
+
+### Notes
+
+- No dependencies outside the Swift standard library and Foundation. Never
+  Foundation's NumberFormatter, Locale data, or ICU.
+- The conformance suite passes 441/441; the expected-failures list is empty.
+
 ## [0.2.1] - 2026-12-27
 
 Closes the gaps a review of 0.2.0 found: the tests that matter most now run

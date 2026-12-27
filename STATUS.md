@@ -1,8 +1,8 @@
 # Status
 
-- **Current milestone:** M9 (Follow the CLDR data, 0.2.2), added after a review of 0.2.1. Working directly on `main`.
-- **Last done:** all four M8 gates. Gate 1 (`a121d9b`): one data path — `PluralRules.cldrDataURL` and the file-reading path are gone; the caches are static lets set once; verified with ten green Linux CI runs in a row (run 52058618277). Gates 2 and 3 (`797f1c9`, `0a3efdb`): every ICU difference is listed in `Tests/Conformance/number-fixtures/differences.txt` (2485 cases) and `NumberFixtureTests` fails on any unlisted mismatch or stale entry; CLDR `currencySpacing` is generated and applied; two real bugs fixed (half-up rounding, double spacing). CHANGELOG 0.2.1 entry added. Conformance 441/441, expected-failures empty, check.sh green.
-- **Next step:** M9 step 1: pass every option, `signDisplay` included, to ICU in `scripts/make-number-fixtures.py` and regenerate.
+- **Current milestone:** M9 (Follow the CLDR data, 0.2.2) — all four steps done. Awaiting the green CI run to tag `v0.2.2`.
+- **Last done:** M9 steps 1–4 (`8a9e848`, `30a966b`, `b8d1858`, `1aa4b12`): the fixture oracle passes every option to ICU (780 cases changed); currency patterns are applied per LDML Part 3 (negative subpattern, minus sign in front otherwise, every literal kept); half-even rounding by default; the percent pattern's fraction digits apply; locale resolution checks the tag's own data first (en-IN keeps lakh/crore grouping). differences.txt is 90 lines (under 100); docs/DIFFERENCES.md quotes its sources. CHANGELOG 0.2.2 entry added. Conformance 441/441, expected-failures empty, check.sh green.
+- **Next step:** confirm CI green on `1aa4b12`, then tag `v0.2.2` on that green commit.
 - **Blocked on:** nothing.
 
 ## Needs the Maintainer
