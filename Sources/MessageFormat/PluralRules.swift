@@ -221,140 +221,43 @@ public enum PluralRules {
 
   // MARK: - Table loading
 
-  // The library reads its tables from the generated string literals (no file
-  // I/O at run time). `cldrDataURL` is an override used only by the test
-  // suites to point at a different copy of the CLDR data; when it is nil the
-  // generated tables are the source of truth.
-  private static var cachedTableURL: URL?
-  private static var cardinalTable: [String: [String: String]]?
-  private static var ordinalTable: [String: [String: String]]?
+  // The library has ONE data path: the generated string-literal tables
+  // (ROADMAP M8 gate 1). There is no file reading and no override; the
+  // caches are set once and never mutated afterwards, so they are safe
+  // without a lock (the old mutable cache was the likely cause of the Linux
+  // heap corruption that 8458459 covered with a lock).
+  private static let cardinalTable: [String: [String: String]] = {
+    (GeneratedPluralRules.cardinal as? [String: [String: String]]) ?? [:]
+  }()
+
+  private static let ordinalTable: [String: [String: String]] = {
+    (GeneratedPluralRules.ordinal as? [String: [String: String]]) ?? [:]
+  }()
 
   static func loadTable(_ type: PluralType) -> [String: [String: String]] {
-    let currentURL = cldrDataURL
-    if currentURL != cachedTableURL {
-      // The data directory changed; drop the stale caches.
-      cachedTableURL = currentURL
-      cardinalTable = nil
-      ordinalTable = nil
-    }
     switch type {
-    case .cardinal:
-      if let t = cardinalTable { return t }
-    case .ordinal:
-      if let t = ordinalTable { return t }
+    case .cardinal: return cardinalTable
+    case .ordinal: return ordinalTable
     }
-    let table = loadPluralTable(type)
-    switch type {
-    case .cardinal: cardinalTable = table
-    case .ordinal: ordinalTable = table
-    }
-    return table
-  }
-
-  /// Load the plural table. With no `cldrDataURL` override the generated
-  /// string-literal tables are used (no file I/O). With an override the files
-  /// are read from the given directory (test suites only).
-  static func loadPluralTable(_ type: PluralType) -> [String: [String: String]] {
-    if cldrDataURL == nil {
-      // Use the generated tables baked into the library.
-      let generated: [String: Any]
-      switch type {
-      case .cardinal: generated = GeneratedPluralRules.cardinal
-      case .ordinal: generated = GeneratedPluralRules.ordinal
-      }
-      if let table = generated as? [String: [String: String]] {
-        return table
-      }
-      return [:]
-    }
-    let fileName = type == .cardinal ? "plurals.json" : "ordinals.json"
-    let key = type == .cardinal ? "plurals-type-cardinal" : "plurals-type-ordinal"
-    guard let url = pluralDataURL(fileName),
-      let data = try? Data(contentsOf: url),
-      let root = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
-      let sup = root["supplemental"] as? [String: Any],
-      let table = sup[key] as? [String: [String: String]]
-    else {
-      return [:]
-    }
-    return table
-  }
-
-  /// The URL of a supplemental CLDR data file. The conformance harness sets
-  /// `MessageFormat.cldrDataURL` to the directory containing the files; the
-  /// library falls back to the main bundle's resources.
-  nonisolated(unsafe) public static var cldrDataURL: URL?
-
-  static func pluralDataURL(_ fileName: String) -> URL? {
-    if let dir = cldrDataURL {
-      return dir.appendingPathComponent(fileName)
-    }
-    return Bundle.main.url(forResource: fileName, withExtension: nil)
   }
 
   // MARK: - Locale fallback tables
 
-  // When `cldrDataURL` is nil (the normal library path) the generated
-  // string-literal tables are used; with an override the files are read from
-  // the directory (test suites only).
-  private static var cachedFallbackURL: URL?
-  private static var parentLocales: [String: String]?
-  private static var likelySubtags: [String: String]?
+  // Set once from the generated tables; never mutated afterwards.
+  private static let parentLocalesTable: [String: String] = {
+    (GeneratedLocaleTables.parentLocales as? [String: String]) ?? [:]
+  }()
 
-  private static func refreshFallbackCacheIfNeeded() {
-    let currentURL = cldrDataURL
-    if currentURL != cachedFallbackURL {
-      cachedFallbackURL = currentURL
-      parentLocales = nil
-      likelySubtags = nil
-    }
-  }
+  private static let likelySubtagsTable: [String: String] = {
+    (GeneratedLocaleTables.likelySubtags as? [String: String]) ?? [:]
+  }()
 
   static func parentLocale(_ locale: String) -> String? {
-    refreshFallbackCacheIfNeeded()
-    if let p = parentLocales { return p[locale] }
-    let table = cldrDataURL == nil
-      ? (GeneratedLocaleTables.parentLocales as? [String: String] ?? [:])
-      : loadStringTable("parentLocales.json")
-    parentLocales = table
-    return table[locale]
+    parentLocalesTable[locale]
   }
 
   static func likelySubtag(_ locale: String) -> String? {
-    refreshFallbackCacheIfNeeded()
-    if let l = likelySubtags { return l[locale] }
-    let table = cldrDataURL == nil
-      ? (GeneratedLocaleTables.likelySubtags as? [String: String] ?? [:])
-      : loadLikelySubtags()
-    likelySubtags = table
-    return table[locale]
-  }
-
-  static func loadStringTable(_ fileName: String) -> [String: String] {
-    let key = fileName.replacingOccurrences(of: ".json", with: "")
-    guard let url = pluralDataURL(fileName),
-      let data = try? Data(contentsOf: url),
-      let root = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
-      let sup = root["supplemental"] as? [String: Any],
-      let section = sup[key] as? [String: Any],
-      // The parentLocales table nests its entries under "parentLocale".
-      let table = (section["parentLocale"] as? [String: String]) ?? (section as? [String: String])
-    else {
-      return [:]
-    }
-    return table
-  }
-
-  static func loadLikelySubtags() -> [String: String] {
-    guard let url = pluralDataURL("likelySubtags.json"),
-      let data = try? Data(contentsOf: url),
-      let root = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
-      let sup = root["supplemental"] as? [String: Any],
-      let table = sup["likelySubtags"] as? [String: String]
-    else {
-      return [:]
-    }
-    return table
+    likelySubtagsTable[locale]
   }
 }
 

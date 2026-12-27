@@ -7,14 +7,8 @@ import XCTest
 @testable import MessageFormat
 
 final class ReadmeExamplesTests: XCTestCase {
-  override func setUp() {
-    // Point the plural-rule loader at the vendored CLDR data so the usage
-    // example's plural selection works.
-    let thisFile = URL(fileURLWithPath: #filePath)
-    let root = thisFile.deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
-      .appendingPathComponent("Tests/ConformanceTests/Conformance")
-    PluralRules.cldrDataURL = root.appendingPathComponent("cldr-data/supplemental")
-  }
+  // The library reads its plural rules from the generated tables (ROADMAP M8
+  // gate 1); there is no data-directory override to set.
 
   /// The README's main usage example.
   func testReadmeUsageExample() throws {

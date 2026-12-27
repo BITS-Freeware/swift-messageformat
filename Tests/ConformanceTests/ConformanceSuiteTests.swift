@@ -20,9 +20,8 @@ final class ConformanceSuiteTests: XCTestCase {
 
   func testConformanceSuiteRunsAndReports() throws {
     let root = try conformanceRoot()
-    // Point the plural-rule loader at the vendored CLDR data so numeric
-    // selection (plural/ordinal) can evaluate the CLDR rules.
-    PluralRules.cldrDataURL = root.appendingPathComponent("cldr-data/supplemental")
+    // The library reads its plural rules from the generated tables (ROADMAP
+    // M8 gate 1); there is no data-directory override to set.
     let expectedURL = root.appendingPathComponent("harness/expected-failures.json")
     let expected = try ConformanceHarness.loadExpectedFailures(from: expectedURL)
     let harness = ConformanceHarness(conformanceRoot: root, expectedFailures: expected)

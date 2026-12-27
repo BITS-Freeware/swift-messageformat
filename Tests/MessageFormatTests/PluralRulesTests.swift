@@ -6,17 +6,8 @@ import XCTest
 @testable import MessageFormat
 
 final class PluralRulesTests: XCTestCase {
-  override func setUp() {
-    // Point the plural-rule loader at the vendored CLDR data. The tests run
-    // from the package checkout, so the data is found relative to this file.
-    let thisFile = URL(fileURLWithPath: #filePath)
-    let packageRoot = thisFile.deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
-    let supplemental = packageRoot
-      .appendingPathComponent("Tests/ConformanceTests/Conformance/cldr-data/supplemental")
-    if FileManager.default.fileExists(atPath: supplemental.path) {
-      PluralRules.cldrDataURL = supplemental
-    }
-  }
+  // The library reads its plural rules from the generated tables (ROADMAP M8
+  // gate 1); there is no data-directory override to set.
 
   func testEnglishCardinalRules() throws {
     // en: one = "i = 1 and v = 0", other = "". The CLDR en one samples are
@@ -76,10 +67,8 @@ final class PluralRulesTests: XCTestCase {
   func testCLDRSamplesPass() throws {
     // ROADMAP M7 gate 3: walk every locale in the pinned plurals.json and
     // ordinals.json through the library's public API and its GENERATED tables
-    // (no cldrDataURL override — the library's normal run-time path), and
-    // assert the number of locales checked equals the number in each file.
-    PluralRules.cldrDataURL = nil
-
+    // (the library's only data path, ROADMAP M8 gate 1), and assert the
+    // number of locales checked equals the number in each file.
     let packageRoot = URL(fileURLWithPath: #filePath)
       .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
     let supplemental = packageRoot.appendingPathComponent("data/cldr/supplemental")
