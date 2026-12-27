@@ -1,13 +1,13 @@
 # Status
 
-- **Current milestone:** M9 (Follow the CLDR data, 0.2.2) — **complete**. `v0.2.2` is tagged on `35b30b2`, a commit whose CI is green on both platforms.
+- **Current milestone:** M10 (Read the pattern characters, 0.2.3). M9 (Follow the CLDR data, 0.2.2) is complete: `v0.2.2` is tagged on `35b30b2`, a commit whose CI is green on both platforms.
 - **Last done:** all four M9 steps. Step 1 (`8a9e848`): the fixture oracle passes every option to ICU (780 cases changed); locale resolution checks the tag's own data first (en-IN keeps lakh/crore grouping). Step 2 (`30a966b`): currency patterns applied per LDML Part 3 (negative subpattern, minus sign in front otherwise, every literal kept). Step 3 (`b8d1858`): half-even rounding by default; the percent pattern's fraction digits apply. Step 4 (`1aa4b12`): docs/DIFFERENCES.md rewritten with sourced sections; differences.txt is 90 lines (under 100). CHANGELOG 0.2.2 entry added. Conformance 441/441, expected-failures empty, check.sh green.
-- **Next step:** none in the roadmap. The only open item is the maintainer action below.
+- **Next step:** M10 step 1, one pattern reader for decimal, percent, and currency patterns (ROADMAP M10).
 - **Blocked on:** nothing.
 
 ## Needs the Maintainer
 
-- **Move to BITS-Freeware** (after M9 and `v0.2.2`).
+- **Move to BITS-Freeware** (after M10 and `v0.2.3`).
 
 ## Log
 
