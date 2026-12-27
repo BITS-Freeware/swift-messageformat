@@ -65,3 +65,17 @@ A review of 0.2.0 found that the tests that matter most don't run against what t
 3. **Currency spacing.** `docs/DIFFERENCES.md` says the library follows the CLDR data where ICU puts a space between a currency symbol and the number, but that space comes from CLDR's own `currencySpacing` data (`beforeCurrency` and `afterCurrency`, with `currencyMatch`, `surroundingMatch`, and `insertBetween`), which the generator doesn't read. Generate it and apply it, and check every other section of `docs/DIFFERENCES.md` the same way: a difference stays only when the vendored CLDR data really says what the library does, quoted with its path in the data.
 4. **A clean tag.** `v0.2.0` sits on a commit whose next commit was red on Linux. Tag `v0.2.1` only on a green commit that includes the fixes above.
 Done when: all four hold, every conformance case still passes, `expected-failures.txt` is still empty, CI is green on both platforms, `CHANGELOG.md` has a 0.2.1 entry, and tag `v0.2.1` is pushed on a green commit. Then list "Move to BITS-Freeware" under Needs the Maintainer again.
+
+## M9: Follow the CLDR data, 0.2.2
+M8 made the ICU fixture test strict, but `differences.txt` lists 2,485 of the 9,568 cases, and `docs/DIFFERENCES.md` explains them with claims the vendored data doesn't support:
+- **Currency negative sign (838 cases).** It says CLDR puts the sign "with the number", so en formats `$-1.00`. LDML Part 3 says that when a pattern has no negative subpattern, the negative form is the positive one with the locale's minus sign put in front, so en is `-$1.00`, as ICU gives.
+- **Currency bidi controls (480 cases).** It says `data/cldr/main/ar/numbers.json` has no control characters in the currency pattern. That pattern is `\u200f#,##0.00\u00a0¤;\u200f-#,##0.00\u00a0¤`: it starts with U+200F, which the library drops.
+- **Rounding (335 + 86 + 62 cases).** It says CLDR doesn't pin a rounding mode, so the library rounds half up. LDML Part 3 makes half-even the default rounding mode.
+- **Sign display (684 cases).** `scripts/make-number-fixtures.py` skips `signDisplay` when it calls ICU, so these "differences" compare the library with ICU output made without the option. That's a fault in the oracle, not a difference.
+
+Steps, one commit each with `scripts/check.sh` green:
+1. Fix the fixture script so ICU gets every option the case names (`signDisplay` through the number skeleton's sign settings, and any other option it drops), regenerate, and say in the commit how many cases each fix changed.
+2. Apply the patterns as LDML Part 3 defines them: the negative subpattern when there is one, the minus sign in front of the positive pattern when there isn't, and every literal character in the pattern, including bidi controls, kept as it is.
+3. Round half-even by default, as LDML Part 3 says, and add the `roundingMode` option only if the pinned MessageFormat specification names it.
+4. Rewrite `docs/DIFFERENCES.md` so that each section quotes the vendored data (path and key) or the specification (part and section) that the library follows and ICU doesn't. Remove every section that can't, fix the library for those cases, and shrink `differences.txt` to match.
+Done when: every remaining line in `differences.txt` falls under a section that quotes its source, the list is under 100 lines, every conformance case still passes, CI is green on both platforms, `CHANGELOG.md` has a 0.2.2 entry, and tag `v0.2.2` is pushed on a green commit. Then list "Move to BITS-Freeware" under Needs the Maintainer again.
