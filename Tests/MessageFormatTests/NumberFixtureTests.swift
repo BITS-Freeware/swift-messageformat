@@ -91,14 +91,32 @@ final class NumberFixtureTests: XCTestCase {
     return ids
   }
 
-  /// The stable case id used by the differences list.
+  /// The stable case id used by the differences list. The value is rendered
+  /// canonically (an integer with no decimal point, otherwise the shortest
+  /// round-trip decimal) so the id matches the list exactly regardless of
+  /// whether JSONSerialization yields an Int or a Double.
   private func caseID(locale: String, function: String, value: Any, options: [String: Any], currency: String?) -> String {
     let optStr = options.keys.sorted().map { key -> String in
       if let s = options[key] as? String { return "\(key)=\(s)" }
       if let n = options[key] as? Int { return "\(key)=\(n)" }
       return "\(key)=?"
     }.joined(separator: ",")
-    return "\(locale)|\(function)|\(value)|\(currency ?? "")|\(optStr)"
+    return "\(locale)|\(function)|\(canonicalNumber(value))|\(currency ?? "")|\(optStr)"
+  }
+
+  /// Render a JSON number canonically: an integral value as an integer string
+  /// (no ".0"), otherwise the shortest decimal that round-trips.
+  private func canonicalNumber(_ value: Any) -> String {
+    if let d = value as? Double {
+      if d == d.rounded() && abs(d) < 1e15 {
+        return String(Int64(d))
+      }
+      return String(d)
+    }
+    if let i = value as? Int {
+      return String(i)
+    }
+    return String(describing: value)
   }
 
   /// Format a value through the library's public API for the given locale,
