@@ -74,50 +74,98 @@ final class PluralRulesTests: XCTestCase {
   }
 
   func testCLDRSamplesPass() throws {
-    // Run every CLDR cardinal sample for every locale against the rule and
-    // check the category matches. The samples are in the rule's "@integer" and
-    // "@decimal" annotations: "<category> @integer <samples>".
-    let table = PluralRules.loadTable(.cardinal)
-    var checked = 0
-    for (locale, rules) in table {
-      // Build a category -> rule map.
-      var categoryRules: [String: PluralRuleNode] = [:]
-      for (key, raw) in rules {
-        guard key.hasPrefix("pluralRule-count-") else { continue }
-        let category = String(key.dropFirst("pluralRule-count-".count))
-        let expr = raw.split(separator: " @").first.map(String.init) ?? ""
-        if let node = PluralRules.parseRule(expr) {
-          categoryRules[category] = node
-        }
+    // ROADMAP M7 gate 3: walk every locale in the pinned plurals.json and
+    // ordinals.json through the library's public API and its GENERATED tables
+    // (no cldrDataURL override — the library's normal run-time path), and
+    // assert the number of locales checked equals the number in each file.
+    PluralRules.cldrDataURL = nil
+
+    let packageRoot = URL(fileURLWithPath: #filePath)
+      .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+    let supplemental = packageRoot.appendingPathComponent("data/cldr/supplemental")
+    let expectedCardinal = try localeCount(in: supplemental.appendingPathComponent("plurals.json"), key: "plurals-type-cardinal")
+    let expectedOrdinal = try localeCount(in: supplemental.appendingPathComponent("ordinals.json"), key: "plurals-type-ordinal")
+
+    var checkedCardinalLocales = 0
+    var checkedCardinalSamples = 0
+    for (locale, rules) in PluralRules.loadTable(.cardinal) {
+      checkSamples(locale: locale, rules: rules, type: .cardinal)
+      checkedCardinalLocales += 1
+      checkedCardinalSamples += sampleCount(in: rules)
+    }
+    XCTAssertEqual(checkedCardinalLocales, expectedCardinal,
+      "cardinal locales checked must equal the pinned plurals.json count")
+
+    var checkedOrdinalLocales = 0
+    var checkedOrdinalSamples = 0
+    for (locale, rules) in PluralRules.loadTable(.ordinal) {
+      checkSamples(locale: locale, rules: rules, type: .ordinal)
+      checkedOrdinalLocales += 1
+      checkedOrdinalSamples += sampleCount(in: rules)
+    }
+    XCTAssertEqual(checkedOrdinalLocales, expectedOrdinal,
+      "ordinal locales checked must equal the pinned ordinals.json count")
+
+    XCTAssertGreaterThan(checkedCardinalSamples, 1000, "expected to check many CLDR samples")
+    print("PLURAL-SAMPLES cardinal: \(checkedCardinalLocales) locales, \(checkedCardinalSamples) samples; ordinal: \(checkedOrdinalLocales) locales, \(checkedOrdinalSamples) samples")
+  }
+
+  /// The number of locales in a pinned CLDR supplemental file's table.
+  private func localeCount(in url: URL, key: String) throws -> Int {
+    let data = try Data(contentsOf: url)
+    let root = try JSONSerialization.jsonObject(with: data) as? [String: Any]
+    let sup = root?["supplemental"] as? [String: Any]
+    let table = sup?[key] as? [String: Any]
+    return table?.count ?? -1
+  }
+
+  /// Check every sample of every category of one locale's rules against the
+  /// rule through the public API.
+  private func checkSamples(locale: String, rules: [String: String], type: PluralRules.PluralType) {
+    // Build a category -> parsed-rule map from the raw table.
+    var categoryRules: [String: PluralRuleNode] = [:]
+    for (key, raw) in rules {
+      guard key.hasPrefix("pluralRule-count-") else { continue }
+      let category = String(key.dropFirst("pluralRule-count-".count))
+      let expr = raw.split(separator: " @").first.map(String.init) ?? ""
+      if let node = PluralRules.parseRule(expr) {
+        categoryRules[category] = node
       }
-      // Parse the samples for each category. The samples belong to the
-      // category named in the key ("pluralRule-count-<category>"), not to the
-      // rule's raw text.
-      for (key, raw) in rules {
-        guard key.hasPrefix("pluralRule-count-") else { continue }
-        let category = String(key.dropFirst("pluralRule-count-".count))
-        // samples after "@integer" and "@decimal"
-        for annotation in raw.split(separator: " @").dropFirst() {
-          let parts = annotation.split(separator: " ", maxSplits: 1)
-          guard parts.count == 2 else { continue }
-          let samples = String(parts[1])
-          for sample in expandSamples(samples) {
-            guard let value = Double(sample) else { continue }
-            let input = PluralInput(source: sample, value: value)
-            // The expected category is the one whose rule matches. The `other`
-            // rule is the empty rule (always true), so it always matches; the
-            // check is that the sample's OWN category matches (or the sample
-            // is in `other`).
-            let matched = categoryRules.filter { PluralRules.evaluate($0.value, input: input) }.keys
-            XCTAssertTrue(matched.contains(category),
-              "locale \(locale) sample \(sample) expected \(category), matched \(matched)")
-            checked += 1
-          }
+    }
+    for (key, raw) in rules {
+      guard key.hasPrefix("pluralRule-count-") else { continue }
+      let category = String(key.dropFirst("pluralRule-count-".count))
+      // Samples after "@integer" and "@decimal".
+      for annotation in raw.split(separator: " @").dropFirst() {
+        let parts = annotation.split(separator: " ", maxSplits: 1)
+        guard parts.count == 2 else { continue }
+        let samples = String(parts[1])
+        for sample in expandSamples(samples) {
+          guard let value = Double(sample) else { continue }
+          let input = PluralInput(source: sample, value: value)
+          // The sample's OWN category must match (the `other` rule is the
+          // empty rule, always true, so it always matches).
+          let matched = categoryRules.filter { PluralRules.evaluate($0.value, input: input) }.keys
+          XCTAssertTrue(matched.contains(category),
+            "locale \(locale) sample \(sample) expected \(category), matched \(matched)")
         }
       }
     }
-    XCTAssertGreaterThan(checked, 1000, "expected to check many CLDR samples")
-    print("PLURAL-SAMPLES checked \(checked) samples")
+  }
+
+  /// The number of parseable samples in one locale's rules.
+  private func sampleCount(in rules: [String: String]) -> Int {
+    var count = 0
+    for (_, raw) in rules {
+      for annotation in raw.split(separator: " @").dropFirst() {
+        let parts = annotation.split(separator: " ", maxSplits: 1)
+        guard parts.count == 2 else { continue }
+        for sample in expandSamples(String(parts[1])) where Double(sample) != nil {
+          count += 1
+        }
+      }
+    }
+    return count
   }
 
   /// Expand a CLDR sample list: "0, 2~16, 100" -> ["0", "2", "3", ..., "16", "100"].
