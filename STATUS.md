@@ -1,8 +1,8 @@
 # Status
 
 - **Current milestone:** M7 (Close the gaps, 0.2.0), added after a review of 0.1.0. Working directly on `main`.
-- **Last done:** M7 gate 4 (`02ea7f4`): ICU-made number fixtures. `scripts/make-number-fixtures.py` (local only, PyICU 79.1 / Unicode 18.0) writes 9568 expected `:number`/`:integer`/`:percent`/`:currency` cases for the ten ROADMAP locales plus `ar-u-nu-arab`, `hi-u-nu-deva`, `en-IN`; `NumberFixtureTests` checks every case (6527 match, 3041 differ — the library follows the CLDR data). Currency formatting now applies the locale's currency pattern and symbol; `:percent` applies the locale's spacing. `docs/DIFFERENCES.md` records the ICU/CLDR divergences. Conformance 441/441, check.sh green.
-- **Next step:** M7 gate 5 (ABNF case generator): `scripts/gen-abnf-cases.py` walks the grammar to write ≥5000 valid messages and ≥5000 invalid ones (rejected by the grammar, not the parser); commit the cases and a test requires the parser to accept exactly the valid ones and reject every invalid one.
+- **Last done:** M7 gate 5 (`12438e3`): the ABNF case generator. `scripts/gen-abnf-cases.py` is a faithful recursive-descent validator of `message.abnf` (mirroring the parser's documented grammar interpretation) plus a seeded generator; it commits 5000 valid and 5000 invalid cases under `Tests/Conformance/abnf-cases/`. `AbnfCaseTests` requires the parser to accept exactly the valid ones and reject every invalid one with a syntax error — both pass. The cases found one genuine parser bug: `parseExpression` now verifies the opening `{`. Conformance 441/441, check.sh green.
+- **Next step:** M7 gate 6 (test functions opt-in): `:test:function`, `:test:select`, and `:test:format` resolve only when the caller turns them on (an option the conformance harness sets); test that a default formatter treats them as unknown functions.
 - **Blocked on:** nothing.
 
 ## Needs the Maintainer
