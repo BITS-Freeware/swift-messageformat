@@ -1,8 +1,8 @@
 # Status
 
 - **Current milestone:** M7 (Close the gaps, 0.2.0), added after a review of 0.1.0. Working directly on `main`.
-- **Last done:** M7 gate 3 (`a464ce4`): plural samples for every locale. `testCLDRSamplesPass` walks every locale in the pinned plurals.json and ordinals.json through the public API and the generated tables (no `cldrDataURL` override — the normal run-time path), asserting the locale counts equal each pinned file's. 225 cardinal locales (3681 samples) and 109 ordinal locales (452 samples) all pass. Conformance 441/441, check.sh green.
-- **Next step:** M7 gate 4 (ICU-made number fixtures): `scripts/make-number-fixtures.py` (local only, PyICU) writes expected `:number`/`:integer`/`:percent`/`:currency` output for the ten locales plus `ar-u-nu-arab`, `hi-u-nu-deva`, `en-IN`; commit the JSON and a test checks every case, recording ICU/CLDR disagreements in `docs/DIFFERENCES.md`.
+- **Last done:** M7 gate 4 (`02ea7f4`): ICU-made number fixtures. `scripts/make-number-fixtures.py` (local only, PyICU 79.1 / Unicode 18.0) writes 9568 expected `:number`/`:integer`/`:percent`/`:currency` cases for the ten ROADMAP locales plus `ar-u-nu-arab`, `hi-u-nu-deva`, `en-IN`; `NumberFixtureTests` checks every case (6527 match, 3041 differ — the library follows the CLDR data). Currency formatting now applies the locale's currency pattern and symbol; `:percent` applies the locale's spacing. `docs/DIFFERENCES.md` records the ICU/CLDR divergences. Conformance 441/441, check.sh green.
+- **Next step:** M7 gate 5 (ABNF case generator): `scripts/gen-abnf-cases.py` walks the grammar to write ≥5000 valid messages and ≥5000 invalid ones (rejected by the grammar, not the parser); commit the cases and a test requires the parser to accept exactly the valid ones and reject every invalid one.
 - **Blocked on:** nothing.
 
 ## Needs the Maintainer
