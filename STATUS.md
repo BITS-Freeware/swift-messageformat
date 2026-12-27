@@ -1,8 +1,8 @@
 # Status
 
 - **Current milestone:** M7 (Close the gaps, 0.2.0), added after a review of 0.1.0. Working directly on `main`.
-- **Last done:** M7 gate 5 (`12438e3`): the ABNF case generator. `scripts/gen-abnf-cases.py` is a faithful recursive-descent validator of `message.abnf` (mirroring the parser's documented grammar interpretation) plus a seeded generator; it commits 5000 valid and 5000 invalid cases under `Tests/Conformance/abnf-cases/`. `AbnfCaseTests` requires the parser to accept exactly the valid ones and reject every invalid one with a syntax error — both pass. The cases found one genuine parser bug: `parseExpression` now verifies the opening `{`. Conformance 441/441, check.sh green.
-- **Next step:** M7 gate 6 (test functions opt-in): `:test:function`, `:test:select`, and `:test:format` resolve only when the caller turns them on (an option the conformance harness sets); test that a default formatter treats them as unknown functions.
+- **Last done:** M7 gate 6 (`974035e`): the test functions are opt-in. `:test:function`, `:test:select`, and `:test:format` resolve only when the caller turns them on (`Formatter`'s `testFunctions` parameter, default false); a default formatter treats them as unknown functions. The conformance harness turns them on. 4 TestFunctionOptInTests prove both paths. Conformance 441/441, check.sh green. **All six M7 gates are done.**
+- **Next step:** tag `v0.2.0` on a green commit, add the CHANGELOG entry, and list "Move to BITS-Freeware" under Needs the Maintainer again (the M7 done-when).
 - **Blocked on:** nothing.
 
 ## Needs the Maintainer

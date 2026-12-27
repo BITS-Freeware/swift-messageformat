@@ -4,6 +4,56 @@ All notable changes to swift-messageformat are documented here. The format
 follows [Keep a Changelog](https://keepachangelog.com/), and the project adheres
 to [Semantic Versioning](https://semver.org/).
 
+## [0.2.0] - 2026-12-26
+
+Closes the gaps a review of 0.1.0 found: the library now works outside its own
+tests, formats numbers per locale, and carries its CLDR data as generated
+string literals instead of reading files at run time.
+
+### Added
+
+- **Generated tables** (`Sources/MessageFormat/Generated/`): `scripts/gen-tables.py`
+  turns the vendored CLDR 49.1 data (`data/cldr/`: cldr-core supplemental tables
+  and cldr-numbers-full for all 657 locales) into Swift string literals decoded
+  at first use. The library reads no file at run time. `scripts/check.sh`
+  regenerates them and fails on any drift.
+- **Locale resolution** (`Locale`, `LocaleResolver`): a BCP 47 tag is resolved
+  through the likely-subtags and parent-locale tables (falling back to `root`),
+  with the `-u-nu-` keyword, the locale's default numbering system, and its
+  digits. `:number`, `:integer`, `:percent`, `:currency`, and `:offset` format
+  with that locale's symbols, patterns, primary and secondary grouping,
+  minimum grouping digits, currency digits, and currency display.
+- **Plural samples for every locale**: `testCLDRSamplesPass` walks every locale
+  in the pinned `plurals.json` and `ordinals.json` through the public API and
+  the generated tables (225 cardinal locales, 109 ordinal locales), asserting
+  the locale counts match each file.
+- **ICU-made number fixtures**: `scripts/make-number-fixtures.py` (local only,
+  PyICU) writes the expected `:number`, `:integer`, `:percent`, and `:currency`
+  output for the locales the roadmap names; `NumberFixtureTests` checks every
+  case. `docs/DIFFERENCES.md` records where ICU and the CLDR data disagree (the
+  data wins).
+- **ABNF case generator**: `scripts/gen-abnf-cases.py` walks the grammar to
+  write 5000 valid and 5000 invalid messages; `AbnfCaseTests` requires the
+  parser to accept exactly the valid ones and reject every invalid one.
+- **Opt-in test functions**: `:test:function`, `:test:select`, and
+  `:test:format` resolve only when the caller turns them on
+  (`Formatter(testFunctions:)`); a default formatter treats them as unknown
+  functions.
+
+### Changed
+
+- `:percent` appends the locale's percent sign (with the locale's spacing).
+- `:currency` applies the locale's currency pattern (symbol placement and
+  spacing) and the locale's currency symbol.
+- `Formatter` takes a `locale` parameter (default `"en"`, the conformance
+  default) and a `testFunctions` parameter (default false).
+
+### Notes
+
+- No dependencies outside the Swift standard library and Foundation. Never
+  Foundation's NumberFormatter, Locale data, or ICU.
+- The conformance suite passes 441/441; the expected-failures list is empty.
+
 ## [0.1.0] - 2026-12-26
 
 The first release: a dependency-free Unicode MessageFormat 2.0 implementation
