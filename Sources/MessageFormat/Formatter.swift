@@ -628,14 +628,24 @@ public struct Formatter {
         stringOptions.removeValue(forKey: name)
       }
     }
-    let formatted = NumberFormatting.format(percentLiteral, options: stringOptions, locale: localeData)
+    // The percent pattern (e.g. en "#,##0%", de "#,##0 %") carries the
+    // locale's default fraction-digit counts for a percent. When the case does
+    // not set an explicit fraction-digit option, the pattern's counts apply
+    // (LDML Part 3: the percent format's pattern decides the digit layout).
+    let percentPattern = localeData?.percentPattern ?? "#,##0%"
+    var percentOptions = stringOptions
+    if percentOptions["minimumFractionDigits"] == nil && percentOptions["maximumFractionDigits"] == nil {
+      let (minF, maxF) = patternFractionDigits(percentPattern)
+      if let minF { percentOptions["minimumFractionDigits"] = String(minF) }
+      if let maxF { percentOptions["maximumFractionDigits"] = String(maxF) }
+    }
+    let formatted = NumberFormatting.format(percentLiteral, options: percentOptions, locale: localeData)
     // The percent sign follows the number, with the locale's spacing from the
     // percent pattern (e.g. de "#,##0 %" has a space before the sign).
     let percentSign = localeData?.percentSign ?? "%"
-    let percentPattern = localeData?.percentPattern ?? "#,##0%"
     let spacing = percentSpacing(percentPattern)
     let withSign = formatted + spacing + percentSign
-    let exact = NumberFormatting.exactSerialization(percentLiteral, options: stringOptions)
+    let exact = NumberFormatting.exactSerialization(percentLiteral, options: percentOptions)
     let locale = self.locale
     let supportsSelection = selectIsLiteral
     // The numeric payload carries the percent literal so a later number
@@ -866,8 +876,6 @@ public struct Formatter {
   /// The literal characters between the number and the percent sign in a
   /// percent pattern (e.g. de "#,##0 %" has a space; en "#,##0%" has none).
   private func percentSpacing(_ pattern: String) -> String {
-    // Find the percent sign in the pattern and take the literal characters
-    // between the last digit placeholder and the sign.
     guard let signIdx = pattern.firstIndex(of: "%") else { return "" }
     var spacing = ""
     var idx = pattern.index(before: signIdx)
@@ -878,6 +886,36 @@ public struct Formatter {
       idx = pattern.index(before: idx)
     }
     return spacing
+  }
+
+  /// The minimum and maximum fraction-digit counts a number pattern implies,
+  /// read from the digits after the decimal point: one `0` means a minimum of
+  /// one and a maximum of one; one `#` means a minimum of zero and a maximum
+  /// of one; a run of `0`/`#` gives the maximum, with the minimum the count of
+  /// leading `0`s. A pattern with NO decimal point implies zero fraction
+  /// digits (maximum 0), so 0.999 with the pattern "#,##0%" is 1 (rounded).
+  private func patternFractionDigits(_ pattern: String) -> (Int?, Int?) {
+    guard let dotIdx = pattern.firstIndex(of: ".") else { return (0, 0) }
+    let fraction = pattern[pattern.index(after: dotIdx)...]
+    // Stop at the first character that is not a digit placeholder (the percent
+    // sign, a space, the currency symbol, etc.).
+    var zeros = 0
+    var hashes = 0
+    var seenZero = false
+    for ch in fraction {
+      if ch == "0" {
+        zeros += 1
+        hashes += 1
+        seenZero = true
+      } else if ch == "#" {
+        hashes += 1
+      } else {
+        break
+      }
+    }
+    guard zeros + hashes > 0 else { return (0, 0) }
+    let min = seenZero ? zeros : 0
+    return (min, zeros + hashes)
   }
 
   /// Apply a CLDR currency pattern to the absolute value of a formatted

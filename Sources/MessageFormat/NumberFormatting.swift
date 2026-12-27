@@ -217,16 +217,38 @@ enum NumberFormatting {
     if let xf = maxFrac, fracCount > xf {
       fracCount = xf
     }
-    // Round half-up to fracCount fraction digits (the CLDR/ICU default
-    // rounding mode) before truncating, so 0.999 with 2 digits is 1.00, not
-    // 0.99. The round-up can carry into the integer part.
+    // Round to fracCount fraction digits. The default mode is half-even
+    // (banker's rounding), as LDML Part 3 defines and ICU uses: a value exactly
+    // halfway rounds to the nearest even digit, so 0.5 is 0 and 1.5 is 2. A
+    // value above or below the halfway point rounds to the nearest. The
+    // round-up can carry into the integer part.
     var intPartForRound = intPartDigits
     var frac = fracPartDigits
     if frac.count > fracCount {
       let kept = frac.prefix(fracCount)
       let dropped = frac.suffix(frac.count - fracCount)
-      // Round half-up: if the first dropped digit is >= 5, increment.
-      if let first = dropped.first, let digit = first.wholeNumberValue, digit >= 5 {
+      // Decide whether to increment the kept fraction.
+      var increment = false
+      if let first = dropped.first, let digit = first.wholeNumberValue {
+        if digit > 5 {
+          increment = true
+        } else if digit == 5 {
+          // Exactly halfway (or the start of a halfway tail): round to even.
+          // If any dropped digit after the first 5 is nonzero, it is above the
+          // halfway point, so round up. Otherwise round to the nearest even
+          // kept digit.
+          let tailNonZero = dropped.dropFirst().contains { $0.wholeNumberValue.map { $0 != 0 } ?? false }
+          if tailNonZero {
+            increment = true
+          } else {
+            // Round half to even: increment when the last kept digit is odd.
+            if let lastKept = kept.last, let lastDigit = lastKept.wholeNumberValue, lastDigit % 2 == 1 {
+              increment = true
+            }
+          }
+        }
+      }
+      if increment {
         // Increment the kept fraction (as a digit string with carry).
         var digits = Array(kept)
         var carry = true
