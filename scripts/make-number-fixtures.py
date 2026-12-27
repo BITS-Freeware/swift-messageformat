@@ -66,7 +66,13 @@ CURRENCY_OPTIONS = [
 
 
 def icu_number(locale, value, options):
-    """Format a value with ICU's DecimalFormat for the locale and options."""
+    """Format a value with ICU's DecimalFormat for the locale and options.
+
+    Every option the case names is passed to ICU (ROADMAP M9 step 1): the
+    sign-display options go through the positive prefix (always) or a
+    zero-value special case (exceptZero), because PyICU's DecimalFormat has no
+    direct sign-display flag.
+    """
     df = icu.DecimalFormat.createInstance(icu.Locale(locale))
     if options.get("minimumFractionDigits") is not None:
         df.setMinimumFractionDigits(options["minimumFractionDigits"])
@@ -76,12 +82,39 @@ def icu_number(locale, value, options):
         df.setMinimumIntegerDigits(options["minimumIntegerDigits"])
     if options.get("useGrouping") == "never":
         df.setGroupingUsed(False)
-    if options.get("signDisplay") == "always":
-        df.setLenient(False)
-        df.setPositivePrefix("")
-        # Use the always-sign pattern via setPositiveSuffix is awkward; skip
-        # signDisplay in the ICU fixtures and let the library define it.
+    sign_display = options.get("signDisplay")
+    if sign_display == "always":
+        # Always show the sign: prefix positive numbers with the locale's plus
+        # sign. Negative numbers already carry the minus sign.
+        symbols = df.getDecimalFormatSymbols()
+        plus = symbols.getSymbol(icu.DecimalFormatSymbols.kPlusSignSymbol)
+        df.setPositivePrefix(plus)
+        return df.format(value)
+    if sign_display == "exceptZero":
+        # Show the sign for nonzero values, not for zero. ICU has no direct
+        # flag, so zero is formatted with a fresh instance (no prefix) and
+        # nonzero values with the plus-prefixed instance.
+        if value == 0:
+            plain = icu.DecimalFormat.createInstance(icu.Locale(locale))
+            _apply_numeric_options(plain, options)
+            return plain.format(value)
+        symbols = df.getDecimalFormatSymbols()
+        plus = symbols.getSymbol(icu.DecimalFormatSymbols.kPlusSignSymbol)
+        df.setPositivePrefix(plus)
+        return df.format(value)
     return df.format(value)
+
+
+def _apply_numeric_options(df, options):
+    """Apply the numeric (non-sign) options to a DecimalFormat."""
+    if options.get("minimumFractionDigits") is not None:
+        df.setMinimumFractionDigits(options["minimumFractionDigits"])
+    if options.get("maximumFractionDigits") is not None:
+        df.setMaximumFractionDigits(options["maximumFractionDigits"])
+    if options.get("minimumIntegerDigits") is not None:
+        df.setMinimumIntegerDigits(options["minimumIntegerDigits"])
+    if options.get("useGrouping") == "never":
+        df.setGroupingUsed(False)
 
 
 def icu_percent(locale, value, options):

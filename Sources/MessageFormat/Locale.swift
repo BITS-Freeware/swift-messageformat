@@ -222,6 +222,10 @@ enum LocaleResolver {
   static func resolveBaseTag(_ tag: String) -> String {
     let likely = GeneratedLocaleTables.likelySubtags as? [String: String] ?? [:]
     let parents = GeneratedLocaleTables.parentLocales as? [String: String] ?? [:]
+    // The most specific locale with number data wins. The tag itself is the
+    // most specific, so it is checked first: "en-IN" has its own number data
+    // (the lakh/crore grouping) and must not fall back to its parent "en-001".
+    if numberDataExists(tag) { return tag }
     if likely[tag] != nil { return tag }
     // Try the likely-subtag expansion (e.g. "en" -> "en-Latn").
     if let expansion = likely[tag] {
@@ -235,8 +239,6 @@ enum LocaleResolver {
       current = parent
       if numberDataExists(current) { return current }
     }
-    // The tag itself may still have number data (e.g. "en-US").
-    if numberDataExists(tag) { return tag }
     return "root"
   }
 

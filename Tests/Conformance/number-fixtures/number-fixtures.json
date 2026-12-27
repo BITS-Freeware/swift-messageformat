@@ -55,7 +55,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "en",
@@ -112,7 +112,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "en",
@@ -338,7 +338,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "en",
@@ -395,7 +395,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "en",
@@ -621,7 +621,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1"
+   "expected": "+1"
   },
   {
    "locale": "en",
@@ -630,7 +630,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1"
+   "expected": "+1"
   },
   {
    "locale": "en",
@@ -678,7 +678,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1"
+   "expected": "+1"
   },
   {
    "locale": "en",
@@ -687,7 +687,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1"
+   "expected": "+1"
   },
   {
    "locale": "en",
@@ -1187,7 +1187,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0.5"
+   "expected": "+0.5"
   },
   {
    "locale": "en",
@@ -1196,7 +1196,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "0.5"
+   "expected": "+0.5"
   },
   {
    "locale": "en",
@@ -1244,7 +1244,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "en",
@@ -1527,7 +1527,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "en",
@@ -1753,7 +1753,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "4.2"
+   "expected": "+4.2"
   },
   {
    "locale": "en",
@@ -1762,7 +1762,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "4.2"
+   "expected": "+4.2"
   },
   {
    "locale": "en",
@@ -1810,7 +1810,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "4"
+   "expected": "+4"
   },
   {
    "locale": "en",
@@ -1819,7 +1819,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "4"
+   "expected": "+4"
   },
   {
    "locale": "en",
@@ -2319,7 +2319,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "42"
+   "expected": "+42"
   },
   {
    "locale": "en",
@@ -2328,7 +2328,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "42"
+   "expected": "+42"
   },
   {
    "locale": "en",
@@ -2376,7 +2376,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "42"
+   "expected": "+42"
   },
   {
    "locale": "en",
@@ -2385,7 +2385,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "42"
+   "expected": "+42"
   },
   {
    "locale": "en",
@@ -2885,7 +2885,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1,234"
+   "expected": "+1,234"
   },
   {
    "locale": "en",
@@ -2894,7 +2894,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1,234"
+   "expected": "+1,234"
   },
   {
    "locale": "en",
@@ -2942,7 +2942,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1,234"
+   "expected": "+1,234"
   },
   {
    "locale": "en",
@@ -2951,7 +2951,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1,234"
+   "expected": "+1,234"
   },
   {
    "locale": "en",
@@ -3168,7 +3168,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1,234,567"
+   "expected": "+1,234,567"
   },
   {
    "locale": "en",
@@ -3177,7 +3177,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1,234,567"
+   "expected": "+1,234,567"
   },
   {
    "locale": "en",
@@ -3225,7 +3225,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1,234,567"
+   "expected": "+1,234,567"
   },
   {
    "locale": "en",
@@ -3234,7 +3234,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1,234,567"
+   "expected": "+1,234,567"
   },
   {
    "locale": "en",
@@ -3451,7 +3451,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1,234,567,890"
+   "expected": "+1,234,567,890"
   },
   {
    "locale": "en",
@@ -3460,7 +3460,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1,234,567,890"
+   "expected": "+1,234,567,890"
   },
   {
    "locale": "en",
@@ -3508,7 +3508,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1,234,567,890"
+   "expected": "+1,234,567,890"
   },
   {
    "locale": "en",
@@ -3517,7 +3517,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1,234,567,890"
+   "expected": "+1,234,567,890"
   },
   {
    "locale": "en",
@@ -4017,7 +4017,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0.001"
+   "expected": "+0.001"
   },
   {
    "locale": "en",
@@ -4026,7 +4026,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "0.001"
+   "expected": "+0.001"
   },
   {
    "locale": "en",
@@ -4074,7 +4074,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "en",
@@ -4300,7 +4300,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0.01"
+   "expected": "+0.01"
   },
   {
    "locale": "en",
@@ -4309,7 +4309,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "0.01"
+   "expected": "+0.01"
   },
   {
    "locale": "en",
@@ -4357,7 +4357,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "en",
@@ -4583,7 +4583,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0.1"
+   "expected": "+0.1"
   },
   {
    "locale": "en",
@@ -4592,7 +4592,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "0.1"
+   "expected": "+0.1"
   },
   {
    "locale": "en",
@@ -4640,7 +4640,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "en",
@@ -4866,7 +4866,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0.999"
+   "expected": "+0.999"
   },
   {
    "locale": "en",
@@ -4875,7 +4875,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "0.999"
+   "expected": "+0.999"
   },
   {
    "locale": "en",
@@ -4923,7 +4923,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "en",
@@ -5149,7 +5149,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "99.999"
+   "expected": "+99.999"
   },
   {
    "locale": "en",
@@ -5158,7 +5158,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "99.999"
+   "expected": "+99.999"
   },
   {
    "locale": "en",
@@ -5206,7 +5206,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "99"
+   "expected": "+99"
   },
   {
    "locale": "en",
@@ -5215,7 +5215,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "99"
+   "expected": "+99"
   },
   {
    "locale": "en",
@@ -5432,7 +5432,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "100.005"
+   "expected": "+100.005"
   },
   {
    "locale": "en",
@@ -5441,7 +5441,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "100.005"
+   "expected": "+100.005"
   },
   {
    "locale": "en",
@@ -5489,7 +5489,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "100"
+   "expected": "+100"
   },
   {
    "locale": "en",
@@ -5498,7 +5498,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "100"
+   "expected": "+100"
   },
   {
    "locale": "en",
@@ -5715,7 +5715,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1,000,000"
+   "expected": "+1,000,000"
   },
   {
    "locale": "en",
@@ -5724,7 +5724,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1,000,000"
+   "expected": "+1,000,000"
   },
   {
    "locale": "en",
@@ -5772,7 +5772,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1,000,000"
+   "expected": "+1,000,000"
   },
   {
    "locale": "en",
@@ -5781,7 +5781,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1,000,000"
+   "expected": "+1,000,000"
   },
   {
    "locale": "en",
@@ -5998,7 +5998,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1,000,000,000,000"
+   "expected": "+1,000,000,000,000"
   },
   {
    "locale": "en",
@@ -6007,7 +6007,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1,000,000,000,000"
+   "expected": "+1,000,000,000,000"
   },
   {
    "locale": "en",
@@ -6055,7 +6055,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1,000,000,000,000"
+   "expected": "+1,000,000,000,000"
   },
   {
    "locale": "en",
@@ -6064,7 +6064,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1,000,000,000,000"
+   "expected": "+1,000,000,000,000"
   },
   {
    "locale": "en",
@@ -6564,7 +6564,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "de",
@@ -6621,7 +6621,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "de",
@@ -6847,7 +6847,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "de",
@@ -6904,7 +6904,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "de",
@@ -7130,7 +7130,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1"
+   "expected": "+1"
   },
   {
    "locale": "de",
@@ -7139,7 +7139,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1"
+   "expected": "+1"
   },
   {
    "locale": "de",
@@ -7187,7 +7187,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1"
+   "expected": "+1"
   },
   {
    "locale": "de",
@@ -7196,7 +7196,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1"
+   "expected": "+1"
   },
   {
    "locale": "de",
@@ -7696,7 +7696,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0,5"
+   "expected": "+0,5"
   },
   {
    "locale": "de",
@@ -7705,7 +7705,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "0,5"
+   "expected": "+0,5"
   },
   {
    "locale": "de",
@@ -7753,7 +7753,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "de",
@@ -8036,7 +8036,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "de",
@@ -8262,7 +8262,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "4,2"
+   "expected": "+4,2"
   },
   {
    "locale": "de",
@@ -8271,7 +8271,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "4,2"
+   "expected": "+4,2"
   },
   {
    "locale": "de",
@@ -8319,7 +8319,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "4"
+   "expected": "+4"
   },
   {
    "locale": "de",
@@ -8328,7 +8328,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "4"
+   "expected": "+4"
   },
   {
    "locale": "de",
@@ -8828,7 +8828,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "42"
+   "expected": "+42"
   },
   {
    "locale": "de",
@@ -8837,7 +8837,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "42"
+   "expected": "+42"
   },
   {
    "locale": "de",
@@ -8885,7 +8885,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "42"
+   "expected": "+42"
   },
   {
    "locale": "de",
@@ -8894,7 +8894,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "42"
+   "expected": "+42"
   },
   {
    "locale": "de",
@@ -9394,7 +9394,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1.234"
+   "expected": "+1.234"
   },
   {
    "locale": "de",
@@ -9403,7 +9403,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1.234"
+   "expected": "+1.234"
   },
   {
    "locale": "de",
@@ -9451,7 +9451,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1.234"
+   "expected": "+1.234"
   },
   {
    "locale": "de",
@@ -9460,7 +9460,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1.234"
+   "expected": "+1.234"
   },
   {
    "locale": "de",
@@ -9677,7 +9677,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1.234.567"
+   "expected": "+1.234.567"
   },
   {
    "locale": "de",
@@ -9686,7 +9686,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1.234.567"
+   "expected": "+1.234.567"
   },
   {
    "locale": "de",
@@ -9734,7 +9734,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1.234.567"
+   "expected": "+1.234.567"
   },
   {
    "locale": "de",
@@ -9743,7 +9743,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1.234.567"
+   "expected": "+1.234.567"
   },
   {
    "locale": "de",
@@ -9960,7 +9960,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1.234.567.890"
+   "expected": "+1.234.567.890"
   },
   {
    "locale": "de",
@@ -9969,7 +9969,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1.234.567.890"
+   "expected": "+1.234.567.890"
   },
   {
    "locale": "de",
@@ -10017,7 +10017,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1.234.567.890"
+   "expected": "+1.234.567.890"
   },
   {
    "locale": "de",
@@ -10026,7 +10026,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1.234.567.890"
+   "expected": "+1.234.567.890"
   },
   {
    "locale": "de",
@@ -10526,7 +10526,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0,001"
+   "expected": "+0,001"
   },
   {
    "locale": "de",
@@ -10535,7 +10535,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "0,001"
+   "expected": "+0,001"
   },
   {
    "locale": "de",
@@ -10583,7 +10583,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "de",
@@ -10809,7 +10809,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0,01"
+   "expected": "+0,01"
   },
   {
    "locale": "de",
@@ -10818,7 +10818,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "0,01"
+   "expected": "+0,01"
   },
   {
    "locale": "de",
@@ -10866,7 +10866,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "de",
@@ -11092,7 +11092,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0,1"
+   "expected": "+0,1"
   },
   {
    "locale": "de",
@@ -11101,7 +11101,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "0,1"
+   "expected": "+0,1"
   },
   {
    "locale": "de",
@@ -11149,7 +11149,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "de",
@@ -11375,7 +11375,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0,999"
+   "expected": "+0,999"
   },
   {
    "locale": "de",
@@ -11384,7 +11384,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "0,999"
+   "expected": "+0,999"
   },
   {
    "locale": "de",
@@ -11432,7 +11432,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "de",
@@ -11658,7 +11658,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "99,999"
+   "expected": "+99,999"
   },
   {
    "locale": "de",
@@ -11667,7 +11667,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "99,999"
+   "expected": "+99,999"
   },
   {
    "locale": "de",
@@ -11715,7 +11715,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "99"
+   "expected": "+99"
   },
   {
    "locale": "de",
@@ -11724,7 +11724,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "99"
+   "expected": "+99"
   },
   {
    "locale": "de",
@@ -11941,7 +11941,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "100,005"
+   "expected": "+100,005"
   },
   {
    "locale": "de",
@@ -11950,7 +11950,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "100,005"
+   "expected": "+100,005"
   },
   {
    "locale": "de",
@@ -11998,7 +11998,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "100"
+   "expected": "+100"
   },
   {
    "locale": "de",
@@ -12007,7 +12007,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "100"
+   "expected": "+100"
   },
   {
    "locale": "de",
@@ -12224,7 +12224,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1.000.000"
+   "expected": "+1.000.000"
   },
   {
    "locale": "de",
@@ -12233,7 +12233,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1.000.000"
+   "expected": "+1.000.000"
   },
   {
    "locale": "de",
@@ -12281,7 +12281,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1.000.000"
+   "expected": "+1.000.000"
   },
   {
    "locale": "de",
@@ -12290,7 +12290,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1.000.000"
+   "expected": "+1.000.000"
   },
   {
    "locale": "de",
@@ -12507,7 +12507,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1.000.000.000.000"
+   "expected": "+1.000.000.000.000"
   },
   {
    "locale": "de",
@@ -12516,7 +12516,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1.000.000.000.000"
+   "expected": "+1.000.000.000.000"
   },
   {
    "locale": "de",
@@ -12564,7 +12564,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1.000.000.000.000"
+   "expected": "+1.000.000.000.000"
   },
   {
    "locale": "de",
@@ -12573,7 +12573,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1.000.000.000.000"
+   "expected": "+1.000.000.000.000"
   },
   {
    "locale": "de",
@@ -13073,7 +13073,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "fr",
@@ -13130,7 +13130,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "fr",
@@ -13356,7 +13356,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "fr",
@@ -13413,7 +13413,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "fr",
@@ -13639,7 +13639,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1"
+   "expected": "+1"
   },
   {
    "locale": "fr",
@@ -13648,7 +13648,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1"
+   "expected": "+1"
   },
   {
    "locale": "fr",
@@ -13696,7 +13696,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1"
+   "expected": "+1"
   },
   {
    "locale": "fr",
@@ -13705,7 +13705,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1"
+   "expected": "+1"
   },
   {
    "locale": "fr",
@@ -14205,7 +14205,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0,5"
+   "expected": "+0,5"
   },
   {
    "locale": "fr",
@@ -14214,7 +14214,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "0,5"
+   "expected": "+0,5"
   },
   {
    "locale": "fr",
@@ -14262,7 +14262,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "fr",
@@ -14545,7 +14545,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "fr",
@@ -14771,7 +14771,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "4,2"
+   "expected": "+4,2"
   },
   {
    "locale": "fr",
@@ -14780,7 +14780,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "4,2"
+   "expected": "+4,2"
   },
   {
    "locale": "fr",
@@ -14828,7 +14828,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "4"
+   "expected": "+4"
   },
   {
    "locale": "fr",
@@ -14837,7 +14837,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "4"
+   "expected": "+4"
   },
   {
    "locale": "fr",
@@ -15337,7 +15337,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "42"
+   "expected": "+42"
   },
   {
    "locale": "fr",
@@ -15346,7 +15346,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "42"
+   "expected": "+42"
   },
   {
    "locale": "fr",
@@ -15394,7 +15394,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "42"
+   "expected": "+42"
   },
   {
    "locale": "fr",
@@ -15403,7 +15403,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "42"
+   "expected": "+42"
   },
   {
    "locale": "fr",
@@ -15903,7 +15903,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1 234"
+   "expected": "+1 234"
   },
   {
    "locale": "fr",
@@ -15912,7 +15912,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1 234"
+   "expected": "+1 234"
   },
   {
    "locale": "fr",
@@ -15960,7 +15960,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1 234"
+   "expected": "+1 234"
   },
   {
    "locale": "fr",
@@ -15969,7 +15969,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1 234"
+   "expected": "+1 234"
   },
   {
    "locale": "fr",
@@ -16186,7 +16186,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1 234 567"
+   "expected": "+1 234 567"
   },
   {
    "locale": "fr",
@@ -16195,7 +16195,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1 234 567"
+   "expected": "+1 234 567"
   },
   {
    "locale": "fr",
@@ -16243,7 +16243,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1 234 567"
+   "expected": "+1 234 567"
   },
   {
    "locale": "fr",
@@ -16252,7 +16252,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1 234 567"
+   "expected": "+1 234 567"
   },
   {
    "locale": "fr",
@@ -16469,7 +16469,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1 234 567 890"
+   "expected": "+1 234 567 890"
   },
   {
    "locale": "fr",
@@ -16478,7 +16478,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1 234 567 890"
+   "expected": "+1 234 567 890"
   },
   {
    "locale": "fr",
@@ -16526,7 +16526,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1 234 567 890"
+   "expected": "+1 234 567 890"
   },
   {
    "locale": "fr",
@@ -16535,7 +16535,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1 234 567 890"
+   "expected": "+1 234 567 890"
   },
   {
    "locale": "fr",
@@ -17035,7 +17035,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0,001"
+   "expected": "+0,001"
   },
   {
    "locale": "fr",
@@ -17044,7 +17044,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "0,001"
+   "expected": "+0,001"
   },
   {
    "locale": "fr",
@@ -17092,7 +17092,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "fr",
@@ -17318,7 +17318,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0,01"
+   "expected": "+0,01"
   },
   {
    "locale": "fr",
@@ -17327,7 +17327,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "0,01"
+   "expected": "+0,01"
   },
   {
    "locale": "fr",
@@ -17375,7 +17375,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "fr",
@@ -17601,7 +17601,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0,1"
+   "expected": "+0,1"
   },
   {
    "locale": "fr",
@@ -17610,7 +17610,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "0,1"
+   "expected": "+0,1"
   },
   {
    "locale": "fr",
@@ -17658,7 +17658,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "fr",
@@ -17884,7 +17884,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0,999"
+   "expected": "+0,999"
   },
   {
    "locale": "fr",
@@ -17893,7 +17893,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "0,999"
+   "expected": "+0,999"
   },
   {
    "locale": "fr",
@@ -17941,7 +17941,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "fr",
@@ -18167,7 +18167,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "99,999"
+   "expected": "+99,999"
   },
   {
    "locale": "fr",
@@ -18176,7 +18176,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "99,999"
+   "expected": "+99,999"
   },
   {
    "locale": "fr",
@@ -18224,7 +18224,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "99"
+   "expected": "+99"
   },
   {
    "locale": "fr",
@@ -18233,7 +18233,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "99"
+   "expected": "+99"
   },
   {
    "locale": "fr",
@@ -18450,7 +18450,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "100,005"
+   "expected": "+100,005"
   },
   {
    "locale": "fr",
@@ -18459,7 +18459,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "100,005"
+   "expected": "+100,005"
   },
   {
    "locale": "fr",
@@ -18507,7 +18507,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "100"
+   "expected": "+100"
   },
   {
    "locale": "fr",
@@ -18516,7 +18516,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "100"
+   "expected": "+100"
   },
   {
    "locale": "fr",
@@ -18733,7 +18733,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1 000 000"
+   "expected": "+1 000 000"
   },
   {
    "locale": "fr",
@@ -18742,7 +18742,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1 000 000"
+   "expected": "+1 000 000"
   },
   {
    "locale": "fr",
@@ -18790,7 +18790,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1 000 000"
+   "expected": "+1 000 000"
   },
   {
    "locale": "fr",
@@ -18799,7 +18799,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1 000 000"
+   "expected": "+1 000 000"
   },
   {
    "locale": "fr",
@@ -19016,7 +19016,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1 000 000 000 000"
+   "expected": "+1 000 000 000 000"
   },
   {
    "locale": "fr",
@@ -19025,7 +19025,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1 000 000 000 000"
+   "expected": "+1 000 000 000 000"
   },
   {
    "locale": "fr",
@@ -19073,7 +19073,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1 000 000 000 000"
+   "expected": "+1 000 000 000 000"
   },
   {
    "locale": "fr",
@@ -19082,7 +19082,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1 000 000 000 000"
+   "expected": "+1 000 000 000 000"
   },
   {
    "locale": "fr",
@@ -19582,7 +19582,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "‎+0"
   },
   {
    "locale": "ar",
@@ -19639,7 +19639,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "‎+0"
   },
   {
    "locale": "ar",
@@ -19865,7 +19865,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "‎+0"
   },
   {
    "locale": "ar",
@@ -19922,7 +19922,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "‎+0"
   },
   {
    "locale": "ar",
@@ -20148,7 +20148,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1"
+   "expected": "‎+1"
   },
   {
    "locale": "ar",
@@ -20157,7 +20157,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1"
+   "expected": "‎+1"
   },
   {
    "locale": "ar",
@@ -20205,7 +20205,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1"
+   "expected": "‎+1"
   },
   {
    "locale": "ar",
@@ -20214,7 +20214,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1"
+   "expected": "‎+1"
   },
   {
    "locale": "ar",
@@ -20714,7 +20714,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0.5"
+   "expected": "‎+0.5"
   },
   {
    "locale": "ar",
@@ -20723,7 +20723,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "0.5"
+   "expected": "‎+0.5"
   },
   {
    "locale": "ar",
@@ -20771,7 +20771,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "‎+0"
   },
   {
    "locale": "ar",
@@ -21054,7 +21054,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "‎+0"
   },
   {
    "locale": "ar",
@@ -21280,7 +21280,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "4.2"
+   "expected": "‎+4.2"
   },
   {
    "locale": "ar",
@@ -21289,7 +21289,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "4.2"
+   "expected": "‎+4.2"
   },
   {
    "locale": "ar",
@@ -21337,7 +21337,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "4"
+   "expected": "‎+4"
   },
   {
    "locale": "ar",
@@ -21346,7 +21346,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "4"
+   "expected": "‎+4"
   },
   {
    "locale": "ar",
@@ -21846,7 +21846,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "42"
+   "expected": "‎+42"
   },
   {
    "locale": "ar",
@@ -21855,7 +21855,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "42"
+   "expected": "‎+42"
   },
   {
    "locale": "ar",
@@ -21903,7 +21903,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "42"
+   "expected": "‎+42"
   },
   {
    "locale": "ar",
@@ -21912,7 +21912,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "42"
+   "expected": "‎+42"
   },
   {
    "locale": "ar",
@@ -22412,7 +22412,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1,234"
+   "expected": "‎+1,234"
   },
   {
    "locale": "ar",
@@ -22421,7 +22421,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1,234"
+   "expected": "‎+1,234"
   },
   {
    "locale": "ar",
@@ -22469,7 +22469,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1,234"
+   "expected": "‎+1,234"
   },
   {
    "locale": "ar",
@@ -22478,7 +22478,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1,234"
+   "expected": "‎+1,234"
   },
   {
    "locale": "ar",
@@ -22695,7 +22695,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1,234,567"
+   "expected": "‎+1,234,567"
   },
   {
    "locale": "ar",
@@ -22704,7 +22704,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1,234,567"
+   "expected": "‎+1,234,567"
   },
   {
    "locale": "ar",
@@ -22752,7 +22752,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1,234,567"
+   "expected": "‎+1,234,567"
   },
   {
    "locale": "ar",
@@ -22761,7 +22761,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1,234,567"
+   "expected": "‎+1,234,567"
   },
   {
    "locale": "ar",
@@ -22978,7 +22978,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1,234,567,890"
+   "expected": "‎+1,234,567,890"
   },
   {
    "locale": "ar",
@@ -22987,7 +22987,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1,234,567,890"
+   "expected": "‎+1,234,567,890"
   },
   {
    "locale": "ar",
@@ -23035,7 +23035,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1,234,567,890"
+   "expected": "‎+1,234,567,890"
   },
   {
    "locale": "ar",
@@ -23044,7 +23044,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1,234,567,890"
+   "expected": "‎+1,234,567,890"
   },
   {
    "locale": "ar",
@@ -23544,7 +23544,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0.001"
+   "expected": "‎+0.001"
   },
   {
    "locale": "ar",
@@ -23553,7 +23553,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "0.001"
+   "expected": "‎+0.001"
   },
   {
    "locale": "ar",
@@ -23601,7 +23601,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "‎+0"
   },
   {
    "locale": "ar",
@@ -23827,7 +23827,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0.01"
+   "expected": "‎+0.01"
   },
   {
    "locale": "ar",
@@ -23836,7 +23836,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "0.01"
+   "expected": "‎+0.01"
   },
   {
    "locale": "ar",
@@ -23884,7 +23884,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "‎+0"
   },
   {
    "locale": "ar",
@@ -24110,7 +24110,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0.1"
+   "expected": "‎+0.1"
   },
   {
    "locale": "ar",
@@ -24119,7 +24119,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "0.1"
+   "expected": "‎+0.1"
   },
   {
    "locale": "ar",
@@ -24167,7 +24167,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "‎+0"
   },
   {
    "locale": "ar",
@@ -24393,7 +24393,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0.999"
+   "expected": "‎+0.999"
   },
   {
    "locale": "ar",
@@ -24402,7 +24402,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "0.999"
+   "expected": "‎+0.999"
   },
   {
    "locale": "ar",
@@ -24450,7 +24450,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "‎+0"
   },
   {
    "locale": "ar",
@@ -24676,7 +24676,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "99.999"
+   "expected": "‎+99.999"
   },
   {
    "locale": "ar",
@@ -24685,7 +24685,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "99.999"
+   "expected": "‎+99.999"
   },
   {
    "locale": "ar",
@@ -24733,7 +24733,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "99"
+   "expected": "‎+99"
   },
   {
    "locale": "ar",
@@ -24742,7 +24742,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "99"
+   "expected": "‎+99"
   },
   {
    "locale": "ar",
@@ -24959,7 +24959,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "100.005"
+   "expected": "‎+100.005"
   },
   {
    "locale": "ar",
@@ -24968,7 +24968,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "100.005"
+   "expected": "‎+100.005"
   },
   {
    "locale": "ar",
@@ -25016,7 +25016,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "100"
+   "expected": "‎+100"
   },
   {
    "locale": "ar",
@@ -25025,7 +25025,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "100"
+   "expected": "‎+100"
   },
   {
    "locale": "ar",
@@ -25242,7 +25242,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1,000,000"
+   "expected": "‎+1,000,000"
   },
   {
    "locale": "ar",
@@ -25251,7 +25251,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1,000,000"
+   "expected": "‎+1,000,000"
   },
   {
    "locale": "ar",
@@ -25299,7 +25299,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1,000,000"
+   "expected": "‎+1,000,000"
   },
   {
    "locale": "ar",
@@ -25308,7 +25308,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1,000,000"
+   "expected": "‎+1,000,000"
   },
   {
    "locale": "ar",
@@ -25525,7 +25525,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1,000,000,000,000"
+   "expected": "‎+1,000,000,000,000"
   },
   {
    "locale": "ar",
@@ -25534,7 +25534,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1,000,000,000,000"
+   "expected": "‎+1,000,000,000,000"
   },
   {
    "locale": "ar",
@@ -25582,7 +25582,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1,000,000,000,000"
+   "expected": "‎+1,000,000,000,000"
   },
   {
    "locale": "ar",
@@ -25591,7 +25591,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1,000,000,000,000"
+   "expected": "‎+1,000,000,000,000"
   },
   {
    "locale": "ar",
@@ -26091,7 +26091,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "hi",
@@ -26148,7 +26148,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "hi",
@@ -26374,7 +26374,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "hi",
@@ -26431,7 +26431,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "hi",
@@ -26657,7 +26657,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1"
+   "expected": "+1"
   },
   {
    "locale": "hi",
@@ -26666,7 +26666,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1"
+   "expected": "+1"
   },
   {
    "locale": "hi",
@@ -26714,7 +26714,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1"
+   "expected": "+1"
   },
   {
    "locale": "hi",
@@ -26723,7 +26723,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1"
+   "expected": "+1"
   },
   {
    "locale": "hi",
@@ -27223,7 +27223,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0.5"
+   "expected": "+0.5"
   },
   {
    "locale": "hi",
@@ -27232,7 +27232,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "0.5"
+   "expected": "+0.5"
   },
   {
    "locale": "hi",
@@ -27280,7 +27280,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "hi",
@@ -27563,7 +27563,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "hi",
@@ -27789,7 +27789,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "4.2"
+   "expected": "+4.2"
   },
   {
    "locale": "hi",
@@ -27798,7 +27798,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "4.2"
+   "expected": "+4.2"
   },
   {
    "locale": "hi",
@@ -27846,7 +27846,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "4"
+   "expected": "+4"
   },
   {
    "locale": "hi",
@@ -27855,7 +27855,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "4"
+   "expected": "+4"
   },
   {
    "locale": "hi",
@@ -28355,7 +28355,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "42"
+   "expected": "+42"
   },
   {
    "locale": "hi",
@@ -28364,7 +28364,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "42"
+   "expected": "+42"
   },
   {
    "locale": "hi",
@@ -28412,7 +28412,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "42"
+   "expected": "+42"
   },
   {
    "locale": "hi",
@@ -28421,7 +28421,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "42"
+   "expected": "+42"
   },
   {
    "locale": "hi",
@@ -28921,7 +28921,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1,234"
+   "expected": "+1,234"
   },
   {
    "locale": "hi",
@@ -28930,7 +28930,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1,234"
+   "expected": "+1,234"
   },
   {
    "locale": "hi",
@@ -28978,7 +28978,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1,234"
+   "expected": "+1,234"
   },
   {
    "locale": "hi",
@@ -28987,7 +28987,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1,234"
+   "expected": "+1,234"
   },
   {
    "locale": "hi",
@@ -29204,7 +29204,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "12,34,567"
+   "expected": "+12,34,567"
   },
   {
    "locale": "hi",
@@ -29213,7 +29213,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "12,34,567"
+   "expected": "+12,34,567"
   },
   {
    "locale": "hi",
@@ -29261,7 +29261,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "12,34,567"
+   "expected": "+12,34,567"
   },
   {
    "locale": "hi",
@@ -29270,7 +29270,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "12,34,567"
+   "expected": "+12,34,567"
   },
   {
    "locale": "hi",
@@ -29487,7 +29487,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1,23,45,67,890"
+   "expected": "+1,23,45,67,890"
   },
   {
    "locale": "hi",
@@ -29496,7 +29496,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1,23,45,67,890"
+   "expected": "+1,23,45,67,890"
   },
   {
    "locale": "hi",
@@ -29544,7 +29544,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1,23,45,67,890"
+   "expected": "+1,23,45,67,890"
   },
   {
    "locale": "hi",
@@ -29553,7 +29553,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1,23,45,67,890"
+   "expected": "+1,23,45,67,890"
   },
   {
    "locale": "hi",
@@ -30053,7 +30053,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0.001"
+   "expected": "+0.001"
   },
   {
    "locale": "hi",
@@ -30062,7 +30062,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "0.001"
+   "expected": "+0.001"
   },
   {
    "locale": "hi",
@@ -30110,7 +30110,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "hi",
@@ -30336,7 +30336,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0.01"
+   "expected": "+0.01"
   },
   {
    "locale": "hi",
@@ -30345,7 +30345,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "0.01"
+   "expected": "+0.01"
   },
   {
    "locale": "hi",
@@ -30393,7 +30393,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "hi",
@@ -30619,7 +30619,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0.1"
+   "expected": "+0.1"
   },
   {
    "locale": "hi",
@@ -30628,7 +30628,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "0.1"
+   "expected": "+0.1"
   },
   {
    "locale": "hi",
@@ -30676,7 +30676,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "hi",
@@ -30902,7 +30902,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0.999"
+   "expected": "+0.999"
   },
   {
    "locale": "hi",
@@ -30911,7 +30911,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "0.999"
+   "expected": "+0.999"
   },
   {
    "locale": "hi",
@@ -30959,7 +30959,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "hi",
@@ -31185,7 +31185,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "99.999"
+   "expected": "+99.999"
   },
   {
    "locale": "hi",
@@ -31194,7 +31194,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "99.999"
+   "expected": "+99.999"
   },
   {
    "locale": "hi",
@@ -31242,7 +31242,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "99"
+   "expected": "+99"
   },
   {
    "locale": "hi",
@@ -31251,7 +31251,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "99"
+   "expected": "+99"
   },
   {
    "locale": "hi",
@@ -31468,7 +31468,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "100.005"
+   "expected": "+100.005"
   },
   {
    "locale": "hi",
@@ -31477,7 +31477,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "100.005"
+   "expected": "+100.005"
   },
   {
    "locale": "hi",
@@ -31525,7 +31525,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "100"
+   "expected": "+100"
   },
   {
    "locale": "hi",
@@ -31534,7 +31534,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "100"
+   "expected": "+100"
   },
   {
    "locale": "hi",
@@ -31751,7 +31751,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "10,00,000"
+   "expected": "+10,00,000"
   },
   {
    "locale": "hi",
@@ -31760,7 +31760,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "10,00,000"
+   "expected": "+10,00,000"
   },
   {
    "locale": "hi",
@@ -31808,7 +31808,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "10,00,000"
+   "expected": "+10,00,000"
   },
   {
    "locale": "hi",
@@ -31817,7 +31817,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "10,00,000"
+   "expected": "+10,00,000"
   },
   {
    "locale": "hi",
@@ -32034,7 +32034,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "10,00,00,00,00,000"
+   "expected": "+10,00,00,00,00,000"
   },
   {
    "locale": "hi",
@@ -32043,7 +32043,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "10,00,00,00,00,000"
+   "expected": "+10,00,00,00,00,000"
   },
   {
    "locale": "hi",
@@ -32091,7 +32091,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "10,00,00,00,00,000"
+   "expected": "+10,00,00,00,00,000"
   },
   {
    "locale": "hi",
@@ -32100,7 +32100,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "10,00,00,00,00,000"
+   "expected": "+10,00,00,00,00,000"
   },
   {
    "locale": "hi",
@@ -32600,7 +32600,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "ja",
@@ -32657,7 +32657,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "ja",
@@ -32883,7 +32883,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "ja",
@@ -32940,7 +32940,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "ja",
@@ -33166,7 +33166,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1"
+   "expected": "+1"
   },
   {
    "locale": "ja",
@@ -33175,7 +33175,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1"
+   "expected": "+1"
   },
   {
    "locale": "ja",
@@ -33223,7 +33223,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1"
+   "expected": "+1"
   },
   {
    "locale": "ja",
@@ -33232,7 +33232,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1"
+   "expected": "+1"
   },
   {
    "locale": "ja",
@@ -33732,7 +33732,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0.5"
+   "expected": "+0.5"
   },
   {
    "locale": "ja",
@@ -33741,7 +33741,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "0.5"
+   "expected": "+0.5"
   },
   {
    "locale": "ja",
@@ -33789,7 +33789,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "ja",
@@ -34072,7 +34072,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "ja",
@@ -34298,7 +34298,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "4.2"
+   "expected": "+4.2"
   },
   {
    "locale": "ja",
@@ -34307,7 +34307,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "4.2"
+   "expected": "+4.2"
   },
   {
    "locale": "ja",
@@ -34355,7 +34355,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "4"
+   "expected": "+4"
   },
   {
    "locale": "ja",
@@ -34364,7 +34364,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "4"
+   "expected": "+4"
   },
   {
    "locale": "ja",
@@ -34864,7 +34864,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "42"
+   "expected": "+42"
   },
   {
    "locale": "ja",
@@ -34873,7 +34873,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "42"
+   "expected": "+42"
   },
   {
    "locale": "ja",
@@ -34921,7 +34921,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "42"
+   "expected": "+42"
   },
   {
    "locale": "ja",
@@ -34930,7 +34930,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "42"
+   "expected": "+42"
   },
   {
    "locale": "ja",
@@ -35430,7 +35430,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1,234"
+   "expected": "+1,234"
   },
   {
    "locale": "ja",
@@ -35439,7 +35439,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1,234"
+   "expected": "+1,234"
   },
   {
    "locale": "ja",
@@ -35487,7 +35487,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1,234"
+   "expected": "+1,234"
   },
   {
    "locale": "ja",
@@ -35496,7 +35496,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1,234"
+   "expected": "+1,234"
   },
   {
    "locale": "ja",
@@ -35713,7 +35713,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1,234,567"
+   "expected": "+1,234,567"
   },
   {
    "locale": "ja",
@@ -35722,7 +35722,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1,234,567"
+   "expected": "+1,234,567"
   },
   {
    "locale": "ja",
@@ -35770,7 +35770,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1,234,567"
+   "expected": "+1,234,567"
   },
   {
    "locale": "ja",
@@ -35779,7 +35779,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1,234,567"
+   "expected": "+1,234,567"
   },
   {
    "locale": "ja",
@@ -35996,7 +35996,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1,234,567,890"
+   "expected": "+1,234,567,890"
   },
   {
    "locale": "ja",
@@ -36005,7 +36005,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1,234,567,890"
+   "expected": "+1,234,567,890"
   },
   {
    "locale": "ja",
@@ -36053,7 +36053,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1,234,567,890"
+   "expected": "+1,234,567,890"
   },
   {
    "locale": "ja",
@@ -36062,7 +36062,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1,234,567,890"
+   "expected": "+1,234,567,890"
   },
   {
    "locale": "ja",
@@ -36562,7 +36562,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0.001"
+   "expected": "+0.001"
   },
   {
    "locale": "ja",
@@ -36571,7 +36571,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "0.001"
+   "expected": "+0.001"
   },
   {
    "locale": "ja",
@@ -36619,7 +36619,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "ja",
@@ -36845,7 +36845,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0.01"
+   "expected": "+0.01"
   },
   {
    "locale": "ja",
@@ -36854,7 +36854,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "0.01"
+   "expected": "+0.01"
   },
   {
    "locale": "ja",
@@ -36902,7 +36902,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "ja",
@@ -37128,7 +37128,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0.1"
+   "expected": "+0.1"
   },
   {
    "locale": "ja",
@@ -37137,7 +37137,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "0.1"
+   "expected": "+0.1"
   },
   {
    "locale": "ja",
@@ -37185,7 +37185,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "ja",
@@ -37411,7 +37411,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0.999"
+   "expected": "+0.999"
   },
   {
    "locale": "ja",
@@ -37420,7 +37420,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "0.999"
+   "expected": "+0.999"
   },
   {
    "locale": "ja",
@@ -37468,7 +37468,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "ja",
@@ -37694,7 +37694,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "99.999"
+   "expected": "+99.999"
   },
   {
    "locale": "ja",
@@ -37703,7 +37703,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "99.999"
+   "expected": "+99.999"
   },
   {
    "locale": "ja",
@@ -37751,7 +37751,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "99"
+   "expected": "+99"
   },
   {
    "locale": "ja",
@@ -37760,7 +37760,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "99"
+   "expected": "+99"
   },
   {
    "locale": "ja",
@@ -37977,7 +37977,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "100.005"
+   "expected": "+100.005"
   },
   {
    "locale": "ja",
@@ -37986,7 +37986,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "100.005"
+   "expected": "+100.005"
   },
   {
    "locale": "ja",
@@ -38034,7 +38034,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "100"
+   "expected": "+100"
   },
   {
    "locale": "ja",
@@ -38043,7 +38043,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "100"
+   "expected": "+100"
   },
   {
    "locale": "ja",
@@ -38260,7 +38260,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1,000,000"
+   "expected": "+1,000,000"
   },
   {
    "locale": "ja",
@@ -38269,7 +38269,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1,000,000"
+   "expected": "+1,000,000"
   },
   {
    "locale": "ja",
@@ -38317,7 +38317,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1,000,000"
+   "expected": "+1,000,000"
   },
   {
    "locale": "ja",
@@ -38326,7 +38326,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1,000,000"
+   "expected": "+1,000,000"
   },
   {
    "locale": "ja",
@@ -38543,7 +38543,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1,000,000,000,000"
+   "expected": "+1,000,000,000,000"
   },
   {
    "locale": "ja",
@@ -38552,7 +38552,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1,000,000,000,000"
+   "expected": "+1,000,000,000,000"
   },
   {
    "locale": "ja",
@@ -38600,7 +38600,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1,000,000,000,000"
+   "expected": "+1,000,000,000,000"
   },
   {
    "locale": "ja",
@@ -38609,7 +38609,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1,000,000,000,000"
+   "expected": "+1,000,000,000,000"
   },
   {
    "locale": "ja",
@@ -39109,7 +39109,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "pl",
@@ -39166,7 +39166,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "pl",
@@ -39392,7 +39392,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "pl",
@@ -39449,7 +39449,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "pl",
@@ -39675,7 +39675,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1"
+   "expected": "+1"
   },
   {
    "locale": "pl",
@@ -39684,7 +39684,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1"
+   "expected": "+1"
   },
   {
    "locale": "pl",
@@ -39732,7 +39732,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1"
+   "expected": "+1"
   },
   {
    "locale": "pl",
@@ -39741,7 +39741,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1"
+   "expected": "+1"
   },
   {
    "locale": "pl",
@@ -40241,7 +40241,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0,5"
+   "expected": "+0,5"
   },
   {
    "locale": "pl",
@@ -40250,7 +40250,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "0,5"
+   "expected": "+0,5"
   },
   {
    "locale": "pl",
@@ -40298,7 +40298,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "pl",
@@ -40581,7 +40581,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "pl",
@@ -40807,7 +40807,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "4,2"
+   "expected": "+4,2"
   },
   {
    "locale": "pl",
@@ -40816,7 +40816,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "4,2"
+   "expected": "+4,2"
   },
   {
    "locale": "pl",
@@ -40864,7 +40864,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "4"
+   "expected": "+4"
   },
   {
    "locale": "pl",
@@ -40873,7 +40873,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "4"
+   "expected": "+4"
   },
   {
    "locale": "pl",
@@ -41373,7 +41373,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "42"
+   "expected": "+42"
   },
   {
    "locale": "pl",
@@ -41382,7 +41382,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "42"
+   "expected": "+42"
   },
   {
    "locale": "pl",
@@ -41430,7 +41430,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "42"
+   "expected": "+42"
   },
   {
    "locale": "pl",
@@ -41439,7 +41439,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "42"
+   "expected": "+42"
   },
   {
    "locale": "pl",
@@ -41939,7 +41939,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1 234"
+   "expected": "+1 234"
   },
   {
    "locale": "pl",
@@ -41948,7 +41948,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1 234"
+   "expected": "+1 234"
   },
   {
    "locale": "pl",
@@ -41996,7 +41996,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1 234"
+   "expected": "+1 234"
   },
   {
    "locale": "pl",
@@ -42005,7 +42005,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1 234"
+   "expected": "+1 234"
   },
   {
    "locale": "pl",
@@ -42222,7 +42222,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1 234 567"
+   "expected": "+1 234 567"
   },
   {
    "locale": "pl",
@@ -42231,7 +42231,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1 234 567"
+   "expected": "+1 234 567"
   },
   {
    "locale": "pl",
@@ -42279,7 +42279,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1 234 567"
+   "expected": "+1 234 567"
   },
   {
    "locale": "pl",
@@ -42288,7 +42288,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1 234 567"
+   "expected": "+1 234 567"
   },
   {
    "locale": "pl",
@@ -42505,7 +42505,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1 234 567 890"
+   "expected": "+1 234 567 890"
   },
   {
    "locale": "pl",
@@ -42514,7 +42514,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1 234 567 890"
+   "expected": "+1 234 567 890"
   },
   {
    "locale": "pl",
@@ -42562,7 +42562,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1 234 567 890"
+   "expected": "+1 234 567 890"
   },
   {
    "locale": "pl",
@@ -42571,7 +42571,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1 234 567 890"
+   "expected": "+1 234 567 890"
   },
   {
    "locale": "pl",
@@ -43071,7 +43071,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0,001"
+   "expected": "+0,001"
   },
   {
    "locale": "pl",
@@ -43080,7 +43080,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "0,001"
+   "expected": "+0,001"
   },
   {
    "locale": "pl",
@@ -43128,7 +43128,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "pl",
@@ -43354,7 +43354,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0,01"
+   "expected": "+0,01"
   },
   {
    "locale": "pl",
@@ -43363,7 +43363,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "0,01"
+   "expected": "+0,01"
   },
   {
    "locale": "pl",
@@ -43411,7 +43411,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "pl",
@@ -43637,7 +43637,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0,1"
+   "expected": "+0,1"
   },
   {
    "locale": "pl",
@@ -43646,7 +43646,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "0,1"
+   "expected": "+0,1"
   },
   {
    "locale": "pl",
@@ -43694,7 +43694,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "pl",
@@ -43920,7 +43920,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0,999"
+   "expected": "+0,999"
   },
   {
    "locale": "pl",
@@ -43929,7 +43929,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "0,999"
+   "expected": "+0,999"
   },
   {
    "locale": "pl",
@@ -43977,7 +43977,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "pl",
@@ -44203,7 +44203,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "99,999"
+   "expected": "+99,999"
   },
   {
    "locale": "pl",
@@ -44212,7 +44212,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "99,999"
+   "expected": "+99,999"
   },
   {
    "locale": "pl",
@@ -44260,7 +44260,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "99"
+   "expected": "+99"
   },
   {
    "locale": "pl",
@@ -44269,7 +44269,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "99"
+   "expected": "+99"
   },
   {
    "locale": "pl",
@@ -44486,7 +44486,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "100,005"
+   "expected": "+100,005"
   },
   {
    "locale": "pl",
@@ -44495,7 +44495,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "100,005"
+   "expected": "+100,005"
   },
   {
    "locale": "pl",
@@ -44543,7 +44543,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "100"
+   "expected": "+100"
   },
   {
    "locale": "pl",
@@ -44552,7 +44552,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "100"
+   "expected": "+100"
   },
   {
    "locale": "pl",
@@ -44769,7 +44769,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1 000 000"
+   "expected": "+1 000 000"
   },
   {
    "locale": "pl",
@@ -44778,7 +44778,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1 000 000"
+   "expected": "+1 000 000"
   },
   {
    "locale": "pl",
@@ -44826,7 +44826,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1 000 000"
+   "expected": "+1 000 000"
   },
   {
    "locale": "pl",
@@ -44835,7 +44835,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1 000 000"
+   "expected": "+1 000 000"
   },
   {
    "locale": "pl",
@@ -45052,7 +45052,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1 000 000 000 000"
+   "expected": "+1 000 000 000 000"
   },
   {
    "locale": "pl",
@@ -45061,7 +45061,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1 000 000 000 000"
+   "expected": "+1 000 000 000 000"
   },
   {
    "locale": "pl",
@@ -45109,7 +45109,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1 000 000 000 000"
+   "expected": "+1 000 000 000 000"
   },
   {
    "locale": "pl",
@@ -45118,7 +45118,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1 000 000 000 000"
+   "expected": "+1 000 000 000 000"
   },
   {
    "locale": "pl",
@@ -45618,7 +45618,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "ru",
@@ -45675,7 +45675,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "ru",
@@ -45901,7 +45901,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "ru",
@@ -45958,7 +45958,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "ru",
@@ -46184,7 +46184,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1"
+   "expected": "+1"
   },
   {
    "locale": "ru",
@@ -46193,7 +46193,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1"
+   "expected": "+1"
   },
   {
    "locale": "ru",
@@ -46241,7 +46241,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1"
+   "expected": "+1"
   },
   {
    "locale": "ru",
@@ -46250,7 +46250,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1"
+   "expected": "+1"
   },
   {
    "locale": "ru",
@@ -46750,7 +46750,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0,5"
+   "expected": "+0,5"
   },
   {
    "locale": "ru",
@@ -46759,7 +46759,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "0,5"
+   "expected": "+0,5"
   },
   {
    "locale": "ru",
@@ -46807,7 +46807,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "ru",
@@ -47090,7 +47090,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "ru",
@@ -47316,7 +47316,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "4,2"
+   "expected": "+4,2"
   },
   {
    "locale": "ru",
@@ -47325,7 +47325,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "4,2"
+   "expected": "+4,2"
   },
   {
    "locale": "ru",
@@ -47373,7 +47373,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "4"
+   "expected": "+4"
   },
   {
    "locale": "ru",
@@ -47382,7 +47382,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "4"
+   "expected": "+4"
   },
   {
    "locale": "ru",
@@ -47882,7 +47882,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "42"
+   "expected": "+42"
   },
   {
    "locale": "ru",
@@ -47891,7 +47891,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "42"
+   "expected": "+42"
   },
   {
    "locale": "ru",
@@ -47939,7 +47939,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "42"
+   "expected": "+42"
   },
   {
    "locale": "ru",
@@ -47948,7 +47948,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "42"
+   "expected": "+42"
   },
   {
    "locale": "ru",
@@ -48448,7 +48448,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1 234"
+   "expected": "+1 234"
   },
   {
    "locale": "ru",
@@ -48457,7 +48457,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1 234"
+   "expected": "+1 234"
   },
   {
    "locale": "ru",
@@ -48505,7 +48505,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1 234"
+   "expected": "+1 234"
   },
   {
    "locale": "ru",
@@ -48514,7 +48514,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1 234"
+   "expected": "+1 234"
   },
   {
    "locale": "ru",
@@ -48731,7 +48731,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1 234 567"
+   "expected": "+1 234 567"
   },
   {
    "locale": "ru",
@@ -48740,7 +48740,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1 234 567"
+   "expected": "+1 234 567"
   },
   {
    "locale": "ru",
@@ -48788,7 +48788,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1 234 567"
+   "expected": "+1 234 567"
   },
   {
    "locale": "ru",
@@ -48797,7 +48797,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1 234 567"
+   "expected": "+1 234 567"
   },
   {
    "locale": "ru",
@@ -49014,7 +49014,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1 234 567 890"
+   "expected": "+1 234 567 890"
   },
   {
    "locale": "ru",
@@ -49023,7 +49023,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1 234 567 890"
+   "expected": "+1 234 567 890"
   },
   {
    "locale": "ru",
@@ -49071,7 +49071,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1 234 567 890"
+   "expected": "+1 234 567 890"
   },
   {
    "locale": "ru",
@@ -49080,7 +49080,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1 234 567 890"
+   "expected": "+1 234 567 890"
   },
   {
    "locale": "ru",
@@ -49580,7 +49580,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0,001"
+   "expected": "+0,001"
   },
   {
    "locale": "ru",
@@ -49589,7 +49589,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "0,001"
+   "expected": "+0,001"
   },
   {
    "locale": "ru",
@@ -49637,7 +49637,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "ru",
@@ -49863,7 +49863,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0,01"
+   "expected": "+0,01"
   },
   {
    "locale": "ru",
@@ -49872,7 +49872,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "0,01"
+   "expected": "+0,01"
   },
   {
    "locale": "ru",
@@ -49920,7 +49920,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "ru",
@@ -50146,7 +50146,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0,1"
+   "expected": "+0,1"
   },
   {
    "locale": "ru",
@@ -50155,7 +50155,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "0,1"
+   "expected": "+0,1"
   },
   {
    "locale": "ru",
@@ -50203,7 +50203,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "ru",
@@ -50429,7 +50429,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0,999"
+   "expected": "+0,999"
   },
   {
    "locale": "ru",
@@ -50438,7 +50438,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "0,999"
+   "expected": "+0,999"
   },
   {
    "locale": "ru",
@@ -50486,7 +50486,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "ru",
@@ -50712,7 +50712,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "99,999"
+   "expected": "+99,999"
   },
   {
    "locale": "ru",
@@ -50721,7 +50721,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "99,999"
+   "expected": "+99,999"
   },
   {
    "locale": "ru",
@@ -50769,7 +50769,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "99"
+   "expected": "+99"
   },
   {
    "locale": "ru",
@@ -50778,7 +50778,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "99"
+   "expected": "+99"
   },
   {
    "locale": "ru",
@@ -50995,7 +50995,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "100,005"
+   "expected": "+100,005"
   },
   {
    "locale": "ru",
@@ -51004,7 +51004,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "100,005"
+   "expected": "+100,005"
   },
   {
    "locale": "ru",
@@ -51052,7 +51052,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "100"
+   "expected": "+100"
   },
   {
    "locale": "ru",
@@ -51061,7 +51061,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "100"
+   "expected": "+100"
   },
   {
    "locale": "ru",
@@ -51278,7 +51278,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1 000 000"
+   "expected": "+1 000 000"
   },
   {
    "locale": "ru",
@@ -51287,7 +51287,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1 000 000"
+   "expected": "+1 000 000"
   },
   {
    "locale": "ru",
@@ -51335,7 +51335,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1 000 000"
+   "expected": "+1 000 000"
   },
   {
    "locale": "ru",
@@ -51344,7 +51344,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1 000 000"
+   "expected": "+1 000 000"
   },
   {
    "locale": "ru",
@@ -51561,7 +51561,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1 000 000 000 000"
+   "expected": "+1 000 000 000 000"
   },
   {
    "locale": "ru",
@@ -51570,7 +51570,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1 000 000 000 000"
+   "expected": "+1 000 000 000 000"
   },
   {
    "locale": "ru",
@@ -51618,7 +51618,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1 000 000 000 000"
+   "expected": "+1 000 000 000 000"
   },
   {
    "locale": "ru",
@@ -51627,7 +51627,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1 000 000 000 000"
+   "expected": "+1 000 000 000 000"
   },
   {
    "locale": "ru",
@@ -52127,7 +52127,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "sw",
@@ -52184,7 +52184,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "sw",
@@ -52410,7 +52410,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "sw",
@@ -52467,7 +52467,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "sw",
@@ -52693,7 +52693,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1"
+   "expected": "+1"
   },
   {
    "locale": "sw",
@@ -52702,7 +52702,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1"
+   "expected": "+1"
   },
   {
    "locale": "sw",
@@ -52750,7 +52750,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1"
+   "expected": "+1"
   },
   {
    "locale": "sw",
@@ -52759,7 +52759,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1"
+   "expected": "+1"
   },
   {
    "locale": "sw",
@@ -53259,7 +53259,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0.5"
+   "expected": "+0.5"
   },
   {
    "locale": "sw",
@@ -53268,7 +53268,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "0.5"
+   "expected": "+0.5"
   },
   {
    "locale": "sw",
@@ -53316,7 +53316,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "sw",
@@ -53599,7 +53599,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "sw",
@@ -53825,7 +53825,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "4.2"
+   "expected": "+4.2"
   },
   {
    "locale": "sw",
@@ -53834,7 +53834,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "4.2"
+   "expected": "+4.2"
   },
   {
    "locale": "sw",
@@ -53882,7 +53882,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "4"
+   "expected": "+4"
   },
   {
    "locale": "sw",
@@ -53891,7 +53891,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "4"
+   "expected": "+4"
   },
   {
    "locale": "sw",
@@ -54391,7 +54391,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "42"
+   "expected": "+42"
   },
   {
    "locale": "sw",
@@ -54400,7 +54400,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "42"
+   "expected": "+42"
   },
   {
    "locale": "sw",
@@ -54448,7 +54448,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "42"
+   "expected": "+42"
   },
   {
    "locale": "sw",
@@ -54457,7 +54457,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "42"
+   "expected": "+42"
   },
   {
    "locale": "sw",
@@ -54957,7 +54957,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1,234"
+   "expected": "+1,234"
   },
   {
    "locale": "sw",
@@ -54966,7 +54966,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1,234"
+   "expected": "+1,234"
   },
   {
    "locale": "sw",
@@ -55014,7 +55014,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1,234"
+   "expected": "+1,234"
   },
   {
    "locale": "sw",
@@ -55023,7 +55023,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1,234"
+   "expected": "+1,234"
   },
   {
    "locale": "sw",
@@ -55240,7 +55240,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1,234,567"
+   "expected": "+1,234,567"
   },
   {
    "locale": "sw",
@@ -55249,7 +55249,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1,234,567"
+   "expected": "+1,234,567"
   },
   {
    "locale": "sw",
@@ -55297,7 +55297,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1,234,567"
+   "expected": "+1,234,567"
   },
   {
    "locale": "sw",
@@ -55306,7 +55306,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1,234,567"
+   "expected": "+1,234,567"
   },
   {
    "locale": "sw",
@@ -55523,7 +55523,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1,234,567,890"
+   "expected": "+1,234,567,890"
   },
   {
    "locale": "sw",
@@ -55532,7 +55532,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1,234,567,890"
+   "expected": "+1,234,567,890"
   },
   {
    "locale": "sw",
@@ -55580,7 +55580,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1,234,567,890"
+   "expected": "+1,234,567,890"
   },
   {
    "locale": "sw",
@@ -55589,7 +55589,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1,234,567,890"
+   "expected": "+1,234,567,890"
   },
   {
    "locale": "sw",
@@ -56089,7 +56089,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0.001"
+   "expected": "+0.001"
   },
   {
    "locale": "sw",
@@ -56098,7 +56098,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "0.001"
+   "expected": "+0.001"
   },
   {
    "locale": "sw",
@@ -56146,7 +56146,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "sw",
@@ -56372,7 +56372,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0.01"
+   "expected": "+0.01"
   },
   {
    "locale": "sw",
@@ -56381,7 +56381,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "0.01"
+   "expected": "+0.01"
   },
   {
    "locale": "sw",
@@ -56429,7 +56429,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "sw",
@@ -56655,7 +56655,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0.1"
+   "expected": "+0.1"
   },
   {
    "locale": "sw",
@@ -56664,7 +56664,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "0.1"
+   "expected": "+0.1"
   },
   {
    "locale": "sw",
@@ -56712,7 +56712,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "sw",
@@ -56938,7 +56938,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0.999"
+   "expected": "+0.999"
   },
   {
    "locale": "sw",
@@ -56947,7 +56947,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "0.999"
+   "expected": "+0.999"
   },
   {
    "locale": "sw",
@@ -56995,7 +56995,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "sw",
@@ -57221,7 +57221,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "99.999"
+   "expected": "+99.999"
   },
   {
    "locale": "sw",
@@ -57230,7 +57230,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "99.999"
+   "expected": "+99.999"
   },
   {
    "locale": "sw",
@@ -57278,7 +57278,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "99"
+   "expected": "+99"
   },
   {
    "locale": "sw",
@@ -57287,7 +57287,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "99"
+   "expected": "+99"
   },
   {
    "locale": "sw",
@@ -57504,7 +57504,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "100.005"
+   "expected": "+100.005"
   },
   {
    "locale": "sw",
@@ -57513,7 +57513,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "100.005"
+   "expected": "+100.005"
   },
   {
    "locale": "sw",
@@ -57561,7 +57561,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "100"
+   "expected": "+100"
   },
   {
    "locale": "sw",
@@ -57570,7 +57570,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "100"
+   "expected": "+100"
   },
   {
    "locale": "sw",
@@ -57787,7 +57787,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1,000,000"
+   "expected": "+1,000,000"
   },
   {
    "locale": "sw",
@@ -57796,7 +57796,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1,000,000"
+   "expected": "+1,000,000"
   },
   {
    "locale": "sw",
@@ -57844,7 +57844,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1,000,000"
+   "expected": "+1,000,000"
   },
   {
    "locale": "sw",
@@ -57853,7 +57853,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1,000,000"
+   "expected": "+1,000,000"
   },
   {
    "locale": "sw",
@@ -58070,7 +58070,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1,000,000,000,000"
+   "expected": "+1,000,000,000,000"
   },
   {
    "locale": "sw",
@@ -58079,7 +58079,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1,000,000,000,000"
+   "expected": "+1,000,000,000,000"
   },
   {
    "locale": "sw",
@@ -58127,7 +58127,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1,000,000,000,000"
+   "expected": "+1,000,000,000,000"
   },
   {
    "locale": "sw",
@@ -58136,7 +58136,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1,000,000,000,000"
+   "expected": "+1,000,000,000,000"
   },
   {
    "locale": "sw",
@@ -58636,7 +58636,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "zh",
@@ -58693,7 +58693,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "zh",
@@ -58919,7 +58919,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "zh",
@@ -58976,7 +58976,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "zh",
@@ -59202,7 +59202,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1"
+   "expected": "+1"
   },
   {
    "locale": "zh",
@@ -59211,7 +59211,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1"
+   "expected": "+1"
   },
   {
    "locale": "zh",
@@ -59259,7 +59259,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1"
+   "expected": "+1"
   },
   {
    "locale": "zh",
@@ -59268,7 +59268,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1"
+   "expected": "+1"
   },
   {
    "locale": "zh",
@@ -59768,7 +59768,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0.5"
+   "expected": "+0.5"
   },
   {
    "locale": "zh",
@@ -59777,7 +59777,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "0.5"
+   "expected": "+0.5"
   },
   {
    "locale": "zh",
@@ -59825,7 +59825,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "zh",
@@ -60108,7 +60108,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "zh",
@@ -60334,7 +60334,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "4.2"
+   "expected": "+4.2"
   },
   {
    "locale": "zh",
@@ -60343,7 +60343,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "4.2"
+   "expected": "+4.2"
   },
   {
    "locale": "zh",
@@ -60391,7 +60391,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "4"
+   "expected": "+4"
   },
   {
    "locale": "zh",
@@ -60400,7 +60400,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "4"
+   "expected": "+4"
   },
   {
    "locale": "zh",
@@ -60900,7 +60900,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "42"
+   "expected": "+42"
   },
   {
    "locale": "zh",
@@ -60909,7 +60909,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "42"
+   "expected": "+42"
   },
   {
    "locale": "zh",
@@ -60957,7 +60957,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "42"
+   "expected": "+42"
   },
   {
    "locale": "zh",
@@ -60966,7 +60966,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "42"
+   "expected": "+42"
   },
   {
    "locale": "zh",
@@ -61466,7 +61466,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1,234"
+   "expected": "+1,234"
   },
   {
    "locale": "zh",
@@ -61475,7 +61475,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1,234"
+   "expected": "+1,234"
   },
   {
    "locale": "zh",
@@ -61523,7 +61523,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1,234"
+   "expected": "+1,234"
   },
   {
    "locale": "zh",
@@ -61532,7 +61532,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1,234"
+   "expected": "+1,234"
   },
   {
    "locale": "zh",
@@ -61749,7 +61749,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1,234,567"
+   "expected": "+1,234,567"
   },
   {
    "locale": "zh",
@@ -61758,7 +61758,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1,234,567"
+   "expected": "+1,234,567"
   },
   {
    "locale": "zh",
@@ -61806,7 +61806,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1,234,567"
+   "expected": "+1,234,567"
   },
   {
    "locale": "zh",
@@ -61815,7 +61815,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1,234,567"
+   "expected": "+1,234,567"
   },
   {
    "locale": "zh",
@@ -62032,7 +62032,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1,234,567,890"
+   "expected": "+1,234,567,890"
   },
   {
    "locale": "zh",
@@ -62041,7 +62041,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1,234,567,890"
+   "expected": "+1,234,567,890"
   },
   {
    "locale": "zh",
@@ -62089,7 +62089,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1,234,567,890"
+   "expected": "+1,234,567,890"
   },
   {
    "locale": "zh",
@@ -62098,7 +62098,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1,234,567,890"
+   "expected": "+1,234,567,890"
   },
   {
    "locale": "zh",
@@ -62598,7 +62598,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0.001"
+   "expected": "+0.001"
   },
   {
    "locale": "zh",
@@ -62607,7 +62607,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "0.001"
+   "expected": "+0.001"
   },
   {
    "locale": "zh",
@@ -62655,7 +62655,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "zh",
@@ -62881,7 +62881,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0.01"
+   "expected": "+0.01"
   },
   {
    "locale": "zh",
@@ -62890,7 +62890,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "0.01"
+   "expected": "+0.01"
   },
   {
    "locale": "zh",
@@ -62938,7 +62938,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "zh",
@@ -63164,7 +63164,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0.1"
+   "expected": "+0.1"
   },
   {
    "locale": "zh",
@@ -63173,7 +63173,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "0.1"
+   "expected": "+0.1"
   },
   {
    "locale": "zh",
@@ -63221,7 +63221,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "zh",
@@ -63447,7 +63447,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0.999"
+   "expected": "+0.999"
   },
   {
    "locale": "zh",
@@ -63456,7 +63456,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "0.999"
+   "expected": "+0.999"
   },
   {
    "locale": "zh",
@@ -63504,7 +63504,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "zh",
@@ -63730,7 +63730,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "99.999"
+   "expected": "+99.999"
   },
   {
    "locale": "zh",
@@ -63739,7 +63739,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "99.999"
+   "expected": "+99.999"
   },
   {
    "locale": "zh",
@@ -63787,7 +63787,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "99"
+   "expected": "+99"
   },
   {
    "locale": "zh",
@@ -63796,7 +63796,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "99"
+   "expected": "+99"
   },
   {
    "locale": "zh",
@@ -64013,7 +64013,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "100.005"
+   "expected": "+100.005"
   },
   {
    "locale": "zh",
@@ -64022,7 +64022,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "100.005"
+   "expected": "+100.005"
   },
   {
    "locale": "zh",
@@ -64070,7 +64070,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "100"
+   "expected": "+100"
   },
   {
    "locale": "zh",
@@ -64079,7 +64079,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "100"
+   "expected": "+100"
   },
   {
    "locale": "zh",
@@ -64296,7 +64296,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1,000,000"
+   "expected": "+1,000,000"
   },
   {
    "locale": "zh",
@@ -64305,7 +64305,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1,000,000"
+   "expected": "+1,000,000"
   },
   {
    "locale": "zh",
@@ -64353,7 +64353,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1,000,000"
+   "expected": "+1,000,000"
   },
   {
    "locale": "zh",
@@ -64362,7 +64362,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1,000,000"
+   "expected": "+1,000,000"
   },
   {
    "locale": "zh",
@@ -64579,7 +64579,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1,000,000,000,000"
+   "expected": "+1,000,000,000,000"
   },
   {
    "locale": "zh",
@@ -64588,7 +64588,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1,000,000,000,000"
+   "expected": "+1,000,000,000,000"
   },
   {
    "locale": "zh",
@@ -64636,7 +64636,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1,000,000,000,000"
+   "expected": "+1,000,000,000,000"
   },
   {
    "locale": "zh",
@@ -64645,7 +64645,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1,000,000,000,000"
+   "expected": "+1,000,000,000,000"
   },
   {
    "locale": "zh",
@@ -65145,7 +65145,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "٠"
+   "expected": "؜+٠"
   },
   {
    "locale": "ar-u-nu-arab",
@@ -65202,7 +65202,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "٠"
+   "expected": "؜+٠"
   },
   {
    "locale": "ar-u-nu-arab",
@@ -65428,7 +65428,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "٠"
+   "expected": "؜+٠"
   },
   {
    "locale": "ar-u-nu-arab",
@@ -65485,7 +65485,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "٠"
+   "expected": "؜+٠"
   },
   {
    "locale": "ar-u-nu-arab",
@@ -65711,7 +65711,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "١"
+   "expected": "؜+١"
   },
   {
    "locale": "ar-u-nu-arab",
@@ -65720,7 +65720,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "١"
+   "expected": "؜+١"
   },
   {
    "locale": "ar-u-nu-arab",
@@ -65768,7 +65768,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "١"
+   "expected": "؜+١"
   },
   {
    "locale": "ar-u-nu-arab",
@@ -65777,7 +65777,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "١"
+   "expected": "؜+١"
   },
   {
    "locale": "ar-u-nu-arab",
@@ -66277,7 +66277,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "٠٫٥"
+   "expected": "؜+٠٫٥"
   },
   {
    "locale": "ar-u-nu-arab",
@@ -66286,7 +66286,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "٠٫٥"
+   "expected": "؜+٠٫٥"
   },
   {
    "locale": "ar-u-nu-arab",
@@ -66334,7 +66334,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "٠"
+   "expected": "؜+٠"
   },
   {
    "locale": "ar-u-nu-arab",
@@ -66617,7 +66617,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "٠"
+   "expected": "؜+٠"
   },
   {
    "locale": "ar-u-nu-arab",
@@ -66843,7 +66843,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "٤٫٢"
+   "expected": "؜+٤٫٢"
   },
   {
    "locale": "ar-u-nu-arab",
@@ -66852,7 +66852,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "٤٫٢"
+   "expected": "؜+٤٫٢"
   },
   {
    "locale": "ar-u-nu-arab",
@@ -66900,7 +66900,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "٤"
+   "expected": "؜+٤"
   },
   {
    "locale": "ar-u-nu-arab",
@@ -66909,7 +66909,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "٤"
+   "expected": "؜+٤"
   },
   {
    "locale": "ar-u-nu-arab",
@@ -67409,7 +67409,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "٤٢"
+   "expected": "؜+٤٢"
   },
   {
    "locale": "ar-u-nu-arab",
@@ -67418,7 +67418,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "٤٢"
+   "expected": "؜+٤٢"
   },
   {
    "locale": "ar-u-nu-arab",
@@ -67466,7 +67466,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "٤٢"
+   "expected": "؜+٤٢"
   },
   {
    "locale": "ar-u-nu-arab",
@@ -67475,7 +67475,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "٤٢"
+   "expected": "؜+٤٢"
   },
   {
    "locale": "ar-u-nu-arab",
@@ -67975,7 +67975,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "١٬٢٣٤"
+   "expected": "؜+١٬٢٣٤"
   },
   {
    "locale": "ar-u-nu-arab",
@@ -67984,7 +67984,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "١٬٢٣٤"
+   "expected": "؜+١٬٢٣٤"
   },
   {
    "locale": "ar-u-nu-arab",
@@ -68032,7 +68032,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "١٬٢٣٤"
+   "expected": "؜+١٬٢٣٤"
   },
   {
    "locale": "ar-u-nu-arab",
@@ -68041,7 +68041,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "١٬٢٣٤"
+   "expected": "؜+١٬٢٣٤"
   },
   {
    "locale": "ar-u-nu-arab",
@@ -68258,7 +68258,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "١٬٢٣٤٬٥٦٧"
+   "expected": "؜+١٬٢٣٤٬٥٦٧"
   },
   {
    "locale": "ar-u-nu-arab",
@@ -68267,7 +68267,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "١٬٢٣٤٬٥٦٧"
+   "expected": "؜+١٬٢٣٤٬٥٦٧"
   },
   {
    "locale": "ar-u-nu-arab",
@@ -68315,7 +68315,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "١٬٢٣٤٬٥٦٧"
+   "expected": "؜+١٬٢٣٤٬٥٦٧"
   },
   {
    "locale": "ar-u-nu-arab",
@@ -68324,7 +68324,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "١٬٢٣٤٬٥٦٧"
+   "expected": "؜+١٬٢٣٤٬٥٦٧"
   },
   {
    "locale": "ar-u-nu-arab",
@@ -68541,7 +68541,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "١٬٢٣٤٬٥٦٧٬٨٩٠"
+   "expected": "؜+١٬٢٣٤٬٥٦٧٬٨٩٠"
   },
   {
    "locale": "ar-u-nu-arab",
@@ -68550,7 +68550,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "١٬٢٣٤٬٥٦٧٬٨٩٠"
+   "expected": "؜+١٬٢٣٤٬٥٦٧٬٨٩٠"
   },
   {
    "locale": "ar-u-nu-arab",
@@ -68598,7 +68598,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "١٬٢٣٤٬٥٦٧٬٨٩٠"
+   "expected": "؜+١٬٢٣٤٬٥٦٧٬٨٩٠"
   },
   {
    "locale": "ar-u-nu-arab",
@@ -68607,7 +68607,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "١٬٢٣٤٬٥٦٧٬٨٩٠"
+   "expected": "؜+١٬٢٣٤٬٥٦٧٬٨٩٠"
   },
   {
    "locale": "ar-u-nu-arab",
@@ -69107,7 +69107,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "٠٫٠٠١"
+   "expected": "؜+٠٫٠٠١"
   },
   {
    "locale": "ar-u-nu-arab",
@@ -69116,7 +69116,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "٠٫٠٠١"
+   "expected": "؜+٠٫٠٠١"
   },
   {
    "locale": "ar-u-nu-arab",
@@ -69164,7 +69164,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "٠"
+   "expected": "؜+٠"
   },
   {
    "locale": "ar-u-nu-arab",
@@ -69390,7 +69390,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "٠٫٠١"
+   "expected": "؜+٠٫٠١"
   },
   {
    "locale": "ar-u-nu-arab",
@@ -69399,7 +69399,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "٠٫٠١"
+   "expected": "؜+٠٫٠١"
   },
   {
    "locale": "ar-u-nu-arab",
@@ -69447,7 +69447,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "٠"
+   "expected": "؜+٠"
   },
   {
    "locale": "ar-u-nu-arab",
@@ -69673,7 +69673,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "٠٫١"
+   "expected": "؜+٠٫١"
   },
   {
    "locale": "ar-u-nu-arab",
@@ -69682,7 +69682,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "٠٫١"
+   "expected": "؜+٠٫١"
   },
   {
    "locale": "ar-u-nu-arab",
@@ -69730,7 +69730,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "٠"
+   "expected": "؜+٠"
   },
   {
    "locale": "ar-u-nu-arab",
@@ -69956,7 +69956,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "٠٫٩٩٩"
+   "expected": "؜+٠٫٩٩٩"
   },
   {
    "locale": "ar-u-nu-arab",
@@ -69965,7 +69965,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "٠٫٩٩٩"
+   "expected": "؜+٠٫٩٩٩"
   },
   {
    "locale": "ar-u-nu-arab",
@@ -70013,7 +70013,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "٠"
+   "expected": "؜+٠"
   },
   {
    "locale": "ar-u-nu-arab",
@@ -70239,7 +70239,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "٩٩٫٩٩٩"
+   "expected": "؜+٩٩٫٩٩٩"
   },
   {
    "locale": "ar-u-nu-arab",
@@ -70248,7 +70248,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "٩٩٫٩٩٩"
+   "expected": "؜+٩٩٫٩٩٩"
   },
   {
    "locale": "ar-u-nu-arab",
@@ -70296,7 +70296,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "٩٩"
+   "expected": "؜+٩٩"
   },
   {
    "locale": "ar-u-nu-arab",
@@ -70305,7 +70305,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "٩٩"
+   "expected": "؜+٩٩"
   },
   {
    "locale": "ar-u-nu-arab",
@@ -70522,7 +70522,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "١٠٠٫٠٠٥"
+   "expected": "؜+١٠٠٫٠٠٥"
   },
   {
    "locale": "ar-u-nu-arab",
@@ -70531,7 +70531,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "١٠٠٫٠٠٥"
+   "expected": "؜+١٠٠٫٠٠٥"
   },
   {
    "locale": "ar-u-nu-arab",
@@ -70579,7 +70579,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "١٠٠"
+   "expected": "؜+١٠٠"
   },
   {
    "locale": "ar-u-nu-arab",
@@ -70588,7 +70588,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "١٠٠"
+   "expected": "؜+١٠٠"
   },
   {
    "locale": "ar-u-nu-arab",
@@ -70805,7 +70805,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "١٬٠٠٠٬٠٠٠"
+   "expected": "؜+١٬٠٠٠٬٠٠٠"
   },
   {
    "locale": "ar-u-nu-arab",
@@ -70814,7 +70814,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "١٬٠٠٠٬٠٠٠"
+   "expected": "؜+١٬٠٠٠٬٠٠٠"
   },
   {
    "locale": "ar-u-nu-arab",
@@ -70862,7 +70862,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "١٬٠٠٠٬٠٠٠"
+   "expected": "؜+١٬٠٠٠٬٠٠٠"
   },
   {
    "locale": "ar-u-nu-arab",
@@ -70871,7 +70871,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "١٬٠٠٠٬٠٠٠"
+   "expected": "؜+١٬٠٠٠٬٠٠٠"
   },
   {
    "locale": "ar-u-nu-arab",
@@ -71088,7 +71088,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "١٬٠٠٠٬٠٠٠٬٠٠٠٬٠٠٠"
+   "expected": "؜+١٬٠٠٠٬٠٠٠٬٠٠٠٬٠٠٠"
   },
   {
    "locale": "ar-u-nu-arab",
@@ -71097,7 +71097,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "١٬٠٠٠٬٠٠٠٬٠٠٠٬٠٠٠"
+   "expected": "؜+١٬٠٠٠٬٠٠٠٬٠٠٠٬٠٠٠"
   },
   {
    "locale": "ar-u-nu-arab",
@@ -71145,7 +71145,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "١٬٠٠٠٬٠٠٠٬٠٠٠٬٠٠٠"
+   "expected": "؜+١٬٠٠٠٬٠٠٠٬٠٠٠٬٠٠٠"
   },
   {
    "locale": "ar-u-nu-arab",
@@ -71154,7 +71154,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "١٬٠٠٠٬٠٠٠٬٠٠٠٬٠٠٠"
+   "expected": "؜+١٬٠٠٠٬٠٠٠٬٠٠٠٬٠٠٠"
   },
   {
    "locale": "ar-u-nu-arab",
@@ -71654,7 +71654,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "०"
+   "expected": "+०"
   },
   {
    "locale": "hi-u-nu-deva",
@@ -71711,7 +71711,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "०"
+   "expected": "+०"
   },
   {
    "locale": "hi-u-nu-deva",
@@ -71937,7 +71937,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "०"
+   "expected": "+०"
   },
   {
    "locale": "hi-u-nu-deva",
@@ -71994,7 +71994,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "०"
+   "expected": "+०"
   },
   {
    "locale": "hi-u-nu-deva",
@@ -72220,7 +72220,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "१"
+   "expected": "+१"
   },
   {
    "locale": "hi-u-nu-deva",
@@ -72229,7 +72229,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "१"
+   "expected": "+१"
   },
   {
    "locale": "hi-u-nu-deva",
@@ -72277,7 +72277,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "१"
+   "expected": "+१"
   },
   {
    "locale": "hi-u-nu-deva",
@@ -72286,7 +72286,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "१"
+   "expected": "+१"
   },
   {
    "locale": "hi-u-nu-deva",
@@ -72786,7 +72786,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "०.५"
+   "expected": "+०.५"
   },
   {
    "locale": "hi-u-nu-deva",
@@ -72795,7 +72795,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "०.५"
+   "expected": "+०.५"
   },
   {
    "locale": "hi-u-nu-deva",
@@ -72843,7 +72843,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "०"
+   "expected": "+०"
   },
   {
    "locale": "hi-u-nu-deva",
@@ -73126,7 +73126,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "०"
+   "expected": "+०"
   },
   {
    "locale": "hi-u-nu-deva",
@@ -73352,7 +73352,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "४.२"
+   "expected": "+४.२"
   },
   {
    "locale": "hi-u-nu-deva",
@@ -73361,7 +73361,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "४.२"
+   "expected": "+४.२"
   },
   {
    "locale": "hi-u-nu-deva",
@@ -73409,7 +73409,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "४"
+   "expected": "+४"
   },
   {
    "locale": "hi-u-nu-deva",
@@ -73418,7 +73418,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "४"
+   "expected": "+४"
   },
   {
    "locale": "hi-u-nu-deva",
@@ -73918,7 +73918,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "४२"
+   "expected": "+४२"
   },
   {
    "locale": "hi-u-nu-deva",
@@ -73927,7 +73927,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "४२"
+   "expected": "+४२"
   },
   {
    "locale": "hi-u-nu-deva",
@@ -73975,7 +73975,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "४२"
+   "expected": "+४२"
   },
   {
    "locale": "hi-u-nu-deva",
@@ -73984,7 +73984,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "४२"
+   "expected": "+४२"
   },
   {
    "locale": "hi-u-nu-deva",
@@ -74484,7 +74484,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "१,२३४"
+   "expected": "+१,२३४"
   },
   {
    "locale": "hi-u-nu-deva",
@@ -74493,7 +74493,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "१,२३४"
+   "expected": "+१,२३४"
   },
   {
    "locale": "hi-u-nu-deva",
@@ -74541,7 +74541,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "१,२३४"
+   "expected": "+१,२३४"
   },
   {
    "locale": "hi-u-nu-deva",
@@ -74550,7 +74550,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "१,२३४"
+   "expected": "+१,२३४"
   },
   {
    "locale": "hi-u-nu-deva",
@@ -74767,7 +74767,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "१२,३४,५६७"
+   "expected": "+१२,३४,५६७"
   },
   {
    "locale": "hi-u-nu-deva",
@@ -74776,7 +74776,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "१२,३४,५६७"
+   "expected": "+१२,३४,५६७"
   },
   {
    "locale": "hi-u-nu-deva",
@@ -74824,7 +74824,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "१२,३४,५६७"
+   "expected": "+१२,३४,५६७"
   },
   {
    "locale": "hi-u-nu-deva",
@@ -74833,7 +74833,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "१२,३४,५६७"
+   "expected": "+१२,३४,५६७"
   },
   {
    "locale": "hi-u-nu-deva",
@@ -75050,7 +75050,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "१,२३,४५,६७,८९०"
+   "expected": "+१,२३,४५,६७,८९०"
   },
   {
    "locale": "hi-u-nu-deva",
@@ -75059,7 +75059,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "१,२३,४५,६७,८९०"
+   "expected": "+१,२३,४५,६७,८९०"
   },
   {
    "locale": "hi-u-nu-deva",
@@ -75107,7 +75107,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "१,२३,४५,६७,८९०"
+   "expected": "+१,२३,४५,६७,८९०"
   },
   {
    "locale": "hi-u-nu-deva",
@@ -75116,7 +75116,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "१,२३,४५,६७,८९०"
+   "expected": "+१,२३,४५,६७,८९०"
   },
   {
    "locale": "hi-u-nu-deva",
@@ -75616,7 +75616,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "०.००१"
+   "expected": "+०.००१"
   },
   {
    "locale": "hi-u-nu-deva",
@@ -75625,7 +75625,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "०.००१"
+   "expected": "+०.००१"
   },
   {
    "locale": "hi-u-nu-deva",
@@ -75673,7 +75673,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "०"
+   "expected": "+०"
   },
   {
    "locale": "hi-u-nu-deva",
@@ -75899,7 +75899,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "०.०१"
+   "expected": "+०.०१"
   },
   {
    "locale": "hi-u-nu-deva",
@@ -75908,7 +75908,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "०.०१"
+   "expected": "+०.०१"
   },
   {
    "locale": "hi-u-nu-deva",
@@ -75956,7 +75956,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "०"
+   "expected": "+०"
   },
   {
    "locale": "hi-u-nu-deva",
@@ -76182,7 +76182,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "०.१"
+   "expected": "+०.१"
   },
   {
    "locale": "hi-u-nu-deva",
@@ -76191,7 +76191,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "०.१"
+   "expected": "+०.१"
   },
   {
    "locale": "hi-u-nu-deva",
@@ -76239,7 +76239,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "०"
+   "expected": "+०"
   },
   {
    "locale": "hi-u-nu-deva",
@@ -76465,7 +76465,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "०.९९९"
+   "expected": "+०.९९९"
   },
   {
    "locale": "hi-u-nu-deva",
@@ -76474,7 +76474,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "०.९९९"
+   "expected": "+०.९९९"
   },
   {
    "locale": "hi-u-nu-deva",
@@ -76522,7 +76522,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "०"
+   "expected": "+०"
   },
   {
    "locale": "hi-u-nu-deva",
@@ -76748,7 +76748,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "९९.९९९"
+   "expected": "+९९.९९९"
   },
   {
    "locale": "hi-u-nu-deva",
@@ -76757,7 +76757,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "९९.९९९"
+   "expected": "+९९.९९९"
   },
   {
    "locale": "hi-u-nu-deva",
@@ -76805,7 +76805,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "९९"
+   "expected": "+९९"
   },
   {
    "locale": "hi-u-nu-deva",
@@ -76814,7 +76814,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "९९"
+   "expected": "+९९"
   },
   {
    "locale": "hi-u-nu-deva",
@@ -77031,7 +77031,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "१००.००५"
+   "expected": "+१००.००५"
   },
   {
    "locale": "hi-u-nu-deva",
@@ -77040,7 +77040,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "१००.००५"
+   "expected": "+१००.००५"
   },
   {
    "locale": "hi-u-nu-deva",
@@ -77088,7 +77088,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "१००"
+   "expected": "+१००"
   },
   {
    "locale": "hi-u-nu-deva",
@@ -77097,7 +77097,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "१००"
+   "expected": "+१००"
   },
   {
    "locale": "hi-u-nu-deva",
@@ -77314,7 +77314,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "१०,००,०००"
+   "expected": "+१०,००,०००"
   },
   {
    "locale": "hi-u-nu-deva",
@@ -77323,7 +77323,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "१०,००,०००"
+   "expected": "+१०,००,०००"
   },
   {
    "locale": "hi-u-nu-deva",
@@ -77371,7 +77371,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "१०,००,०००"
+   "expected": "+१०,००,०००"
   },
   {
    "locale": "hi-u-nu-deva",
@@ -77380,7 +77380,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "१०,००,०००"
+   "expected": "+१०,००,०००"
   },
   {
    "locale": "hi-u-nu-deva",
@@ -77597,7 +77597,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "१०,००,००,००,००,०००"
+   "expected": "+१०,००,००,००,००,०००"
   },
   {
    "locale": "hi-u-nu-deva",
@@ -77606,7 +77606,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "१०,००,००,००,००,०००"
+   "expected": "+१०,००,००,००,००,०००"
   },
   {
    "locale": "hi-u-nu-deva",
@@ -77654,7 +77654,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "१०,००,००,००,००,०००"
+   "expected": "+१०,००,००,००,००,०००"
   },
   {
    "locale": "hi-u-nu-deva",
@@ -77663,7 +77663,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "१०,००,००,००,००,०००"
+   "expected": "+१०,००,००,००,००,०००"
   },
   {
    "locale": "hi-u-nu-deva",
@@ -78163,7 +78163,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "en-IN",
@@ -78220,7 +78220,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "en-IN",
@@ -78446,7 +78446,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "en-IN",
@@ -78503,7 +78503,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "en-IN",
@@ -78729,7 +78729,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1"
+   "expected": "+1"
   },
   {
    "locale": "en-IN",
@@ -78738,7 +78738,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1"
+   "expected": "+1"
   },
   {
    "locale": "en-IN",
@@ -78786,7 +78786,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1"
+   "expected": "+1"
   },
   {
    "locale": "en-IN",
@@ -78795,7 +78795,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1"
+   "expected": "+1"
   },
   {
    "locale": "en-IN",
@@ -79295,7 +79295,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0.5"
+   "expected": "+0.5"
   },
   {
    "locale": "en-IN",
@@ -79304,7 +79304,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "0.5"
+   "expected": "+0.5"
   },
   {
    "locale": "en-IN",
@@ -79352,7 +79352,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "en-IN",
@@ -79635,7 +79635,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "en-IN",
@@ -79861,7 +79861,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "4.2"
+   "expected": "+4.2"
   },
   {
    "locale": "en-IN",
@@ -79870,7 +79870,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "4.2"
+   "expected": "+4.2"
   },
   {
    "locale": "en-IN",
@@ -79918,7 +79918,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "4"
+   "expected": "+4"
   },
   {
    "locale": "en-IN",
@@ -79927,7 +79927,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "4"
+   "expected": "+4"
   },
   {
    "locale": "en-IN",
@@ -80427,7 +80427,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "42"
+   "expected": "+42"
   },
   {
    "locale": "en-IN",
@@ -80436,7 +80436,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "42"
+   "expected": "+42"
   },
   {
    "locale": "en-IN",
@@ -80484,7 +80484,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "42"
+   "expected": "+42"
   },
   {
    "locale": "en-IN",
@@ -80493,7 +80493,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "42"
+   "expected": "+42"
   },
   {
    "locale": "en-IN",
@@ -80993,7 +80993,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1,234"
+   "expected": "+1,234"
   },
   {
    "locale": "en-IN",
@@ -81002,7 +81002,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1,234"
+   "expected": "+1,234"
   },
   {
    "locale": "en-IN",
@@ -81050,7 +81050,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1,234"
+   "expected": "+1,234"
   },
   {
    "locale": "en-IN",
@@ -81059,7 +81059,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1,234"
+   "expected": "+1,234"
   },
   {
    "locale": "en-IN",
@@ -81276,7 +81276,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "12,34,567"
+   "expected": "+12,34,567"
   },
   {
    "locale": "en-IN",
@@ -81285,7 +81285,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "12,34,567"
+   "expected": "+12,34,567"
   },
   {
    "locale": "en-IN",
@@ -81333,7 +81333,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "12,34,567"
+   "expected": "+12,34,567"
   },
   {
    "locale": "en-IN",
@@ -81342,7 +81342,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "12,34,567"
+   "expected": "+12,34,567"
   },
   {
    "locale": "en-IN",
@@ -81559,7 +81559,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1,23,45,67,890"
+   "expected": "+1,23,45,67,890"
   },
   {
    "locale": "en-IN",
@@ -81568,7 +81568,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1,23,45,67,890"
+   "expected": "+1,23,45,67,890"
   },
   {
    "locale": "en-IN",
@@ -81616,7 +81616,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "1,23,45,67,890"
+   "expected": "+1,23,45,67,890"
   },
   {
    "locale": "en-IN",
@@ -81625,7 +81625,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "1,23,45,67,890"
+   "expected": "+1,23,45,67,890"
   },
   {
    "locale": "en-IN",
@@ -82125,7 +82125,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0.001"
+   "expected": "+0.001"
   },
   {
    "locale": "en-IN",
@@ -82134,7 +82134,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "0.001"
+   "expected": "+0.001"
   },
   {
    "locale": "en-IN",
@@ -82182,7 +82182,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "en-IN",
@@ -82408,7 +82408,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0.01"
+   "expected": "+0.01"
   },
   {
    "locale": "en-IN",
@@ -82417,7 +82417,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "0.01"
+   "expected": "+0.01"
   },
   {
    "locale": "en-IN",
@@ -82465,7 +82465,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "en-IN",
@@ -82691,7 +82691,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0.1"
+   "expected": "+0.1"
   },
   {
    "locale": "en-IN",
@@ -82700,7 +82700,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "0.1"
+   "expected": "+0.1"
   },
   {
    "locale": "en-IN",
@@ -82748,7 +82748,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "en-IN",
@@ -82974,7 +82974,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0.999"
+   "expected": "+0.999"
   },
   {
    "locale": "en-IN",
@@ -82983,7 +82983,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "0.999"
+   "expected": "+0.999"
   },
   {
    "locale": "en-IN",
@@ -83031,7 +83031,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "0"
+   "expected": "+0"
   },
   {
    "locale": "en-IN",
@@ -83257,7 +83257,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "99.999"
+   "expected": "+99.999"
   },
   {
    "locale": "en-IN",
@@ -83266,7 +83266,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "99.999"
+   "expected": "+99.999"
   },
   {
    "locale": "en-IN",
@@ -83314,7 +83314,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "99"
+   "expected": "+99"
   },
   {
    "locale": "en-IN",
@@ -83323,7 +83323,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "99"
+   "expected": "+99"
   },
   {
    "locale": "en-IN",
@@ -83540,7 +83540,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "100.005"
+   "expected": "+100.005"
   },
   {
    "locale": "en-IN",
@@ -83549,7 +83549,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "100.005"
+   "expected": "+100.005"
   },
   {
    "locale": "en-IN",
@@ -83597,7 +83597,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "100"
+   "expected": "+100"
   },
   {
    "locale": "en-IN",
@@ -83606,7 +83606,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "100"
+   "expected": "+100"
   },
   {
    "locale": "en-IN",
@@ -83823,7 +83823,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "10,00,000"
+   "expected": "+10,00,000"
   },
   {
    "locale": "en-IN",
@@ -83832,7 +83832,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "10,00,000"
+   "expected": "+10,00,000"
   },
   {
    "locale": "en-IN",
@@ -83880,7 +83880,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "10,00,000"
+   "expected": "+10,00,000"
   },
   {
    "locale": "en-IN",
@@ -83889,7 +83889,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "10,00,000"
+   "expected": "+10,00,000"
   },
   {
    "locale": "en-IN",
@@ -84106,7 +84106,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "10,00,00,00,00,000"
+   "expected": "+10,00,00,00,00,000"
   },
   {
    "locale": "en-IN",
@@ -84115,7 +84115,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "10,00,00,00,00,000"
+   "expected": "+10,00,00,00,00,000"
   },
   {
    "locale": "en-IN",
@@ -84163,7 +84163,7 @@
    "options": {
     "signDisplay": "always"
    },
-   "expected": "10,00,00,00,00,000"
+   "expected": "+10,00,00,00,00,000"
   },
   {
    "locale": "en-IN",
@@ -84172,7 +84172,7 @@
    "options": {
     "signDisplay": "exceptZero"
    },
-   "expected": "10,00,00,00,00,000"
+   "expected": "+10,00,00,00,00,000"
   },
   {
    "locale": "en-IN",
