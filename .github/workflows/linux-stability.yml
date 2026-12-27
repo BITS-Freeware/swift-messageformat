@@ -1,0 +1,27 @@
+name: Linux stability
+
+# TEMPORARY (ROADMAP M8 gate 1): run the whole suite ten times on ubuntu-latest
+# to show the Linux heap corruption is gone. Remove this workflow after the ten
+# runs are recorded in STATUS.md.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  stress:
+    name: ubuntu x10
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+      - name: Run check.sh ten times
+        run: |
+          for i in $(seq 1 10); do
+            echo "::group::run $i"
+            scripts/check.sh
+            echo "::endgroup::"
+          done
+        env:
+          TEST_TIMEOUT: "600"
