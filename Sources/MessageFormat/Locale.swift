@@ -288,10 +288,14 @@ enum LocaleResolver {
 }
 
 // The generated batch tables expose a merged lookup. This extension builds it
-// once, lazily, from the per-batch generated enums.
+// once, lazily, from the per-batch generated enums. The cache is guarded by a
+// lock: swift-testing runs the locale tests in parallel, and an unsynchronised
+// static var mutated from several threads corrupts the heap (seen on Linux).
 enum GeneratedNumberFormats {
   /// All locales' number-format data, merged from the batch tables.
   static var allLocales: [String: [String: Any]] {
+    lock.lock()
+    defer { lock.unlock() }
     if let cached = _allLocalesCache { return cached }
     var merged: [String: [String: Any]] = [:]
     for batch in batchTables {
@@ -305,6 +309,7 @@ enum GeneratedNumberFormats {
     return merged
   }
 
+  private static let lock = NSLock()
   private static var _allLocalesCache: [String: [String: Any]]?
 
   /// The per-batch tables, in order.
