@@ -4,6 +4,50 @@ All notable changes to swift-messageformat are documented here. The format
 follows [Keep a Changelog](https://keepachangelog.com/), and the project adheres
 to [Semantic Versioning](https://semver.org/).
 
+## [0.2.1] - 2026-12-27
+
+Closes the gaps a review of 0.2.0 found: the tests that matter most now run
+against what the library ships, the ICU fixture test can actually fail, and the
+currency spacing follows the CLDR data.
+
+### Changed
+
+- **One data path** (M8 gate 1): `PluralRules.cldrDataURL` and the whole
+  file-reading path are removed. The library reads only the generated
+  string-literal tables; the plural and fallback caches are static lets
+  initialized once and never mutated, so they are safe without a lock. The
+  conformance suite, the README examples, and the plural tests no longer point
+  the loader at a test copy of the data — they check what the library ships.
+  Verified with ten green Linux CI runs in a row.
+- **Currency spacing** (M8 gate 3): the CLDR `currencySpacing` rules
+  (`beforeCurrency` / `afterCurrency`) are generated and applied. The symbol /
+  number spacing now follows the data: `$ € £ ¥` are Unicode symbols (no
+  space), `BHD` is an alphabetic alias (space inserted) — matching ICU.
+
+### Fixed
+
+- **Half-up rounding** (M8 gate 3): `0.999` with 2 fraction digits formats as
+  `1.00`, not `0.99` (the library truncated before).
+- **Double spacing** (M8 gate 3): a currency pattern that already carries a
+  separator (de's `#,##0.00 ¤`) no longer gets a second one inserted.
+
+### Added
+
+- **Differences list** (M8 gate 2): every ICU difference is listed in
+  `Tests/Conformance/number-fixtures/differences.txt`, one line per case with
+  the `docs/DIFFERENCES.md` section that explains it. `NumberFixtureTests`
+  fails on any mismatch the list doesn't name and on any listed case that now
+  matches (the list only shrinks). 6925 cases match; 2485 are listed
+  differences.
+- `docs/DIFFERENCES.md` is rewritten: each category is backed by the vendored
+  CLDR data with its path, and the currency-spacing category is marked resolved.
+
+### Notes
+
+- No dependencies outside the Swift standard library and Foundation. Never
+  Foundation's NumberFormatter, Locale data, or ICU.
+- The conformance suite passes 441/441; the expected-failures list is empty.
+
 ## [0.2.0] - 2026-12-26
 
 Closes the gaps a review of 0.1.0 found: the library now works outside its own
