@@ -173,7 +173,7 @@ enum NumberFormatting {
   /// three-digit groups) is used, which is what the conformance default
   /// produces.
   static func format(_ literal: NumberLiteral, options: [String: String], locale: LocaleData? = nil) -> String {
-    formatInternal(literal, options: options, locale: locale, forceAbsolute: false)
+    formatInternal(literal, options: options, locale: locale, forceAbsolute: false, groupingOverride: nil)
   }
 
   /// Format the absolute value of a number literal (no sign), with the locale's
@@ -181,10 +181,17 @@ enum NumberFormatting {
   /// sign itself per LDML Part 3 (the pattern's negative subpattern, or the
   /// locale's minus sign in front of the positive pattern).
   static func formatAbsolute(_ literal: NumberLiteral, options: [String: String], locale: LocaleData? = nil) -> String {
-    formatInternal(literal, options: options, locale: locale, forceAbsolute: true)
+    formatInternal(literal, options: options, locale: locale, forceAbsolute: true, groupingOverride: nil)
   }
 
-  private static func formatInternal(_ literal: NumberLiteral, options: [String: String], locale: LocaleData?, forceAbsolute: Bool) -> String {
+  /// Format the absolute value with an explicit grouping (primary, secondary)
+  /// taken from the format's own pattern (the percent pattern can group
+  /// differently from the decimal pattern, e.g. blo's "%\xa0#,#0").
+  static func formatAbsolute(_ literal: NumberLiteral, options: [String: String], locale: LocaleData?, grouping: (primary: Int, secondary: Int)) -> String {
+    formatInternal(literal, options: options, locale: locale, forceAbsolute: true, groupingOverride: grouping)
+  }
+
+  private static func formatInternal(_ literal: NumberLiteral, options: [String: String], locale: LocaleData?, forceAbsolute: Bool, groupingOverride: (primary: Int, secondary: Int)?) -> String {
     let minFrac = intValue(options["minimumFractionDigits"])
     let maxFrac = options["maximumFractionDigits"].flatMap { intValue($0) }
     let minInt = intValue(options["minimumIntegerDigits"]) ?? 1
@@ -312,9 +319,11 @@ enum NumberFormatting {
     while intPart.count < minInt {
       intPart = "0" + intPart
     }
-    // Grouping.
-    if useGrouping && intPart.count > 3 {
-      intPart = groupDigits(intPart, locale: locale)
+    // Grouping. The threshold is the primary group size (3 for the en-US
+    // style, 2 for a pattern like blo's "#,#0"), not a fixed 3.
+    let groupThreshold = groupingOverride?.primary ?? locale?.primaryGroupSize ?? 3
+    if useGrouping && intPart.count > groupThreshold {
+      intPart = groupDigits(intPart, locale: locale, groupingOverride: groupingOverride)
     }
 
     var out = ""
@@ -366,10 +375,10 @@ enum NumberFormatting {
   /// Group the integer digits with the locale's grouping separator. The
   /// grouping sizes come from the locale's decimal pattern (primary, then
   /// secondary); with no locale the en-US style (three-digit groups) is used.
-  static func groupDigits(_ digits: String, locale: LocaleData? = nil) -> String {
+  static func groupDigits(_ digits: String, locale: LocaleData? = nil, groupingOverride: (primary: Int, secondary: Int)? = nil) -> String {
     let separator = locale?.group ?? ","
-    let primary = locale?.primaryGroupSize ?? 3
-    let secondary = locale?.secondaryGroupSize ?? 0
+    let primary = groupingOverride?.primary ?? locale?.primaryGroupSize ?? 3
+    let secondary = groupingOverride?.secondary ?? locale?.secondaryGroupSize ?? 0
     var groups: [String] = []
     var remaining = digits
     // The rightmost group has the primary size; the next ones (when a

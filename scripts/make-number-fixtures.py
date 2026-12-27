@@ -23,10 +23,14 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT_DIR = os.path.join(REPO, "Tests", "Conformance", "number-fixtures")
 OUT_FILE = os.path.join(OUT_DIR, "number-fixtures.json")
 
-# The locales the ROADMAP names, plus the three keyword variants.
+# The locales the ROADMAP names, plus the keyword variants and the locales
+# whose pattern shapes the oracle must cover (ROADMAP M10 step 2): tr, eu, blo
+# (percent sign first / negative subpattern), nb (U+2212 minus), nl (¤ -#,##0.00),
+# fa (arabext digits and bidi marks), he, and de-CH.
 LOCALES = [
     "en", "de", "fr", "ar", "hi", "ja", "pl", "ru", "sw", "zh",
     "ar-u-nu-arab", "hi-u-nu-deva", "en-IN",
+    "tr", "eu", "blo", "nb", "nl", "fa", "he", "de-CH",
 ]
 
 # A fixed list of values: zero, negatives, fractions, large numbers that need

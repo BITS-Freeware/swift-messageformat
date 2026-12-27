@@ -286,39 +286,68 @@ enum LocaleResolver {
     return "0123456789"
   }
 
-  /// The primary and secondary grouping sizes from a decimal pattern. The
+  /// The primary and secondary grouping sizes from a number pattern. The
   /// pattern is a subset of the ICU pattern syntax: `#` digits, `0` zero,
-  /// `,` grouping, `.` decimal, `#`/`0` after the decimal point are fraction
-  /// digits. Grouping is read from the integer part: the sizes between the
-  /// grouping separators, counted from the right.
+  /// `,` grouping, `.` decimal, and the special characters `-`, `+`, `%`, `‰`,
+  /// `¤` plus any quoted or literal text. Only the positive subpattern (before
+  /// any `;`) is read. Grouping is read from the integer digit run: the sizes
+  /// between the grouping separators, counted from the right. The digit run is
+  /// the `#`/`0`/`,`/`.` characters; prefix and suffix literals (the `%`, a
+  /// currency symbol, spaces) are ignored.
   static func groupingSizes(_ pattern: String) -> (primary: Int, secondary: Int) {
+    // Only the positive subpattern (before any ";").
+    let positive = pattern.split(separator: ";", maxSplits: 1).first.map(String.init) ?? pattern
     // Take the integer part (before the decimal point).
-    let intPart = pattern.split(separator: ".", maxSplits: 1).first.map(String.init) ?? pattern
-    // Find grouping separators.
-    let groupIndices = intPart.indices.filter { intPart[$0] == "," }
+    let intPart = positive.split(separator: ".", maxSplits: 1).first.map(String.init) ?? positive
+    // Find the digit run: the trailing run of #, 0, and , characters (the
+    // integer digit run ends at the first character that is not one of these
+    // and not a digit-run member). Prefix literals (%, ¤, spaces) are skipped.
+    let allowed: Set<Character> = ["#", "0", ","]
+    // Find the first and last index of the integer digit run.
+    var runStart: String.Index? = nil
+    var runEnd: String.Index? = nil
+    var idx = positive.startIndex
+    while idx < positive.endIndex {
+      let ch = positive[idx]
+      if allowed.contains(ch) {
+        if runStart == nil { runStart = idx }
+        runEnd = idx
+      } else if ch == "." {
+        break // the fraction part starts; the integer run ends here
+      }
+      // Prefix/suffix literals do not extend the run, but they also do not
+      // end it if it has not started; once started, a non-allowed character
+      // (other than ".") ends it.
+      if runStart != nil && !allowed.contains(ch) && ch != "." {
+        break
+      }
+      idx = positive.index(after: idx)
+    }
+    guard let start = runStart, let end = runEnd else { return (3, 0) }
+    let run = positive[start...end]
+    // Find grouping separators within the run.
+    let groupIndices = run.indices.filter { run[$0] == "," }
     guard !groupIndices.isEmpty else { return (3, 0) }
-    // The primary group size is the distance from the rightmost grouping
-    // separator to the end of the integer part (minus the digit placeholders).
+    // The primary group size is the number of digit placeholders after the
+    // rightmost grouping separator.
     let lastGroup = groupIndices.last!
-    let intEnd = intPart.index(before: intPart.endIndex)
-    // Count the digit placeholders after the last group separator.
     var primary = 0
-    var idx = intPart.index(after: lastGroup)
-    while idx <= intEnd {
-      if intPart[idx] == "#" || intPart[idx] == "0" { primary += 1 }
-      idx = intPart.index(after: idx)
+    var j = run.index(after: lastGroup)
+    while j <= end {
+      if run[j] == "#" || run[j] == "0" { primary += 1 }
+      j = run.index(after: j)
     }
     if primary == 0 { primary = 3 }
-    // The secondary group size is the distance between the two rightmost
-    // grouping separators, when there are at least two.
+    // The secondary group size is the number of digit placeholders between the
+    // two rightmost grouping separators, when there are at least two.
     var secondary = 0
     if groupIndices.count >= 2 {
       let secondLast = groupIndices[groupIndices.count - 2]
       var count = 0
-      var j = intPart.index(after: secondLast)
-      while j < lastGroup {
-        if intPart[j] == "#" || intPart[j] == "0" { count += 1 }
-        j = intPart.index(after: j)
+      var k = run.index(after: secondLast)
+      while k < lastGroup {
+        if run[k] == "#" || run[k] == "0" { count += 1 }
+        k = run.index(after: k)
       }
       secondary = count
     }

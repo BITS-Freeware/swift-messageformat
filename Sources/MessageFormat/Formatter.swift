@@ -649,8 +649,13 @@ public struct Formatter {
       group: localeData?.group ?? ","
     )
     let percentNumberPattern = NumberPattern(pattern: percentPattern, symbols: percentSymbols)
+    // The percent pattern can group differently from the decimal pattern (blo's
+    // "%\xa0#,#0" groups every 2 digits), so the percent formatter groups with
+    // the percent pattern's own sizes.
+    let percentGrouping = LocaleResolver.groupingSizes(percentPattern)
     let formatted = percentNumberPattern.apply(
-      absoluteNumber: NumberFormatting.formatAbsolute(percentLiteral, options: percentOptions, locale: localeData),
+      absoluteNumber: NumberFormatting.formatAbsolute(
+        percentLiteral, options: percentOptions, locale: localeData, grouping: percentGrouping),
       negative: percentLiteral.negative
     )
     let withSign = formatted

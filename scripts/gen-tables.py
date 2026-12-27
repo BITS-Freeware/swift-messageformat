@@ -53,6 +53,7 @@ BATCH_SIZE = 50  # locales per NumberFormatsNN.swift file
 # 7 MB and unnecessary for the library's run-time path).
 FIXTURE_LOCALES = [
     "en", "de", "fr", "ar", "hi", "ja", "pl", "ru", "sw", "zh", "en-IN",
+    "tr", "eu", "blo", "nb", "nl", "fa", "he", "de-CH",
 ]
 
 
