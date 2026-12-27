@@ -173,6 +173,18 @@ enum NumberFormatting {
   /// three-digit groups) is used, which is what the conformance default
   /// produces.
   static func format(_ literal: NumberLiteral, options: [String: String], locale: LocaleData? = nil) -> String {
+    formatInternal(literal, options: options, locale: locale, forceAbsolute: false)
+  }
+
+  /// Format the absolute value of a number literal (no sign), with the locale's
+  /// symbols and grouping. Used by the currency formatter, which places the
+  /// sign itself per LDML Part 3 (the pattern's negative subpattern, or the
+  /// locale's minus sign in front of the positive pattern).
+  static func formatAbsolute(_ literal: NumberLiteral, options: [String: String], locale: LocaleData? = nil) -> String {
+    formatInternal(literal, options: options, locale: locale, forceAbsolute: true)
+  }
+
+  private static func formatInternal(_ literal: NumberLiteral, options: [String: String], locale: LocaleData?, forceAbsolute: Bool) -> String {
     let minFrac = intValue(options["minimumFractionDigits"])
     let maxFrac = options["maximumFractionDigits"].flatMap { intValue($0) }
     let minInt = intValue(options["minimumIntegerDigits"]) ?? 1
@@ -284,17 +296,20 @@ enum NumberFormatting {
     }
 
     var out = ""
-    // Sign.
+    // Sign. When forceAbsolute is set (the currency formatter), no sign is
+    // emitted here; the caller places it per LDML Part 3.
     let isZero = literal.value == 0
-    switch signDisplay {
-    case "always":
-      out += literal.negative ? (locale?.minusSign ?? "-") : (locale?.plusSign ?? "+")
-    case "exceptZero":
-      if !isZero { out += literal.negative ? (locale?.minusSign ?? "-") : (locale?.plusSign ?? "+") }
-    case "never":
-      break
-    default: // auto
-      if literal.negative { out += locale?.minusSign ?? "-" }
+    if !forceAbsolute {
+      switch signDisplay {
+      case "always":
+        out += literal.negative ? (locale?.minusSign ?? "-") : (locale?.plusSign ?? "+")
+      case "exceptZero":
+        if !isZero { out += literal.negative ? (locale?.minusSign ?? "-") : (locale?.plusSign ?? "+") }
+      case "never":
+        break
+      default: // auto
+        if literal.negative { out += locale?.minusSign ?? "-" }
+      }
     }
     out += intPart
     if !fracForDisplay.isEmpty {
