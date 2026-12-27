@@ -1,8 +1,8 @@
 # Status
 
-- **Current milestone:** M8 (Close the 0.2.0 gaps, 0.2.1) — all four gates done. Awaiting the green CI run to tag `v0.2.1`.
-- **Last done:** M8 gate 1 (`a121d9b`): one data path — `PluralRules.cldrDataURL` and the file-reading path are gone; the caches are static lets set once. The temporary ten-run Linux stability job (run 52058618277) passed **ten green runs in a row**; the job is removed. M8 gates 2 and 3 (`797f1c9`): every ICU difference is listed in `Tests/Conformance/number-fixtures/differences.txt` (2485 cases) and `NumberFixtureTests` fails on any unlisted mismatch or stale entry; CLDR `currencySpacing` is generated and applied; two real bugs fixed (half-up rounding, double spacing). CHANGELOG 0.2.1 entry added. Conformance 441/441, check.sh green.
-- **Next step:** confirm CI green on `797f1c9`, then tag `v0.2.1` on that green commit.
+- **Current milestone:** M8 (Close the 0.2.0 gaps, 0.2.1) — **complete**. `v0.2.1` is tagged on `0a3efdb`, a commit whose CI is green on both platforms.
+- **Last done:** all four M8 gates. Gate 1 (`a121d9b`): one data path — `PluralRules.cldrDataURL` and the file-reading path are gone; the caches are static lets set once; verified with ten green Linux CI runs in a row (run 52058618277). Gates 2 and 3 (`797f1c9`, `0a3efdb`): every ICU difference is listed in `Tests/Conformance/number-fixtures/differences.txt` (2485 cases) and `NumberFixtureTests` fails on any unlisted mismatch or stale entry; CLDR `currencySpacing` is generated and applied; two real bugs fixed (half-up rounding, double spacing). CHANGELOG 0.2.1 entry added. Conformance 441/441, expected-failures empty, check.sh green.
+- **Next step:** none in the roadmap. The only open item is the maintainer action below.
 - **Blocked on:** nothing.
 
 ## Needs the Maintainer
