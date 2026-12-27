@@ -1,13 +1,13 @@
 # Status
 
-- **Current milestone:** M7 (Close the gaps, 0.2.0) — **complete**. `v0.2.0` is tagged on `12d2feb`, a commit whose CI is green on both platforms.
+- **Current milestone:** M8 (Close the 0.2.0 gaps, 0.2.1), added after a review of 0.2.0. Working directly on `main`.
 - **Last done:** all six M7 gates. Gate 6 (`974035e`): the test functions are opt-in (`Formatter(testFunctions:)`, default false); a default formatter treats `:test:function`/`:test:select`/`:test:format` as unknown functions; the conformance harness turns them on. 4 TestFunctionOptInTests prove both paths. CHANGELOG 0.2.0 entry added (`12d2feb`). Conformance 441/441, expected-failures empty, check.sh green.
-- **Next step:** none in the roadmap. The only open item is the maintainer action below.
+- **Next step:** M8 step 1: remove `PluralRules.cldrDataURL` and the file-reading path; move every test to the generated tables.
 - **Blocked on:** nothing.
 
 ## Needs the Maintainer
 
-- **Move to BITS-Freeware** (the M7 done-when's last item). Requires the organization's settings; the bot's token reaches only this repository.
+- **Move to BITS-Freeware** (after M8 and `v0.2.1`).
 
 ## Log
 
