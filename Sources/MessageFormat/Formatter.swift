@@ -60,6 +60,12 @@ public struct Formatter {
   /// The resolved locale data for the number functions.
   private let localeData: LocaleData?
 
+  /// Whether the test-only registry functions (`:test:function`,
+  /// `:test:select`, `:test:format`) resolve. They are opt-in (ROADMAP M7
+  /// gate 6): the conformance harness turns them on; a default formatter
+  /// treats them as unknown functions.
+  private let testFunctionsEnabled: Bool
+
   /// The errors collected so far.
   private var errors: [FormatError] = []
 
@@ -69,11 +75,19 @@ public struct Formatter {
   ///   - bidiStrategy: "default" or "none" (default "default").
   ///   - locale: the BCP 47 language tag the number functions format with
   ///     (default "en", the conformance default).
-  public init(inputs: [String: String] = [:], bidiStrategy: String = "default", locale: String = "en") {
+  ///   - testFunctions: whether the test-only registry functions resolve
+  ///     (default false; the conformance harness sets true).
+  public init(
+    inputs: [String: String] = [:],
+    bidiStrategy: String = "default",
+    locale: String = "en",
+    testFunctions: Bool = false
+  ) {
     self.inputs = inputs
     self.bidiStrategy = bidiStrategy
     self.locale = locale
     self.localeData = LocaleResolver.resolve(locale)
+    self.testFunctionsEnabled = testFunctions
   }
 
   /// Formats `message` to a string, collecting errors.
@@ -289,13 +303,22 @@ public struct Formatter {
       return result
     case "test:function", "test:select", "test:format":
       // The test-only registry functions (conformance/README.md). They are
-      // registered by the conformance harness; when present here they resolve
-      // through the test-function registry.
-      if let resolved = TestFunctions.resolve(
-        name: function.name, operand: operand, options: options, errors: &errors
-      ) {
-        return resolved
+      // opt-in (ROADMAP M7 gate 6): the conformance harness turns them on;
+      // a default formatter treats them as unknown functions.
+      if testFunctionsEnabled {
+        // When enabled, the test-function registry handles the expression.
+        // A nil return means resolution failed and the registry already
+        // appended its error (bad-operand / bad-option); the fallback is
+        // returned without an additional unknown-function error.
+        if let resolved = TestFunctions.resolve(
+          name: function.name, operand: operand, options: options, errors: &errors
+        ) {
+          return resolved
+        }
+        return fallbackFor(expression, operandValue: operand)
       }
+      // Not enabled: the test functions are unknown functions.
+      errors.append(FormatError(type: "unknown-function", reason: "function :\(function.name) has no handler"))
       return fallbackFor(expression, operandValue: operand)
     case "number":
       // :number — M4. The operand must be a numeric operand (a number-literal

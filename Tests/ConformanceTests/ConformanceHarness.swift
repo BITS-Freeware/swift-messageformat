@@ -260,8 +260,13 @@ struct ConformanceHarness {
     } catch {
       return .failed("unexpected validation error: \(error)")
     }
-    // Format.
-    var formatter = Formatter(inputs: c.params, bidiStrategy: c.bidiIsolation ?? "default")
+    // Format. The test-only registry functions are opt-in (ROADMAP M7 gate
+    // 6); the conformance harness turns them on.
+    var formatter = Formatter(
+      inputs: c.params,
+      bidiStrategy: c.bidiIsolation ?? "default",
+      testFunctions: true
+    )
     let result = formatter.format(message)
     // Compare the formatted string.
     if let exp = c.exp, result.string != exp {
