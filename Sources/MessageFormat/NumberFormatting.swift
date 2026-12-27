@@ -168,8 +168,11 @@ enum NumberFormatting {
   }
 
   /// Format a number literal with the given options, producing the formatted
-  /// string. At M4 the locale is en-US style ("." decimal, "," grouping).
-  static func format(_ literal: NumberLiteral, options: [String: String]) -> String {
+  /// string. `locale` supplies the decimal, group, and sign symbols and the
+  /// grouping sizes; when nil the en-US style ("." decimal, "," grouping,
+  /// three-digit groups) is used, which is what the conformance default
+  /// produces.
+  static func format(_ literal: NumberLiteral, options: [String: String], locale: LocaleData? = nil) -> String {
     let minFrac = intValue(options["minimumFractionDigits"])
     let maxFrac = options["maximumFractionDigits"].flatMap { intValue($0) }
     let minInt = intValue(options["minimumIntegerDigits"]) ?? 1
@@ -235,7 +238,7 @@ enum NumberFormatting {
     }
     // Grouping.
     if useGrouping && intPart.count > 3 {
-      intPart = groupDigits(intPart)
+      intPart = groupDigits(intPart, locale: locale)
     }
 
     var out = ""
@@ -243,33 +246,71 @@ enum NumberFormatting {
     let isZero = literal.value == 0
     switch signDisplay {
     case "always":
-      out += literal.negative ? "-" : "+"
+      out += literal.negative ? (locale?.minusSign ?? "-") : (locale?.plusSign ?? "+")
     case "exceptZero":
-      if !isZero { out += literal.negative ? "-" : "+" }
+      if !isZero { out += literal.negative ? (locale?.minusSign ?? "-") : (locale?.plusSign ?? "+") }
     case "never":
       break
     default: // auto
-      if literal.negative { out += "-" }
+      if literal.negative { out += locale?.minusSign ?? "-" }
     }
     out += intPart
     if !frac.isEmpty {
-      out += "."
+      out += locale?.decimal ?? "."
       out += frac
+    }
+    // Map the ASCII digits to the numbering system's digits (e.g. Arabic-Indic
+    // for arab). The decimal, group, and sign symbols are already the locale's.
+    if let locale, locale.digits != "0123456789" {
+      out = mapDigits(out, to: locale.digits)
     }
     return out
   }
 
-  /// Group the integer digits with "," separators every three digits, grouping
-  /// from the right ("1234" -> "1,234", "123456" -> "123,456").
-  static func groupDigits(_ digits: String) -> String {
-    var groups: [String] = []
-    var end = digits.endIndex
-    while end > digits.startIndex {
-      let start = digits.index(end, offsetBy: -3, limitedBy: digits.startIndex) ?? digits.startIndex
-      groups.append(String(digits[start..<end]))
-      end = start
+  /// Replace each ASCII digit in `s` with the corresponding digit from
+  /// `digits` (whose first character is 0). Non-digit characters are kept.
+  static func mapDigits(_ s: String, to digits: String) -> String {
+    guard digits.count >= 10 else { return s }
+    var result = ""
+    result.reserveCapacity(s.count)
+    for ch in s {
+      if ch >= "0" && ch <= "9" {
+        let idx = Int(String(ch))!
+        result.append(digits[digits.index(digits.startIndex, offsetBy: idx)])
+      } else {
+        result.append(ch)
+      }
     }
-    return groups.reversed().joined(separator: ",")
+    return result
+  }
+
+  /// Group the integer digits with the locale's grouping separator. The
+  /// grouping sizes come from the locale's decimal pattern (primary, then
+  /// secondary); with no locale the en-US style (three-digit groups) is used.
+  static func groupDigits(_ digits: String, locale: LocaleData? = nil) -> String {
+    let separator = locale?.group ?? ","
+    let primary = locale?.primaryGroupSize ?? 3
+    let secondary = locale?.secondaryGroupSize ?? 0
+    var groups: [String] = []
+    var remaining = digits
+    // The rightmost group has the primary size; the next ones (when a
+    // secondary size is set) use it; the rest use the primary size again.
+    if secondary > 0 {
+      if remaining.count > primary {
+        groups.append(String(remaining.suffix(primary)))
+        remaining = String(remaining.dropLast(primary))
+      }
+      while remaining.count > secondary {
+        groups.append(String(remaining.suffix(secondary)))
+        remaining = String(remaining.dropLast(secondary))
+      }
+    }
+    while remaining.count > primary {
+      groups.append(String(remaining.suffix(primary)))
+      remaining = String(remaining.dropLast(primary))
+    }
+    groups.append(remaining)
+    return groups.reversed().joined(separator: separator)
   }
 
   private static func intValue(_ s: String?) -> Int? {

@@ -54,6 +54,12 @@ public struct Formatter {
   /// The bidi isolation strategy: "default" (isolation controls) or "none".
   private let bidiStrategy: String
 
+  /// The locale the number functions format with (resolved to locale data).
+  private let locale: String
+
+  /// The resolved locale data for the number functions.
+  private let localeData: LocaleData?
+
   /// The errors collected so far.
   private var errors: [FormatError] = []
 
@@ -61,9 +67,13 @@ public struct Formatter {
   /// - Parameters:
   ///   - inputs: the external input values, keyed by variable name.
   ///   - bidiStrategy: "default" or "none" (default "default").
-  public init(inputs: [String: String] = [:], bidiStrategy: String = "default") {
+  ///   - locale: the BCP 47 language tag the number functions format with
+  ///     (default "en", the conformance default).
+  public init(inputs: [String: String] = [:], bidiStrategy: String = "default", locale: String = "en") {
     self.inputs = inputs
     self.bidiStrategy = bidiStrategy
+    self.locale = locale
+    self.localeData = LocaleResolver.resolve(locale)
   }
 
   /// Formats `message` to a string, collecting errors.
@@ -410,13 +420,13 @@ public struct Formatter {
       }
     }
     // Format the number.
-    let formatted = NumberFormatting.format(literal, options: stringOptions)
+    let formatted = NumberFormatting.format(literal, options: stringOptions, locale: localeData)
     // Build the resolved value with selection support unless select is a
     // variable (bad-option) — then it does not support selection. The numeric
     // payload carries the literal, options, and sign display so a later number
     // function (e.g. :offset over this :number) inherits them.
     let exact = NumberFormatting.exactSerialization(literal, options: stringOptions)
-    let locale = "en"  // M4: the conformance default locale
+    let locale = self.locale
     // Selection is supported when the select option is a literal AND the operand
     // is not itself a number-function value with a literal select (which emits
     // bad-option and disables selection without affecting the formatting).
@@ -522,9 +532,9 @@ public struct Formatter {
         stringOptions.removeValue(forKey: name)
       }
     }
-    let formatted = NumberFormatting.format(intLiteral, options: stringOptions)
+    let formatted = NumberFormatting.format(intLiteral, options: stringOptions, locale: localeData)
     let exact = NumberFormatting.exactSerialization(intLiteral, options: stringOptions)
-    let locale = "en"
+    let locale = self.locale
     let supportsSelection = selectIsLiteral && !operandHasLiteralSelect
     let payload = NumberPayload(
       literal: intLiteral, options: stringOptions,
@@ -564,9 +574,18 @@ public struct Formatter {
     if operand.isFallback {
       return fallbackFor(expression, operandValue: operand)
     }
-    guard let literal = NumberFormatting.parseNumberLiteral(operand.string) else {
-      errors.append(FormatError(type: "bad-operand", reason: ":percent operand is not a number-literal"))
-      return fallbackFor(expression, operandValue: operand)
+    // The operand may be a number-function resolved value whose formatted
+    // string carries a percent sign; read its numeric payload instead of
+    // re-parsing the string.
+    let literal: NumberLiteral
+    if let payload = operand.numberPayload {
+      literal = payload.literal
+    } else {
+      guard let parsed = NumberFormatting.parseNumberLiteral(operand.string) else {
+        errors.append(FormatError(type: "bad-operand", reason: ":percent operand is not a number-literal"))
+        return fallbackFor(expression, operandValue: operand)
+      }
+      literal = parsed
     }
     let percentLiteral = NumberFormatting.multiplyBy100(literal)
     var selectMode = "plural"
@@ -586,13 +605,24 @@ public struct Formatter {
         stringOptions.removeValue(forKey: name)
       }
     }
-    let formatted = NumberFormatting.format(percentLiteral, options: stringOptions)
+    let formatted = NumberFormatting.format(percentLiteral, options: stringOptions, locale: localeData)
+    // The percent sign follows the number (the locale's percent symbol).
+    let percentSign = localeData?.percentSign ?? "%"
+    let withSign = formatted + percentSign
     let exact = NumberFormatting.exactSerialization(percentLiteral, options: stringOptions)
-    let locale = "en"
+    let locale = self.locale
     let supportsSelection = selectIsLiteral
+    // The numeric payload carries the percent literal so a later number
+    // function (e.g. :offset over this :percent) reads the value instead of
+    // re-parsing the percent-signed string.
+    let payload = NumberPayload(
+      literal: percentLiteral, options: stringOptions,
+      signDisplay: stringOptions["signDisplay"] ?? "auto"
+    )
     var result = ResolvedValue(
-      string: formatted, directionality: directionality,
-      requiresIsolation: requiresIsolation, supportsSelection: supportsSelection
+      string: withSign, directionality: directionality,
+      requiresIsolation: requiresIsolation, supportsSelection: supportsSelection,
+      numberPayload: payload
     )
     if supportsSelection {
       let exactStr = exact
@@ -684,9 +714,9 @@ public struct Formatter {
     for (k, v) in inheritedOptions where stringOptions[k] == nil {
       stringOptions[k] = v
     }
-    let formatted = NumberFormatting.format(offsetLiteral, options: stringOptions)
+    let formatted = NumberFormatting.format(offsetLiteral, options: stringOptions, locale: localeData)
     let exact = NumberFormatting.exactSerialization(offsetLiteral, options: stringOptions)
-    let locale = "en"
+    let locale = self.locale
     let payload = NumberPayload(
       literal: offsetLiteral, options: stringOptions,
       signDisplay: stringOptions["signDisplay"] ?? "auto"
@@ -757,7 +787,7 @@ public struct Formatter {
     var stringOptions = options.mapValues { $0.string }
     stringOptions.removeValue(forKey: "currency")
     // The fraction digits come from the currency unless fractionDigits is set.
-    let currencyDigits = NumberFormatting.currencyFractionDigits(code)
+    let currencyDigits = localeData?.currencyFractionDigits(code) ?? NumberFormatting.currencyFractionDigits(code)
     if let fd = stringOptions["fractionDigits"] {
       if fd == "auto" {
         stringOptions["minimumFractionDigits"] = String(currencyDigits)
@@ -782,7 +812,7 @@ public struct Formatter {
     }
     // Format with the currency symbol prefix (en-US: $ for USD, EUR for EUR).
     let symbol = currencySymbol(code)
-    let numberPart = NumberFormatting.format(literal, options: stringOptions)
+    let numberPart = NumberFormatting.format(literal, options: stringOptions, locale: localeData)
     let formatted = symbol + numberPart
     let payload = NumberPayload(
       literal: literal, options: stringOptions,
