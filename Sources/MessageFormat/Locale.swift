@@ -30,6 +30,8 @@ struct LocaleData {
   let plusSign: String
   /// The minus sign symbol.
   let minusSign: String
+  /// The per-mille sign symbol (‰).
+  let perMilleSign: String
   /// The minimum grouping digits (the smallest integer part before grouping).
   let minimumGroupingDigits: Int
   /// The primary grouping size for the decimal format (from the pattern).
@@ -169,6 +171,7 @@ enum LocaleResolver {
       percentSign: symbols["percentSign"] as? String ?? "%",
       plusSign: symbols["plusSign"] as? String ?? "+",
       minusSign: symbols["minusSign"] as? String ?? "-",
+      perMilleSign: symbols["perMille"] as? String ?? "\u{2030}",
       minimumGroupingDigits: numbers["minimumGroupingDigits"] as? Int ?? 1,
       primaryGroupSize: primary,
       secondaryGroupSize: secondary,

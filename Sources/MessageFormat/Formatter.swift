@@ -628,10 +628,11 @@ public struct Formatter {
         stringOptions.removeValue(forKey: name)
       }
     }
-    // The percent pattern (e.g. en "#,##0%", de "#,##0 %") carries the
-    // locale's default fraction-digit counts for a percent. When the case does
-    // not set an explicit fraction-digit option, the pattern's counts apply
-    // (LDML Part 3: the percent format's pattern decides the digit layout).
+    // The percent pattern (e.g. en "#,##0%", tr "%#,##0", de "#,##0 %") is
+    // read by the LDML Part 3 pattern reader (ROADMAP M10 step 1): the % is
+    // replaced by the locale's percent sign, the prefix and suffix come from
+    // the pattern (so tr's "%#,##0" puts the sign first), and the pattern's
+    // fraction-digit counts apply when the case sets no explicit option.
     let percentPattern = localeData?.percentPattern ?? "#,##0%"
     var percentOptions = stringOptions
     if percentOptions["minimumFractionDigits"] == nil && percentOptions["maximumFractionDigits"] == nil {
@@ -639,12 +640,20 @@ public struct Formatter {
       if let minF { percentOptions["minimumFractionDigits"] = String(minF) }
       if let maxF { percentOptions["maximumFractionDigits"] = String(maxF) }
     }
-    let formatted = NumberFormatting.format(percentLiteral, options: percentOptions, locale: localeData)
-    // The percent sign follows the number, with the locale's spacing from the
-    // percent pattern (e.g. de "#,##0 %" has a space before the sign).
-    let percentSign = localeData?.percentSign ?? "%"
-    let spacing = percentSpacing(percentPattern)
-    let withSign = formatted + spacing + percentSign
+    let percentSymbols = NumberPattern.Symbols(
+      minusSign: localeData?.minusSign ?? "-",
+      plusSign: localeData?.plusSign ?? "+",
+      percentSign: localeData?.percentSign ?? "%",
+      perMilleSign: localeData?.perMilleSign ?? "\u{2030}",
+      decimal: localeData?.decimal ?? ".",
+      group: localeData?.group ?? ","
+    )
+    let percentNumberPattern = NumberPattern(pattern: percentPattern, symbols: percentSymbols)
+    let formatted = percentNumberPattern.apply(
+      absoluteNumber: NumberFormatting.formatAbsolute(percentLiteral, options: percentOptions, locale: localeData),
+      negative: percentLiteral.negative
+    )
+    let withSign = formatted
     let exact = NumberFormatting.exactSerialization(percentLiteral, options: percentOptions)
     let locale = self.locale
     let supportsSelection = selectIsLiteral
@@ -846,15 +855,32 @@ public struct Formatter {
         stringOptions.removeValue(forKey: name)
       }
     }
-    // Format with the locale's currency pattern: the symbol (¤) is replaced
-    // by the locale's symbol for the code, and the pattern decides whether
-    // the symbol precedes or follows the number, where the sign goes, and any
-    // spacing (LDML Part 3, ROADMAP M9 step 2). The number is formatted as an
-    // absolute value; the pattern places the sign.
+    // Format with the locale's currency pattern, read by the LDML Part 3
+    // pattern reader (ROADMAP M10 step 1): the special characters -, +, %,
+    // ‰, and ¤ are replaced by the locale's symbols, quoted text is kept
+    // literal, and the prefix and suffix come from the pattern. The number is
+    // formatted as an absolute value; the pattern places the sign.
     let symbol = currencySymbol(code)
     let numberPart = NumberFormatting.formatAbsolute(literal, options: stringOptions, locale: localeData)
     let pattern = localeData?.currencyPatterns["standard"] ?? "¤#,##0.00"
-    let formatted = applyCurrencyPattern(pattern, symbol: symbol, absoluteNumber: numberPart, negative: literal.negative)
+    var patternSymbols = NumberPattern.Symbols(
+      minusSign: localeData?.minusSign ?? "-",
+      plusSign: localeData?.plusSign ?? "+",
+      percentSign: localeData?.percentSign ?? "%",
+      perMilleSign: localeData?.perMilleSign ?? "\u{2030}",
+      decimal: localeData?.decimal ?? ".",
+      group: localeData?.group ?? ",",
+      currencySymbol: symbol
+    )
+    let numberPattern = NumberPattern(pattern: pattern, symbols: patternSymbols)
+    // The CLDR currencySpacing rule inserts insertBetween between the symbol
+    // and the number when the pattern put the symbol immediately before the
+    // digits (no literal separator) and the symbol is not a Unicode symbol or
+    // separator.
+    let formatted = applyCurrencySpacing(
+      numberPattern.apply(absoluteNumber: numberPart, negative: literal.negative),
+      symbol: symbol, absoluteNumber: numberPart, pattern: pattern
+    )
     let payload = NumberPayload(
       literal: literal, options: stringOptions,
       signDisplay: stringOptions["signDisplay"] ?? "auto", currency: code
@@ -918,128 +944,40 @@ public struct Formatter {
     return (min, zeros + hashes)
   }
 
-  /// Apply a CLDR currency pattern to the absolute value of a formatted
-  /// number, per LDML Part 3 (ROADMAP M9 step 2):
-  /// - A pattern with a negative subpattern (a `;`-separated second section)
-  ///   uses that subpattern for negative values; every literal character in
-  ///   the subpattern — including bidi controls and the minus sign — is kept.
-  /// - A pattern with no negative subpattern uses the positive subpattern with
-  ///   the locale's minus sign put in front for negative values.
-  /// - `¤` is replaced by the locale's currency symbol. The CLDR
-  ///   `currencySpacing` rule inserts `insertBetween` between the symbol and
-  ///   the number when the pattern has no literal separator adjacent to the
-  ///   symbol and the symbol is not a Unicode symbol or separator.
-  /// The number passed in is the absolute value (no sign); this function adds
-  /// the sign per the pattern.
-  private func applyCurrencyPattern(_ pattern: String, symbol: String, absoluteNumber: String, negative: Bool) -> String {
-    // Split the positive/negative subpatterns.
-    let sections = pattern.split(separator: ";", maxSplits: 1, omittingEmptySubsequences: false)
-    let positive = String(sections[0])
-    let hasNegativeSubpattern = sections.count > 1 && !String(sections[1]).isEmpty
-    let subpattern: String
-    if negative {
-      if hasNegativeSubpattern {
-        subpattern = String(sections[1])
-      } else {
-        // LDML Part 3: no negative subpattern — the minus sign goes in front
-        // of the positive pattern.
-        subpattern = (localeData?.minusSign ?? "-") + positive
-      }
-    } else {
-      subpattern = positive
-    }
-    // Replace the symbol placeholder and keep every other literal character.
-    // The symbol decides where the number goes: everything before the first
-    // digit placeholder is a prefix, everything after the last digit
-    // placeholder is a suffix.
-    var result = ""
-    var i = subpattern.startIndex
-    let end = subpattern.endIndex
-    // Emit the prefix (up to the first digit placeholder), substituting ¤.
-    var prefix = ""
-    while i < end {
-      let ch = subpattern[i]
-      if ch == "#" || ch == "0" { break }
-      if ch == "¤" {
-        prefix += symbol
-      } else {
-        prefix.append(ch)
-      }
-      i = subpattern.index(after: i)
-    }
-    result += prefix
-    // The number itself, with the currencySpacing insert when the pattern has
-    // no literal separator between the symbol and the digits.
-    let spacingNeeded = needsCurrencySpacing(prefix: prefix, symbol: symbol, number: absoluteNumber)
-    result += spacingNeeded ? (currencySpacingInsert(symbol: symbol, number: absoluteNumber) + absoluteNumber) : absoluteNumber
-    // Emit the suffix (from the last digit placeholder to the end). The
-    // number is already fully formatted (grouping and decimal included), so
-    // the suffix keeps only the pattern's true literals — the symbol, any
-    // spacing, bidi controls, and other literal text — and drops the digit
-    // placeholders, the grouping separator, and the decimal point (those are
-    // part of the number, not the suffix).
-    var suffix = ""
-    while i < end {
-      let ch = subpattern[i]
-      if ch == "#" || ch == "0" || ch == "," || ch == "." {
-        // A digit placeholder, the grouping separator, or the decimal point:
-        // part of the number, not the suffix.
-      } else if ch == "¤" {
-        suffix += symbol
-      } else {
-        suffix.append(ch)
-      }
-      i = subpattern.index(after: i)
-    }
-    result += suffix
-    return result
-  }
-
-  /// Whether the currencySpacing insert is needed: the pattern's prefix must
-  /// end with the symbol (no literal separator between the symbol and the
-  /// digits) and the symbol must not be a Unicode symbol or separator.
-  private func needsCurrencySpacing(prefix: String, symbol: String, number: String) -> Bool {
-    guard !prefix.isEmpty else { return false }
-    // The prefix must end with the currency symbol (the pattern put the symbol
-    // immediately before the digits, with no separator).
-    guard prefix.hasSuffix(symbol) else { return false }
-    // The number must be adjacent to a digit.
-    let adjacentToDigit = number.first.map { $0.isNumber } == true
-      || number.last.map { $0.isNumber } == true
-    return adjacentToDigit
-  }
-
-  /// The string to insert between a currency symbol and the number, per the
-  /// CLDR `currencySpacing` rule for the side the symbol is on (ROADMAP M8
-  /// gate 3). The rule's `currencyMatch` is `[[:^S:]&[:^Z:]]`: the symbol
-  /// must NOT be a Unicode symbol (category S*) and NOT a separator (Z*).
-  /// The library's currency symbols are either currency symbols ($ € £ ¥,
-  /// category Sc) or alphabetic aliases (BHD, category Lu); the rule inserts
-  /// `insertBetween` only for the latter, which is exactly what ICU does.
-  /// The rule's `surroundingMatch` is `[:digit:]`, satisfied whenever the
-  /// number's first or last character is a digit.
-  private func currencySpacingInsert(symbol: String, number: String) -> String {
-    guard let spacing = localeData?.currencySpacing else { return "" }
-    // The symbol is adjacent to a digit when the number's first or last
-    // character is a digit.
-    let adjacentToDigit = number.first.map { $0.isNumber } == true
-      || number.last.map { $0.isNumber } == true
-    guard adjacentToDigit else { return "" }
+  /// Apply the CLDR `currencySpacing` insert to a currency-formatted string
+  /// (ROADMAP M8 gate 3). The pattern reader has already placed the symbol and
+  /// the number; this inserts `insertBetween` between them when the pattern
+  /// put the symbol immediately before the digits (no literal separator) and
+  /// the symbol is not a Unicode symbol or separator. The formatted string is
+  /// `<prefix-with-symbol><number><suffix>`; the insert goes right after the
+  /// symbol when the symbol is immediately followed by the number.
+  private func applyCurrencySpacing(_ formatted: String, symbol: String, absoluteNumber: String, pattern: String) -> String {
+    // Only the "symbol immediately before the digits" layout needs the insert
+    // (the pattern's prefix ends with the symbol and the number follows).
+    guard let spacing = localeData?.currencySpacing else { return formatted }
+    let adjacentToDigit = absoluteNumber.first.map { $0.isNumber } == true
+      || absoluteNumber.last.map { $0.isNumber } == true
+    guard adjacentToDigit else { return formatted }
     // currencyMatch: the symbol must not be a Unicode symbol or separator.
-    // Character.isSymbol is true for the Unicode S* general categories
-    // ($ € £ ¥ are Sc); an alphabetic alias (BHD) is not a symbol, so the
-    // rule inserts the spacing for it. Currency symbols are never Unicode
-    // separators (Z*), so the symbol check is sufficient.
     let symbolIsSymbol = symbol.contains { $0.isSymbol }
-    if symbolIsSymbol { return "" }
+    if symbolIsSymbol { return formatted }
+    // The insert is only for the layout where the symbol is immediately
+    // before the number (the pattern's positive subpattern starts with ¤ and
+    // the digits follow with no separator). Detect it in the formatted string:
+    // the symbol is followed directly by the number.
+    guard let symbolRange = formatted.range(of: symbol) else { return formatted }
+    let afterSymbol = formatted[symbolRange.upperBound...]
+    guard afterSymbol.hasPrefix(absoluteNumber) else { return formatted }
     // Prefer beforeCurrency (the symbol precedes the number in most locales);
     // fall back to afterCurrency.
     for side in ["beforeCurrency", "afterCurrency"] {
       if let rule = spacing[side], let insert = rule["insertBetween"], !insert.isEmpty {
-        return insert
+        let before = formatted[..<symbolRange.upperBound]
+        let after = formatted[symbolRange.upperBound...]
+        return String(before) + insert + String(after)
       }
     }
-    return ""
+    return formatted
   }
 
   /// The fallback value for an expression that failed to resolve, per the
