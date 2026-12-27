@@ -58,6 +58,24 @@ struct LocaleData {
     // Currencies not in the table use the default 2 fraction digits.
     return 2
   }
+
+  /// The currency symbol for a code in this locale, or the code itself when
+  /// the locale has no symbol for it.
+  func currencySymbol(_ code: String) -> String {
+    let symbols = GeneratedCurrencyData.currencySymbols
+    if let localeSymbols = symbols[id] as? [String: String],
+      let symbol = localeSymbols[code.uppercased()] {
+      return symbol
+    }
+    // The -u-nu- keyword locales (e.g. ar-u-nu-arab) resolve to their base
+    // locale's symbols.
+    let base = id.split(separator: "-").prefix { $0 != "u" }.joined(separator: "-")
+    if base != id, let localeSymbols = symbols[base] as? [String: String],
+      let symbol = localeSymbols[code.uppercased()] {
+      return symbol
+    }
+    return code.uppercased()
+  }
 }
 
 /// Resolve a BCP 47 language tag to locale data, or nil when the tag is empty.

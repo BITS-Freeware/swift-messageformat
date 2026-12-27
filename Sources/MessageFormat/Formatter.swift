@@ -606,9 +606,12 @@ public struct Formatter {
       }
     }
     let formatted = NumberFormatting.format(percentLiteral, options: stringOptions, locale: localeData)
-    // The percent sign follows the number (the locale's percent symbol).
+    // The percent sign follows the number, with the locale's spacing from the
+    // percent pattern (e.g. de "#,##0 %" has a space before the sign).
     let percentSign = localeData?.percentSign ?? "%"
-    let withSign = formatted + percentSign
+    let percentPattern = localeData?.percentPattern ?? "#,##0%"
+    let spacing = percentSpacing(percentPattern)
+    let withSign = formatted + spacing + percentSign
     let exact = NumberFormatting.exactSerialization(percentLiteral, options: stringOptions)
     let locale = self.locale
     let supportsSelection = selectIsLiteral
@@ -810,10 +813,13 @@ public struct Formatter {
         stringOptions.removeValue(forKey: name)
       }
     }
-    // Format with the currency symbol prefix (en-US: $ for USD, EUR for EUR).
+    // Format with the locale's currency pattern: the symbol (¤) is replaced
+    // by the locale's symbol for the code, and the pattern decides whether
+    // the symbol precedes or follows the number (and any spacing).
     let symbol = currencySymbol(code)
     let numberPart = NumberFormatting.format(literal, options: stringOptions, locale: localeData)
-    let formatted = symbol + numberPart
+    let pattern = localeData?.currencyPatterns["standard"] ?? "¤#,##0.00"
+    let formatted = applyCurrencyPattern(pattern, symbol: symbol, number: numberPart, negative: literal.negative)
     let payload = NumberPayload(
       literal: literal, options: stringOptions,
       signDisplay: stringOptions["signDisplay"] ?? "auto", currency: code
@@ -826,16 +832,59 @@ public struct Formatter {
     return result
   }
 
-  /// The currency symbol for a code (en-US style; the full CLDR symbol tables
-  /// land with the locale work).
+  /// The currency symbol for a code in the formatter's locale (the locale's
+  /// symbol table; the code itself when the locale has no symbol for it).
   private func currencySymbol(_ code: String) -> String {
-    switch code.uppercased() {
-    case "USD": return "$"
-    case "EUR": return "€"
-    case "GBP": return "£"
-    case "JPY": return "¥"
-    default: return code.uppercased()
+    localeData?.currencySymbol(code) ?? code.uppercased()
+  }
+
+  /// The literal characters between the number and the percent sign in a
+  /// percent pattern (e.g. de "#,##0 %" has a space; en "#,##0%" has none).
+  private func percentSpacing(_ pattern: String) -> String {
+    // Find the percent sign in the pattern and take the literal characters
+    // between the last digit placeholder and the sign.
+    guard let signIdx = pattern.firstIndex(of: "%") else { return "" }
+    var spacing = ""
+    var idx = pattern.index(before: signIdx)
+    while idx >= pattern.startIndex {
+      let ch = pattern[idx]
+      if ch == "#" || ch == "0" || ch == "," { break }
+      spacing.insert(ch, at: spacing.startIndex)
+      idx = pattern.index(before: idx)
     }
+    return spacing
+  }
+
+  /// Apply a CLDR currency pattern to a formatted number. The pattern uses
+  /// `¤` for the currency symbol, `#`/`0` for digits, `,` for grouping, `.`
+  /// for the decimal point, and `-` for the negative sign. The symbol is
+  /// replaced by `symbol`; the pattern's literal characters around the digits
+  /// (the sign, spacing, and symbol placement) are kept. A pattern with a
+  /// second `;`-separated section is the negative subpattern.
+  private func applyCurrencyPattern(_ pattern: String, symbol: String, number: String, negative: Bool) -> String {
+    // Split the positive/negative subpatterns.
+    let sections = pattern.split(separator: ";", maxSplits: 1)
+    let subpattern = negative && sections.count > 1 ? String(sections[1]) : String(sections[0])
+    // The symbol placeholder decides the layout: whether it comes before or
+    // after the digit run. Everything before the digits is a prefix (symbol +
+    // spacing); everything after the last digit is a suffix.
+    if let symIdx = subpattern.firstIndex(of: "¤") {
+      // Find the first digit placeholder after the symbol.
+      if let digitsStart = subpattern[subpattern.index(after: symIdx)...].firstIndex(where: { $0 == "#" || $0 == "0" }) {
+        // The prefix is everything before the digits, with the symbol
+        // substituted.
+        let prefix = String(subpattern[..<digitsStart]).replacingOccurrences(of: "¤", with: symbol)
+        return prefix + number
+      }
+    }
+    // No symbol before the digits: the symbol follows the number. Take
+    // everything after the last digit placeholder as a suffix.
+    if let lastDigit = subpattern.lastIndex(where: { $0 == "#" || $0 == "0" }) {
+      let suffix = String(subpattern[subpattern.index(after: lastDigit)...]).replacingOccurrences(of: "¤", with: symbol)
+      return number + suffix
+    }
+    // Fallback: symbol prefix.
+    return symbol + number
   }
 
   /// The fallback value for an expression that failed to resolve, per the

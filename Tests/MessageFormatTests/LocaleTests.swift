@@ -117,8 +117,9 @@ struct LocaleTests {
     var f = Formatter(inputs: ["foo": "0.5"], locale: "de")
     let msg = try! Parser.parse(".input {$foo :percent} {{val {$foo}}}")
     let result = f.format(msg)
-    // 0.5 * 100 = 50, de decimal is ",", percent sign is "%".
-    #expect(result.string == "val 50%")
+    // 0.5 * 100 = 50; de's percent pattern "#,##0 %" has a space before the
+    // sign and de's decimal is ",".
+    #expect(result.string == "val 50\u{a0}%")
   }
 
   @Test("format: ar-u-nu-arab uses Arabic-Indic digits")
