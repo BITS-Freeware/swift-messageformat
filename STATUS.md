@@ -1,13 +1,13 @@
 # Status
 
-- **Current milestone:** M7 (Close the gaps, 0.2.0), added after a review of 0.1.0. Working directly on `main`.
-- **Last done:** M7 gate 6 (`974035e`): the test functions are opt-in. `:test:function`, `:test:select`, and `:test:format` resolve only when the caller turns them on (`Formatter`'s `testFunctions` parameter, default false); a default formatter treats them as unknown functions. The conformance harness turns them on. 4 TestFunctionOptInTests prove both paths. Conformance 441/441, check.sh green. **All six M7 gates are done.**
-- **Next step:** tag `v0.2.0` on a green commit, add the CHANGELOG entry, and list "Move to BITS-Freeware" under Needs the Maintainer again (the M7 done-when).
+- **Current milestone:** M7 (Close the gaps, 0.2.0) — **complete**. `v0.2.0` is tagged on `12d2feb`, a commit whose CI is green on both platforms.
+- **Last done:** all six M7 gates. Gate 6 (`974035e`): the test functions are opt-in (`Formatter(testFunctions:)`, default false); a default formatter treats `:test:function`/`:test:select`/`:test:format` as unknown functions; the conformance harness turns them on. 4 TestFunctionOptInTests prove both paths. CHANGELOG 0.2.0 entry added (`12d2feb`). Conformance 441/441, expected-failures empty, check.sh green.
+- **Next step:** none in the roadmap. The only open item is the maintainer action below.
 - **Blocked on:** nothing.
 
 ## Needs the Maintainer
 
-- **Move to BITS-Freeware** (after M7 and `v0.2.0`).
+- **Move to BITS-Freeware** (the M7 done-when's last item). Requires the organization's settings; the bot's token reaches only this repository.
 
 ## Log
 
