@@ -408,6 +408,12 @@ public struct Parser {
   /// required whitespace (`*(s attribute)`).
   private mutating func parseExpression() throws -> Expression {
     try enterNesting()
+    // Every expression production starts with "{": literal-expression,
+    // variable-expression, and function-expression all begin "{" o ….
+    guard !atEnd && peek() == "{" else {
+      leaveNesting()
+      throw syntaxError("expected \"{\" to open an expression")
+    }
     index += 1 // consume "{"
     skipOptionalWhitespace()
     var operand: Operand?
