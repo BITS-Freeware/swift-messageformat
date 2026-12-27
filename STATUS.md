@@ -1,8 +1,8 @@
 # Status
 
-- **Current milestone:** M8 (Close the 0.2.0 gaps, 0.2.1), added after a review of 0.2.0. Working directly on `main`.
-- **Last done:** all six M7 gates. Gate 6 (`974035e`): the test functions are opt-in (`Formatter(testFunctions:)`, default false); a default formatter treats `:test:function`/`:test:select`/`:test:format` as unknown functions; the conformance harness turns them on. 4 TestFunctionOptInTests prove both paths. CHANGELOG 0.2.0 entry added (`12d2feb`). Conformance 441/441, expected-failures empty, check.sh green.
-- **Next step:** M8 step 1: remove `PluralRules.cldrDataURL` and the file-reading path; move every test to the generated tables.
+- **Current milestone:** M8 (Close the 0.2.0 gaps, 0.2.1). Working directly on `main`.
+- **Last done:** M8 gate 1 (`a121d9b`): one data path — `PluralRules.cldrDataURL` and the file-reading path are gone; the library reads only the generated tables, and the caches are static lets set once (safe without a lock). The temporary ten-run Linux stability job (run 52058618277) passed **ten green runs in a row** (runs 1–10, all "check.sh: all green"); the job is removed. M8 gate 3 (in progress): CLDR `currencySpacing` is generated and applied — the symbol/number spacing now follows the data (`$ € £ ¥` are symbols, no space; `BHD` is an alias, space inserted), matching ICU.
+- **Next step:** M8 gate 2: list every ICU difference in `number-fixtures/differences.txt` and make `NumberFixtureTests` fail on any unlisted mismatch.
 - **Blocked on:** nothing.
 
 ## Needs the Maintainer

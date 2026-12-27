@@ -42,6 +42,10 @@ struct LocaleData {
   let percentPattern: String
   /// The currency patterns keyed by variant ("standard", "accounting").
   let currencyPatterns: [String: String]
+  /// The CLDR currencySpacing rules (beforeCurrency / afterCurrency), each
+  /// with currencyMatch, surroundingMatch, and insertBetween. Applied when a
+  /// currency symbol sits next to a digit (ROADMAP M8 gate 3).
+  let currencySpacing: [String: [String: String]]
   /// The default number of fraction digits for a currency code.
   func currencyFractionDigits(_ code: String) -> Int {
     let fractions = GeneratedLocaleTables.currencyFractions
@@ -127,6 +131,35 @@ enum LocaleResolver {
 
     let digits = digitString(for: system)
 
+    // The CLDR currencySpacing rules (beforeCurrency / afterCurrency), read
+    // from the currencyFormats entry for the numbering system.
+    var currencySpacing: [String: [String: String]] = [:]
+    if let cf = numbers["currencyFormats-numberSystem-\(system)"] as? [String: Any],
+      let cs = cf["currencySpacing"] as? [String: Any] {
+      for (side, value) in cs {
+        if let dict = value as? [String: Any] {
+          var entry: [String: String] = [:]
+          for (k, v) in dict {
+            if let s = v as? String { entry[k] = s }
+          }
+          currencySpacing[side] = entry
+        }
+      }
+    }
+    if currencySpacing.isEmpty,
+      let cf = numbers["currencyFormats-numberSystem-latn"] as? [String: Any],
+      let cs = cf["currencySpacing"] as? [String: Any] {
+      for (side, value) in cs {
+        if let dict = value as? [String: Any] {
+          var entry: [String: String] = [:]
+          for (k, v) in dict {
+            if let s = v as? String { entry[k] = s }
+          }
+          currencySpacing[side] = entry
+        }
+      }
+    }
+
     return LocaleData(
       id: resolved,
       numberingSystem: system,
@@ -141,7 +174,8 @@ enum LocaleResolver {
       secondaryGroupSize: secondary,
       decimalPattern: decimalPattern,
       percentPattern: percentPattern,
-      currencyPatterns: currencyPatterns
+      currencyPatterns: currencyPatterns,
+      currencySpacing: currencySpacing
     )
   }
 

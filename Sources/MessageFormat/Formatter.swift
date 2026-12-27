@@ -883,11 +883,18 @@ public struct Formatter {
   /// for the decimal point, and `-` for the negative sign. The symbol is
   /// replaced by `symbol`; the pattern's literal characters around the digits
   /// (the sign, spacing, and symbol placement) are kept. A pattern with a
-  /// second `;`-separated section is the negative subpattern.
+  /// second `;`-separated section is the negative subpattern. The CLDR
+  /// `currencySpacing` rule (ROADMAP M8 gate 3) inserts `insertBetween`
+  /// between the symbol and the number when the symbol's match class and the
+  /// surrounding digit match (the library's symbols are never symbol/space
+  /// characters, so the currencyMatch side always holds).
   private func applyCurrencyPattern(_ pattern: String, symbol: String, number: String, negative: Bool) -> String {
     // Split the positive/negative subpatterns.
     let sections = pattern.split(separator: ";", maxSplits: 1)
     let subpattern = negative && sections.count > 1 ? String(sections[1]) : String(sections[0])
+    // The spacing to insert between the symbol and the number, from the CLDR
+    // currencySpacing rule for the side the symbol is on.
+    let spacingInsert = currencySpacingInsert(symbol: symbol, number: number)
     // The symbol placeholder decides the layout: whether it comes before or
     // after the digit run. Everything before the digits is a prefix (symbol +
     // spacing); everything after the last digit is a suffix.
@@ -895,19 +902,55 @@ public struct Formatter {
       // Find the first digit placeholder after the symbol.
       if let digitsStart = subpattern[subpattern.index(after: symIdx)...].firstIndex(where: { $0 == "#" || $0 == "0" }) {
         // The prefix is everything before the digits, with the symbol
-        // substituted.
+        // substituted. The symbol is immediately before the digits, so the
+        // spacing (if any) goes between them.
         let prefix = String(subpattern[..<digitsStart]).replacingOccurrences(of: "¤", with: symbol)
-        return prefix + number
+        return prefix + spacingInsert + number
       }
     }
     // No symbol before the digits: the symbol follows the number. Take
     // everything after the last digit placeholder as a suffix.
     if let lastDigit = subpattern.lastIndex(where: { $0 == "#" || $0 == "0" }) {
       let suffix = String(subpattern[subpattern.index(after: lastDigit)...]).replacingOccurrences(of: "¤", with: symbol)
-      return number + suffix
+      // The symbol is immediately after the digits, so the spacing (if any)
+      // goes between the number and the symbol.
+      return number + spacingInsert + suffix
     }
     // Fallback: symbol prefix.
-    return symbol + number
+    return symbol + spacingInsert + number
+  }
+
+  /// The string to insert between a currency symbol and the number, per the
+  /// CLDR `currencySpacing` rule for the side the symbol is on (ROADMAP M8
+  /// gate 3). The rule's `currencyMatch` is `[[:^S:]&[:^Z:]]`: the symbol
+  /// must NOT be a Unicode symbol (category S*) and NOT a separator (Z*).
+  /// The library's currency symbols are either currency symbols ($ € £ ¥,
+  /// category Sc) or alphabetic aliases (BHD, category Lu); the rule inserts
+  /// `insertBetween` only for the latter, which is exactly what ICU does.
+  /// The rule's `surroundingMatch` is `[:digit:]`, satisfied whenever the
+  /// number's first or last character is a digit.
+  private func currencySpacingInsert(symbol: String, number: String) -> String {
+    guard let spacing = localeData?.currencySpacing else { return "" }
+    // The symbol is adjacent to a digit when the number's first or last
+    // character is a digit.
+    let adjacentToDigit = number.first.map { $0.isNumber } == true
+      || number.last.map { $0.isNumber } == true
+    guard adjacentToDigit else { return "" }
+    // currencyMatch: the symbol must not be a Unicode symbol or separator.
+    // Character.isSymbol is true for the Unicode S* general categories
+    // ($ € £ ¥ are Sc); an alphabetic alias (BHD) is not a symbol, so the
+    // rule inserts the spacing for it. Currency symbols are never Unicode
+    // separators (Z*), so the symbol check is sufficient.
+    let symbolIsSymbol = symbol.contains { $0.isSymbol }
+    if symbolIsSymbol { return "" }
+    // Prefer beforeCurrency (the symbol precedes the number in most locales);
+    // fall back to afterCurrency.
+    for side in ["beforeCurrency", "afterCurrency"] {
+      if let rule = spacing[side], let insert = rule["insertBetween"], !insert.isEmpty {
+        return insert
+      }
+    }
+    return ""
   }
 
   /// The fallback value for an expression that failed to resolve, per the

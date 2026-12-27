@@ -158,6 +158,10 @@ def essential_numbers(locale_dir):
             if isinstance(v, dict) and "standard" in v:
                 if k.startswith("currencyFormats-"):
                     sub = {kk: vv for kk, vv in v.items() if kk in ESSENTIAL_VARIANTS}
+                    # currencySpacing (the symbol/number spacing rules) lives
+                    # inside the currencyFormats entry; keep it too.
+                    if "currencySpacing" in v:
+                        sub["currencySpacing"] = v["currencySpacing"]
                     if sub:
                         keep[k] = sub
                 else:
