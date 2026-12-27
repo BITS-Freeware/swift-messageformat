@@ -205,12 +205,54 @@ enum NumberFormatting {
     if let xf = maxFrac, fracCount > xf {
       fracCount = xf
     }
+    // Round half-up to fracCount fraction digits (the CLDR/ICU default
+    // rounding mode) before truncating, so 0.999 with 2 digits is 1.00, not
+    // 0.99. The round-up can carry into the integer part.
+    var intPartForRound = intPartDigits
     var frac = fracPartDigits
-    while frac.count < fracCount {
-      frac.append("0")
-    }
     if frac.count > fracCount {
+      let kept = frac.prefix(fracCount)
+      let dropped = frac.suffix(frac.count - fracCount)
+      // Round half-up: if the first dropped digit is >= 5, increment.
+      if let first = dropped.first, let digit = first.wholeNumberValue, digit >= 5 {
+        // Increment the kept fraction (as a digit string with carry).
+        var digits = Array(kept)
+        var carry = true
+        var idx = digits.count - 1
+        while idx >= 0 && carry {
+          let d = Int(String(digits[idx]))! + 1
+          if d >= 10 {
+            digits[idx] = Character("0")
+            idx -= 1
+          } else {
+            digits[idx] = Character(String(d))
+            carry = false
+          }
+        }
+        frac = String(digits)
+        if carry {
+          // The fraction overflowed into the integer part.
+          var intDigits = Array(intPartForRound)
+          var iCarry = true
+          var iIdx = intDigits.count - 1
+          while iIdx >= 0 && iCarry {
+            let d = Int(String(intDigits[iIdx]))! + 1
+            if d >= 10 {
+              intDigits[iIdx] = Character("0")
+              iIdx -= 1
+            } else {
+              intDigits[iIdx] = Character(String(d))
+              iCarry = false
+            }
+          }
+          intPartForRound = iCarry ? "1" + String(intDigits) : String(intDigits)
+        }
+      }
       frac = String(frac.prefix(fracCount))
+    }
+    var fracForDisplay = frac
+    while fracForDisplay.count < fracCount {
+      fracForDisplay.append("0")
     }
     // Strip trailing zeros. The default (auto) strips trailing zeros beyond the
     // value's significant digits, so {-4.20 :number} formats as -4.2 (the
@@ -218,18 +260,18 @@ enum NumberFormatting {
     // when the value is an integer.
     switch trailingZeroDisplay {
     case "stripIfInteger":
-      if frac.allSatisfy({ $0 == "0" }) {
-        frac = ""
+      if fracForDisplay.allSatisfy({ $0 == "0" }) {
+        fracForDisplay = ""
       }
     default: // auto
-      while frac.hasSuffix("0") && frac.count > (minFrac ?? 0) {
-        frac = String(frac.dropLast())
+      while fracForDisplay.hasSuffix("0") && fracForDisplay.count > (minFrac ?? 0) {
+        fracForDisplay = String(fracForDisplay.dropLast())
       }
     }
 
     // Integer part with minimumIntegerDigits. Strip leading zeros (but keep at
     // least one digit, and respect minimumIntegerDigits).
-    var intPart = intPartDigits
+    var intPart = intPartForRound
     while intPart.hasPrefix("0") && intPart.count > 1 {
       intPart = String(intPart.dropFirst(1))
     }
@@ -255,9 +297,9 @@ enum NumberFormatting {
       if literal.negative { out += locale?.minusSign ?? "-" }
     }
     out += intPart
-    if !frac.isEmpty {
+    if !fracForDisplay.isEmpty {
       out += locale?.decimal ?? "."
-      out += frac
+      out += fracForDisplay
     }
     // Map the ASCII digits to the numbering system's digits (e.g. Arabic-Indic
     // for arab). The decimal, group, and sign symbols are already the locale's.

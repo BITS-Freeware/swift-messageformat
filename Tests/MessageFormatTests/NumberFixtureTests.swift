@@ -1,10 +1,12 @@
 // NumberFixtureTests.swift — Tests/MessageFormatTests
 //
-// ROADMAP M7 gate 4: the ICU-made number fixtures. Every case in the
-// committed JSON is checked against the library's public API. Where ICU and
-// the CLDR data disagree, the library follows the data and the case is
-// recorded in docs/DIFFERENCES.md (the test reports those as known
-// differences rather than failures).
+// ROADMAP M7 gate 4 / M8 gate 2: the ICU-made number fixtures. Every case in
+// the committed JSON is checked against the library's public API. Where the
+// library and ICU disagree, the case is listed in
+// Tests/Conformance/number-fixtures/differences.txt (one line per case, with
+// the section of docs/DIFFERENCES.md that explains it). The test FAILS on any
+// mismatch the list doesn't name and on any listed case that now matches (the
+// list only shrinks).
 
 import XCTest
 @testable import MessageFormat
@@ -19,14 +21,27 @@ final class NumberFixtureTests: XCTestCase {
       .appendingPathComponent("Tests/Conformance/number-fixtures/number-fixtures.json")
   }
 
+  /// The differences list's path, relative to this file.
+  private var differencesURL: URL {
+    let thisFile = URL(fileURLWithPath: #filePath)
+    let packageRoot = thisFile
+      .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+    return packageRoot
+      .appendingPathComponent("Tests/Conformance/number-fixtures/differences.txt")
+  }
+
   func testNumberFixtures() throws {
     let data = try Data(contentsOf: fixtureURL)
     let root = try JSONSerialization.jsonObject(with: data) as? [String: Any]
     let cases = root?["cases"] as? [[String: Any]] ?? []
     XCTAssertFalse(cases.isEmpty, "the fixture file must have cases")
 
+    // The listed differences, keyed by case id.
+    let listed = try loadDifferences()
+
     var checked = 0
-    var differences = 0
+    var unlistedMismatches: [String] = []
+    var listedButMatching: [String] = []
     for case_ in cases {
       guard let function = case_["function"] as? String,
         let locale = case_["locale"] as? String,
@@ -40,16 +55,50 @@ final class NumberFixtureTests: XCTestCase {
         locale: locale, function: function, value: value,
         options: options, currency: currency
       )
+      let id = caseID(locale: locale, function: function, value: value, options: options, currency: currency)
       if actual == expected {
         checked += 1
+        // A listed case that now matches: the list only shrinks.
+        if listed.contains(id) {
+          listedButMatching.append(id)
+        }
       } else {
-        differences += 1
-        // Record the difference; the library follows the CLDR data, not ICU.
-        print("FIXTURE-DIFF: \(locale) \(function) \(value) \(options) -> library \(actual) vs ICU \(expected)")
+        // A mismatch. It must be listed.
+        if !listed.contains(id) {
+          unlistedMismatches.append("\(id): library \(actual.debugDescription) vs ICU \(expected.debugDescription)")
+        }
       }
     }
     XCTAssertGreaterThan(checked, 1000, "expected to check many fixtures")
-    print("NUMBER-FIXTURES checked \(checked) matching, \(differences) differing (library follows CLDR data)")
+    XCTAssertTrue(unlistedMismatches.isEmpty,
+      "unlisted mismatches (add them to differences.txt or fix the library): \(unlistedMismatches.prefix(10).joined(separator: "; "))")
+    XCTAssertTrue(listedButMatching.isEmpty,
+      "listed differences that now match (remove them from differences.txt): \(listedButMatching.prefix(10).joined(separator: "; "))")
+    print("NUMBER-FIXTURES checked \(checked) matching, \(listed.count - listedButMatching.count) listed differences")
+  }
+
+  /// Load the differences list into a set of case ids.
+  private func loadDifferences() throws -> Set<String> {
+    let content = try String(contentsOf: differencesURL, encoding: .utf8)
+    var ids = Set<String>()
+    for line in content.split(separator: "\n") {
+      let trimmed = line.trimmingCharacters(in: .whitespaces)
+      if trimmed.isEmpty || trimmed.hasPrefix("#") { continue }
+      // The case id is the first tab-separated field.
+      let id = trimmed.split(separator: "\t", maxSplits: 1).first.map(String.init) ?? trimmed
+      ids.insert(id)
+    }
+    return ids
+  }
+
+  /// The stable case id used by the differences list.
+  private func caseID(locale: String, function: String, value: Any, options: [String: Any], currency: String?) -> String {
+    let optStr = options.keys.sorted().map { key -> String in
+      if let s = options[key] as? String { return "\(key)=\(s)" }
+      if let n = options[key] as? Int { return "\(key)=\(n)" }
+      return "\(key)=?"
+    }.joined(separator: ",")
+    return "\(locale)|\(function)|\(value)|\(currency ?? "")|\(optStr)"
   }
 
   /// Format a value through the library's public API for the given locale,

@@ -892,31 +892,43 @@ public struct Formatter {
     // Split the positive/negative subpatterns.
     let sections = pattern.split(separator: ";", maxSplits: 1)
     let subpattern = negative && sections.count > 1 ? String(sections[1]) : String(sections[0])
-    // The spacing to insert between the symbol and the number, from the CLDR
-    // currencySpacing rule for the side the symbol is on.
-    let spacingInsert = currencySpacingInsert(symbol: symbol, number: number)
     // The symbol placeholder decides the layout: whether it comes before or
     // after the digit run. Everything before the digits is a prefix (symbol +
-    // spacing); everything after the last digit is a suffix.
+    // spacing); everything after the last digit is a suffix. The CLDR
+    // currencySpacing rule inserts `insertBetween` between the symbol and the
+    // number ONLY when the pattern has no literal separator already adjacent
+    // to the symbol (a pattern like de's "#,##0.00 ¤" already carries the
+    // space, so no extra one is inserted).
     if let symIdx = subpattern.firstIndex(of: "¤") {
       // Find the first digit placeholder after the symbol.
       if let digitsStart = subpattern[subpattern.index(after: symIdx)...].firstIndex(where: { $0 == "#" || $0 == "0" }) {
-        // The prefix is everything before the digits, with the symbol
-        // substituted. The symbol is immediately before the digits, so the
-        // spacing (if any) goes between them.
+        // The characters between the symbol and the digits (if any) are the
+        // pattern's own separator.
+        let between = subpattern[subpattern.index(after: symIdx)..<digitsStart]
         let prefix = String(subpattern[..<digitsStart]).replacingOccurrences(of: "¤", with: symbol)
-        return prefix + spacingInsert + number
+        if between.isEmpty {
+          let spacingInsert = currencySpacingInsert(symbol: symbol, number: number)
+          return prefix + spacingInsert + number
+        }
+        return prefix + number
       }
     }
     // No symbol before the digits: the symbol follows the number. Take
     // everything after the last digit placeholder as a suffix.
-    if let lastDigit = subpattern.lastIndex(where: { $0 == "#" || $0 == "0" }) {
+    if let lastDigit = subpattern.lastIndex(where: { $0 == "#" || $0 == "0" }),
+      let symIdx = subpattern.firstIndex(of: "¤"), symIdx > lastDigit {
       let suffix = String(subpattern[subpattern.index(after: lastDigit)...]).replacingOccurrences(of: "¤", with: symbol)
-      // The symbol is immediately after the digits, so the spacing (if any)
-      // goes between the number and the symbol.
-      return number + spacingInsert + suffix
+      // The characters between the digits and the symbol (if any) are the
+      // pattern's own separator.
+      let between = subpattern[subpattern.index(after: lastDigit)..<symIdx]
+      if between.isEmpty {
+        let spacingInsert = currencySpacingInsert(symbol: symbol, number: number)
+        return number + spacingInsert + suffix
+      }
+      return number + suffix
     }
     // Fallback: symbol prefix.
+    let spacingInsert = currencySpacingInsert(symbol: symbol, number: number)
     return symbol + spacingInsert + number
   }
 
