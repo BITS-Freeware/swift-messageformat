@@ -5,6 +5,8 @@ name: Linux stability
 # runs are recorded in STATUS.md.
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
